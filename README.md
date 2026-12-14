@@ -15,3 +15,6 @@ Drop images in `assets/images/` and add a line to the `gallery` array in `js/dat
 ## Notes
 - `assets/album-art/to-hell-with-it.jpg` is a fan-made sleeve. Replace it with the official cover if you have the rights.
 - Not affiliated with PinkPantheress or her labels.
+
+## Contributors
+- [@Mikey-0000](https://github.com/Mikey-0000): creator and maintainer

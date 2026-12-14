@@ -13,11 +13,13 @@
 <link rel="stylesheet" href="css/discography.css">
 <link rel="stylesheet" href="css/editorial.css">
 <link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/coquette.css">
 <script>document.documentElement.className+=' js';</script>
 </head>
 <body data-page="about">
 <a class="skip" href="#page">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-bow" viewBox="0 0 160 110"><path d="M80 58C62 22 14 4 6 36c-7 30 38 40 74 22zM80 58C98 22 146 4 154 36c7 30-38 40-74 22zM72 60C70 70 52 88 30 104c-6 3-13-1-11-8 4-14 18-28 40-38zM88 60c2 10 20 28 42 44 6 3 13-1 11-8-4-14-18-28-40-38z"/><rect x="66" y="42" width="28" height="32" rx="9"/></symbol>
 <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></symbol>
 <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.5l3 6.9 7.5.7-5.7 5 1.7 7.4L12 17.6 5.5 21.5l1.7-7.4-5.7-5 7.5-.7z"/></symbol>
@@ -36,8 +38,8 @@
 </defs></svg>
 <div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header class="dock">
-  <a class="dock__logo" href="index.html" aria-label="PinkPantheress fan archive, home"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span>pp.archive</span></a>
-  <nav class="dock__nav" id="site-nav" aria-label="Main"><a href="index.html" data-nav="home"><span class="n">01</span>Home</a><a href="discography.html" data-nav="discography"><span class="n">02</span>Discography</a><a href="songs.html" data-nav="songs"><span class="n">03</span>Songs</a><a href="gallery.html" data-nav="gallery"><span class="n">04</span>Gallery</a><a href="about.html" data-nav="about"><span class="n">05</span>About</a></nav>
+  <a class="dock__logo" href="index.html" aria-label="PinkPantheress fan archive, home"><svg class="ico" aria-hidden="true"><use href="#i-bow"/></svg><span>pp.archive</span></a>
+  <nav class="dock__nav" id="site-nav" aria-label="Main"><a href="index.html" data-nav="home"><span class="n">01</span>Home</a><a href="discography.html" data-nav="discography"><span class="n">02</span>Discography</a><a href="songs.html" data-nav="songs"><span class="n">03</span>Songs</a><a href="gallery.html" data-nav="gallery"><span class="n">04</span>Gallery</a><a href="about.html" data-nav="about"><span class="n">05</span>About</a><a href="play.html" data-nav="play"><span class="n">06</span>Play</a></nav>
   <div class="dock__right"><span class="dock__clock mono" id="clock" aria-hidden="true">--:--</span>
   <button class="dock__burger" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menu</span><i></i></button></div>
 </header>
@@ -133,6 +135,7 @@
     <li><a href="https://mixmag.net/read/pinkpantheress-new-mixtape-fancy-that-news" target="_blank" rel="noopener">Mixmag: Fancy That announcement <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
     <li><a href="https://diymag.com/news/pinkpantheress-fancy-that-fancy-some-more" target="_blank" rel="noopener">DIY: Fancy Some More? <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
     <li><a href="https://music.apple.com/gb/album/to-hell-with-it/1587060922" target="_blank" rel="noopener">Apple Music: to hell with it <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    <li><span class="mono">Built by Mikey-0000 (contributor)</span></li>
     <li><a href="https://pantheress.pink" target="_blank" rel="noopener">pantheress.pink (official) <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
   </ul>
 </section>
@@ -140,8 +143,8 @@
 <footer class="foot">
   <div class="foot__mark" aria-hidden="true">pinkpantheress</div>
   <div class="foot__row">
-    <p class="mono foot__fine">Unofficial fan archive. Not affiliated with PinkPantheress, Warner Records or Parlophone. Music and artwork belong to their owners. Made with love, glitter and too many sparkles.</p>
-    <nav class="foot__nav mono" aria-label="Footer"><a href="index.html">Home</a><a href="discography.html">Discography</a><a href="songs.html">Songs</a><a href="gallery.html">Gallery</a><a href="about.html">About</a></nav>
+    <p class="mono foot__fine">Unofficial fan archive. Not affiliated with PinkPantheress, Warner Records or Parlophone. Music and artwork belong to their owners. Built by Mikey-0000 with love, bows and too many sparkles.</p>
+    <nav class="foot__nav mono" aria-label="Footer"><a href="index.html">Home</a><a href="discography.html">Discography</a><a href="songs.html">Songs</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="play.html">Play</a></nav>
   </div>
 </footer>
 </main>
@@ -150,5 +153,6 @@
 <script src="js/player.js"></script>
 <script src="js/discography.js"></script>
 <script src="js/gallery.js"></script>
+<script src="js/play.js"></script>
 </body>
 </html>

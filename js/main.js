@@ -315,11 +315,42 @@
     });
   }
 
+
+  /* ---------- little bursts of hearts, bows and sparkles ---------- */
+  var BURST = ['#i-heart', '#i-sparkle', '#i-bow', '#i-star'];
+  PP.burst = function (x, y, n) {
+    if (reduce) return;
+    for (var i = 0; i < (n || 6); i++) {
+      var el = document.createElement('i');
+      el.className = 'burst';
+      el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="' + BURST[Math.floor(Math.random() * BURST.length)] + '"/></svg>';
+      var a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 70;
+      el.style.left = x + 'px'; el.style.top = y + 'px';
+      el.style.setProperty('--bx', Math.cos(a) * d + 'px'); el.style.setProperty('--by', Math.sin(a) * d + 'px');
+      el.style.setProperty('--br', (Math.random() * 240 - 120) + 'deg');
+      el.style.color = ['#F02B87', '#C9182C', '#1D3FA6', '#F5B6D2'][Math.floor(Math.random() * 4)];
+      document.body.appendChild(el);
+      setTimeout(function (e2) { return function () { e2.remove(); }; }(el), 950);
+    }
+  };
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.btn,.chip,.icon-btn,.tray button,[data-act=add],.dock__nav a')) PP.burst(e.clientX, e.clientY, 5);
+  });
+  function initHeroMouse() {
+    var h = $('.hero');
+    if (!h || reduce) return;
+    h.addEventListener('pointermove', function (e) {
+      var r = h.getBoundingClientRect();
+      h.style.setProperty('--hx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+      h.style.setProperty('--hy', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    });
+  }
+
   /* ---------- page registry ---------- */
   PP.pages = PP.pages || {};
   PP.initPage = function () {
     var run = function (n) { if (PP.pages[n]) PP.pages[n](); };
-    initReveal(); initParallax(); initTilt(); initMarquees(); initDesktop(); initDial(); initEnterList(); initPlayButtons();
+    initReveal(); initParallax(); initTilt(); initMarquees(); initDesktop(); initDial(); initEnterList(); initPlayButtons(); initHeroMouse();
     run(document.body.dataset.page);
     document.dispatchEvent(new CustomEvent('pp:page'));
   };
