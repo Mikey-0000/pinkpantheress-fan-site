@@ -210,6 +210,7 @@
       if (id && PP.release(id) && !$('.release')) openRelease(id);
     };
     fromHash();
+    if (PP.wall) PP.wall();
     window.addEventListener('hashchange', fromHash);
     PP.onLeave(function () { window.removeEventListener('hashchange', fromHash); });
   };

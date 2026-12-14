@@ -1,19 +1,23 @@
 # PinkPantheress Fan Archive
 
-An unofficial, interactive fan site blending the **Fancy That** (glossy, tartan, collage) and **to hell with it** (dreamy, silver, early-2000s windows) eras.
+An unofficial, interactive fan site in the Fancy That world: gingham, checkerboard, bows and a deep red, cobalt and cream palette.
 Plain HTML, CSS and JavaScript. No build step, works on GitHub Pages.
 
-Pages: `index.html`, `discography.html`, `songs.html`, `gallery.html`, `about.html`.
+## Pages
+`index.html` home, `discography.html` (releases plus a Spotify album wall), `songs.html` (search, filters, lyric notebook, playlist),
+`gallery.html`, `about.html`, `lore.html` (timeline, sample map, facts, palette), `play.html` (sticker studio, memory match, sample quiz, record spinner).
 
-## Adding audio
-No audio is bundled. Put files in `assets/audio/` and list them in `assets/audio/manifest.json`
-(see `assets/audio/README.txt`). Visitors can also load their own files with the player's "load audio file" button.
+## Music
+Songs play through Spotify's official embeds: the floating player in the corner and the album wall.
+Signed in to Spotify in the browser you get full songs, otherwise 30-second previews. The player keeps going while you move between pages.
+Spotify ids live in `js/data.js` (`SPOTIFY` and the `spotify` field on each track). A track with no id falls back to its album.
 
 ## Adding photos
 Drop images in `assets/images/` and add a line to the `gallery` array in `js/data.js`.
 
 ## Notes
-- `assets/album-art/to-hell-with-it.jpg` is a fan-made sleeve. Replace it with the official cover if you have the rights.
+- `assets/album-art/to-hell-with-it.jpg` is a fan-made sleeve. Real covers appear inside the Spotify embeds.
+- Tracklists and sample credits follow public listings (Spotify, Wikipedia). No lyrics are reproduced.
 - Not affiliated with PinkPantheress or her labels.
 
 ## Contributors

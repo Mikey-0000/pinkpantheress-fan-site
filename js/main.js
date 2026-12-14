@@ -127,7 +127,7 @@
         s.className = 'trail';
         s.style.left = x + 'px'; s.style.top = y + 'px';
         s.style.setProperty('--tr', (Math.random() * 120 - 60) + 'deg');
-        s.style.color = ['#F02B87', '#F5B6D2', '#DCD0F5', '#641B39'][Math.floor(Math.random() * 4)];
+        s.style.color = ['#BA3A63', '#E3B7C2', '#C9D0E4', '#521A2E'][Math.floor(Math.random() * 4)];
         document.body.appendChild(s);
         setTimeout(function () { s.remove(); }, 900);
       }
@@ -328,7 +328,7 @@
       el.style.left = x + 'px'; el.style.top = y + 'px';
       el.style.setProperty('--bx', Math.cos(a) * d + 'px'); el.style.setProperty('--by', Math.sin(a) * d + 'px');
       el.style.setProperty('--br', (Math.random() * 240 - 120) + 'deg');
-      el.style.color = ['#F02B87', '#C9182C', '#1D3FA6', '#F5B6D2'][Math.floor(Math.random() * 4)];
+      el.style.color = ['#BA3A63', '#A8192B', '#1C3578', '#E3B7C2'][Math.floor(Math.random() * 4)];
       document.body.appendChild(el);
       setTimeout(function (e2) { return function () { e2.remove(); }; }(el), 950);
     }

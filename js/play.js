@@ -15,7 +15,7 @@
     crown:   { vb: '0 0 24 24', r: 1, w: 18, inner: '<path d="M3 18h18l1-11-5 4-5-7-5 7-5-4zM4 20h16v2.5H4z"/>', label: 'Crown' },
     cherry:  { vb: '0 0 24 24', r: 1, w: 14, inner: '<circle cx="7" cy="17" r="4.6"/><circle cx="16.5" cy="16" r="4.6"/><path d="M7 12.5C8 8 11 4 15 2l.8 1.6C13 5.5 11 8.5 10.4 12M16.5 11.5C15 8 14 5.5 15 2" fill="none" stroke="currentColor" stroke-width="1.6"/>', label: 'Cherry' }
   };
-  var COLORS = [['Hot pink', '#F02B87'], ['Red', '#C9182C'], ['Cobalt', '#1D3FA6'], ['Cream', '#FFF5F0'], ['Baby pink', '#F5B6D2'], ['Black', '#171319']];
+  var COLORS = [['Raspberry', '#BA3A63'], ['Red', '#A8192B'], ['Cobalt', '#1C3578'], ['Cream', '#F5EADD'], ['Dusty rose', '#E3B7C2'], ['Black', '#1A1418']];
 
   function svgFor(type, color) {
     var s = ST[type];
@@ -188,5 +188,82 @@
     fresh();
   }
 
-  PP.pages.play = function () { studio(); memory(); };
+
+  /* ---------- sample detective ---------- */
+  function quiz() {
+    var host = $('#quiz'); if (!host) return;
+    var D = PP.DATA, esc = PP.esc;
+    var pool = D.songs.filter(function (s) { return s.sample; });
+    var label = function (s) { return s.sample[0] + ' — ' + s.sample[1]; };
+    var best = +PP.store.get('pp.quizBest', 0) || 0;
+    var rounds, n, score, streak, locked;
+    function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function start() {
+      rounds = shuffle(pool).slice(0, 8); n = 0; score = 0; streak = 0; ask();
+    }
+    function ask() {
+      locked = false;
+      var s = rounds[n];
+      var wrong = shuffle(pool.filter(function (x) { return label(x) !== label(s); }));
+      var seen = {}, opts = [label(s)]; seen[label(s)] = 1;
+      wrong.forEach(function (x) { if (opts.length < 4 && !seen[label(x)]) { seen[label(x)] = 1; opts.push(label(x)); } });
+      opts = shuffle(opts);
+      host.innerHTML =
+        '<div class="quiz__top mono"><span>Round <b>' + (n + 1) + '</b> / ' + rounds.length + '</span><span>Score <b id="quiz-score">' + score + '</b></span><span>Streak <b id="quiz-streak">' + streak + '</b></span><span>Best <b>' + (best || '-') + '</b></span></div>' +
+        '<p class="quiz__q">Which song does <em>' + esc(s.title) + '</em> <small class="mono">(' + esc(s.releaseTitle) + ')</small> borrow from?</p>' +
+        '<div class="quiz__opts">' + opts.map(function (o) { return '<button type="button" class="quiz__opt" data-a="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div>' +
+        '<div class="quiz__fb" id="quiz-fb" role="status"></div>';
+      $$('.quiz__opt', host).forEach(function (b) {
+        b.addEventListener('click', function (e) { answer(b, s, e); });
+      });
+    }
+    function answer(b, s, e) {
+      if (locked) return; locked = true;
+      var ok = b.dataset.a === label(s);
+      $$('.quiz__opt', host).forEach(function (x) {
+        x.disabled = true;
+        if (x.dataset.a === label(s)) x.classList.add('is-right');
+      });
+      if (ok) { score++; streak++; if (PP.burst) PP.burst(e.clientX, e.clientY, 8); } else { b.classList.add('is-wrong'); streak = 0; }
+      $('#quiz-score').textContent = score; $('#quiz-streak').textContent = streak;
+      var fb = $('#quiz-fb');
+      fb.innerHTML = (ok ? '<b>Yes!</b> ' : '<b>Not quite.</b> ') + esc(s.title) + ' samples ' + esc(s.sample[1]) + ' by ' + esc(s.sample[0]) + '. ' +
+        '<button type="button" class="btn btn--small btn--ghost" id="quiz-hear">' + PP.icon('play') + ' Hear it</button> ' +
+        '<button type="button" class="btn btn--small" id="quiz-next">' + (n + 1 < rounds.length ? 'Next' : 'See score') + '</button>';
+      $('#quiz-hear').addEventListener('click', function () { PP.player.playSong(s.id, 'all'); });
+      $('#quiz-next').addEventListener('click', function () { n++; if (n < rounds.length) ask(); else finish(); });
+      $('#quiz-next').focus();
+    }
+    function finish() {
+      var nb = score > best; if (nb) { best = score; PP.store.set('pp.quizBest', score); }
+      var line = score >= 7 ? 'Certified sample detective.' : score >= 4 ? 'Not bad at all. A few more listens.' : 'Time to put the headphones on.';
+      host.innerHTML = '<div class="quiz__end"><p class="quiz__big">' + score + ' <small>/ ' + rounds.length + '</small></p><p class="hand">' + line + (nb ? ' New best!' : '') + '</p>' +
+        '<button type="button" class="btn" id="quiz-again">Play again</button></div>';
+      $('#quiz-again').addEventListener('click', start);
+      if (PP.burst && score >= 5) { var r = host.getBoundingClientRect(); PP.burst(r.left + r.width / 2, r.top + r.height / 2, 14); }
+    }
+    start();
+  }
+
+  /* ---------- spin the record ---------- */
+  function spin() {
+    var disc = $('#spin-disc'), out = $('#spin-out'); if (!disc) return;
+    var history = [], busy = false;
+    disc.addEventListener('click', function (e) {
+      if (busy) return; busy = true;
+      disc.classList.add('is-spun');
+      var id = PP.player.playRandom('all');
+      var s = id ? PP.song(id) : null;
+      setTimeout(function () {
+        disc.classList.remove('is-spun'); busy = false;
+        if (!s) return;
+        history.unshift(s.title); history = history.slice(0, 5);
+        out.innerHTML = '<p class="spin__pick">' + PP.esc(s.title) + '</p><p class="mono">' + PP.esc(s.releaseTitle) + ' &middot; ' + s.year + ' &middot; ' + (s.time || '') + '</p><p>' + PP.esc(s.desc) + '</p>' +
+          (history.length > 1 ? '<p class="mono spin__hist">earlier: ' + history.slice(1).map(PP.esc).join(' / ') + '</p>' : '');
+        if (PP.burst) PP.burst(e.clientX, e.clientY, 8);
+      }, 900);
+    });
+  }
+
+  PP.pages.play = function () { studio(); memory(); quiz(); spin(); };
 })();

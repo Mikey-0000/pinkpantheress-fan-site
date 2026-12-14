@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Discography: PinkPantheress Fan Archive</title>
-<meta name="description" content="The music archive: to hell with it (2021) and Fancy That (2025), with tracklists, notes and streaming links.">
-<meta name="theme-color" content="#641B39">
+<meta name="description" content="The music archive: to hell with it (2021) and Fancy That (2025), with tracklists, notes, an album wall and Spotify playback.">
+<meta name="theme-color" content="#521A2E">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/editorial.css">
 <link rel="stylesheet" href="css/animations.css">
 <link rel="stylesheet" href="css/coquette.css">
+<link rel="stylesheet" href="css/lore.css">
 <script>document.documentElement.className+=' js';</script>
 </head>
 <body data-page="discography">
@@ -39,7 +40,7 @@
 <div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header class="dock">
   <a class="dock__logo" href="index.html" aria-label="PinkPantheress fan archive, home"><svg class="ico" aria-hidden="true"><use href="#i-bow"/></svg><span>pp.archive</span></a>
-  <nav class="dock__nav" id="site-nav" aria-label="Main"><a href="index.html" data-nav="home"><span class="n">01</span>Home</a><a href="discography.html" data-nav="discography"><span class="n">02</span>Discography</a><a href="songs.html" data-nav="songs"><span class="n">03</span>Songs</a><a href="gallery.html" data-nav="gallery"><span class="n">04</span>Gallery</a><a href="about.html" data-nav="about"><span class="n">05</span>About</a><a href="play.html" data-nav="play"><span class="n">06</span>Play</a></nav>
+  <nav class="dock__nav" id="site-nav" aria-label="Main"><a href="index.html" data-nav="home"><span class="n">01</span>Home</a><a href="discography.html" data-nav="discography"><span class="n">02</span>Discography</a><a href="songs.html" data-nav="songs"><span class="n">03</span>Songs</a><a href="gallery.html" data-nav="gallery"><span class="n">04</span>Gallery</a><a href="about.html" data-nav="about"><span class="n">05</span>About</a><a href="lore.html" data-nav="lore"><span class="n">06</span>Lore</a><a href="play.html" data-nav="play"><span class="n">07</span>Play</a></nav>
   <div class="dock__right"><span class="dock__clock mono" id="clock" aria-hidden="true">--:--</span>
   <button class="dock__burger" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menu</span><i></i></button></div>
 </header>
@@ -48,7 +49,7 @@
 <header class="pagehead pagehead--disc">
   <p class="mono pagehead__no" data-reveal>02 &mdash; The music archive</p>
   <h1 class="pagehead__t" data-reveal="60"><span>Disc</span><em>ography</em></h1>
-  <p class="pagehead__d" data-reveal="120">Two mixtapes, four years apart. Open either one for its own page: artwork, tracklist, notes on every song and ways to listen.</p>
+  <p class="pagehead__d" data-reveal="120">Two mixtapes, four years apart. Open either one for its own page, then use the album wall below to hear everything through Spotify.</p>
   <svg class="pagehead__spark ico" aria-hidden="true"><use href="#i-sparkle"/></svg>
 </header>
 
@@ -57,17 +58,17 @@
   <div class="spread__art" data-reveal>
     <div class="spread__disc cd" aria-hidden="true"></div>
     <button class="spread__cover" type="button" data-open-release="to-hell-with-it" aria-label="Open the to hell with it release page" data-tilt>
-      <img src="assets/album-art/to-hell-with-it.jpg" width="1000" height="1000" alt="Fan-made sleeve for To Hell With It: a pink and lavender window on a blurred silver CD">
+      <img src="assets/album-art/to-hell-with-it.jpg" width="1000" height="1000" alt="Fan-made sleeve for To Hell With It: a window on a blurred silver CD">
       <span class="rel-sheen" aria-hidden="true"></span>
     </button>
     <span class="hand spread__note">fan-made sleeve &#9825;</span>
   </div>
   <div class="spread__text" data-reveal="100">
-    <p class="mono spread__meta"><b>2021</b> &middot; debut mixtape &middot; 10 files</p>
+    <p class="mono spread__meta"><b>2021</b> &middot; debut mixtape &middot; 10 songs</p>
     <h2 class="spread__title" id="h-twi">to hell <em>with it</em></h2>
-    <p class="hand spread__era">the dreamy one &#10023;</p>
-    <p class="spread__blurb">Soft-focus and early-internet. Garage shuffles and jungle breaks under a whisper-close vocal, in eighteen and a half minutes you will want to replay.</p>
-    <ol class="spread__peek mono"><li>Pain</li><li>I must apologise</li><li>Just for Me</li><li>Noticed</li><li class="more">+ 6 more</li></ol>
+    <p class="hand spread__era">the bedroom one &#10023;</p>
+    <p class="spread__blurb">Soft-focus and early-internet. Garage shuffles and jungle breaks under a whisper-close vocal, in eighteen and a half minutes you will want to replay. Number 20 in the UK, and Gold.</p>
+    <ol class="spread__peek mono"><li>Pain</li><li>I must apologise</li><li>Just for Me</li><li>Noticed I Cried</li><li class="more">+ 6 more</li></ol>
     <button class="btn" type="button" data-open-release="to-hell-with-it">Open release <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
   </div>
 </section>
@@ -79,35 +80,38 @@
   <div class="spread__art" data-reveal>
     <div class="spread__disc vinyl" aria-hidden="true"><span class="vinyl__label"></span></div>
     <button class="spread__cover" type="button" data-open-release="fancy-that" aria-label="Open the Fancy That release page" data-tilt>
-      <img src="assets/album-art/fancy-that-cover.jpg" width="1099" height="1099" alt="Fancy That artwork: four frames of one figure in red tartan on a deep blue background">
+      <img src="assets/images/collage-red-crown.jpg" width="1024" height="1024" alt="Fancy That artwork: a crowned figure ringed with roses and lilies and a red phone box on a deep red ground">
       <span class="rel-sheen" aria-hidden="true"></span>
     </button>
     <img class="spread__bow" src="assets/icons/bow.svg" alt="" width="160" height="110" aria-hidden="true">
   </div>
   <div class="spread__text" data-reveal="100">
-    <p class="mono spread__meta"><b>2025</b> &middot; second mixtape &middot; 10 files</p>
+    <p class="mono spread__meta"><b>2025</b> &middot; second mixtape &middot; 9 songs</p>
     <h2 class="spread__title" id="h-ft">Fancy <em>That</em></h2>
-    <p class="hand spread__era">the glossy one &#10023;</p>
-    <p class="spread__blurb">Crowns, tartan, lipstick and Big Ben. A bigger, brighter and very British mixtape: nine tracks, about twenty minutes, number three in the UK.</p>
-    <ol class="spread__peek mono"><li>Illegal</li><li>Girl Like Me</li><li>Tonight</li><li>Stars</li><li class="more">+ 6 more</li></ol>
+    <p class="hand spread__era">the kitsch one &#10023;</p>
+    <p class="spread__blurb">Crowns, phone boxes, tartan and Big Ben. A kitsch, very British, club-ready mixtape: nine tracks, about twenty minutes, number three in the UK.</p>
+    <ol class="spread__peek mono"><li>Illegal</li><li>Girl Like Me</li><li>Tonight</li><li>Stars</li><li class="more">+ 5 more</li></ol>
     <button class="btn" type="button" data-open-release="fancy-that">Open release <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
   </div>
 </section>
 
-<section class="also" aria-labelledby="also-h">
-  <h2 class="cond" id="also-h" data-reveal>Also in her orbit</h2>
-  <ul class="also__list">
-    <li data-reveal><span class="also__y mono">2022</span><span class="also__t">to hell with it (Remixes)</span><span class="also__d">A remix reworking of the whole mixtape, released 28 January 2022.</span><a class="also__a mono" href="https://open.spotify.com/search/PinkPantheress%20to%20hell%20with%20it%20remixes/albums" target="_blank" rel="noopener">Find it <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-    <li data-reveal="60"><span class="also__y mono">2023</span><span class="also__t">Heaven Knows</span><span class="also__d">The debut studio album, which sits between the two mixtapes.</span><a class="also__a mono" href="https://open.spotify.com/search/PinkPantheress%20Heaven%20Knows/albums" target="_blank" rel="noopener">Find it <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-    <li data-reveal="120"><span class="also__y mono">2025</span><span class="also__t">Fancy Some More?</span><span class="also__d">A remix collection of Fancy That, with guests including Anitta, SEVENTEEN, Oklou, JADE and Yves. Released 10 October 2025.</span><a class="also__a mono" href="https://open.spotify.com/search/PinkPantheress%20Fancy%20Some%20More/albums" target="_blank" rel="noopener">Find it <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-  </ul>
+<section class="wall" aria-labelledby="wall-h">
+  <div class="wall__head" data-reveal>
+    <p class="mono">Listen &middot; real covers, real music</p>
+    <h2 id="wall-h">The album <em>wall</em></h2>
+    <p>Everything below plays through Spotify&rsquo;s own player. Signed in to Spotify in this browser you get full songs; otherwise you get 30-second previews. The floating player in the corner keeps going while you browse.</p>
+  </div>
+  <ul class="wall__grid" id="wall"></ul>
+  <div class="wall__artist" data-reveal>
+    <iframe title="PinkPantheress on Spotify: top tracks" src="https://open.spotify.com/embed/artist/78rUTD7y6Cy67W1RVzYs7t?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  </div>
 </section>
 
 <footer class="foot">
   <div class="foot__mark" aria-hidden="true">pinkpantheress</div>
   <div class="foot__row">
     <p class="mono foot__fine">Unofficial fan archive. Not affiliated with PinkPantheress, Warner Records or Parlophone. Music and artwork belong to their owners. Built by Mikey-0000 with love, bows and too many sparkles.</p>
-    <nav class="foot__nav mono" aria-label="Footer"><a href="index.html">Home</a><a href="discography.html">Discography</a><a href="songs.html">Songs</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="play.html">Play</a></nav>
+    <nav class="foot__nav mono" aria-label="Footer"><a href="index.html">Home</a><a href="discography.html">Discography</a><a href="songs.html">Songs</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="lore.html">Lore</a><a href="play.html">Play</a></nav>
   </div>
 </footer>
 </main>
@@ -117,5 +121,6 @@
 <script src="js/discography.js"></script>
 <script src="js/gallery.js"></script>
 <script src="js/play.js"></script>
+<script src="js/lore.js"></script>
 </body>
 </html>
