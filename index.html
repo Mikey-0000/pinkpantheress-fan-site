@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PinkPantheress Fan Archive: Fancy That × To Hell With It</title>
+<meta name="description" content="An unofficial, interactive fan archive for PinkPantheress: discography, song explorer, gallery and a floating MP3 player.">
+<meta name="theme-color" content="#641B39">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/discography.css">
+<link rel="stylesheet" href="css/editorial.css">
+<link rel="stylesheet" href="css/animations.css">
+<script>document.documentElement.className+=' js';</script>
+</head>
+<body data-page="home">
+<a class="skip" href="#page">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.5l3 6.9 7.5.7-5.7 5 1.7 7.4L12 17.6 5.5 21.5l1.7-7.4-5.7-5 7.5-.7z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5h2.5v14H5zM20 5v14L8.5 12z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M16.5 5H19v14h-2.5zM4 5l11.5 7L4 19z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5l-1.8-1.8L9 13.9 5.8 10.7z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5.6 4.2L12 10.6l6.4-6.4 1.4 1.4L13.4 12l6.4 6.4-1.4 1.4L12 13.4l-6.4 6.4-1.4-1.4L10.6 12 4.2 5.6z"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3l5.5 5.5H14V15h-4V8.5H6.5zM4 17h16v3.5H4z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 6h11v11h-2V9.4L6.7 18.7 5.3 17.3 14.6 8H7z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M5 8l7 8 7-8z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M5 16l7-8 7 8z"/></symbol>
+</defs></svg>
+<div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header class="dock">
+  <a class="dock__logo" href="index.html" aria-label="PinkPantheress fan archive, home"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span>pp.archive</span></a>
+  <nav class="dock__nav" id="site-nav" aria-label="Main"><a href="index.html" data-nav="home"><span class="n">01</span>Home</a><a href="discography.html" data-nav="discography"><span class="n">02</span>Discography</a><a href="songs.html" data-nav="songs"><span class="n">03</span>Songs</a><a href="gallery.html" data-nav="gallery"><span class="n">04</span>Gallery</a><a href="about.html" data-nav="about"><span class="n">05</span>About</a></nav>
+  <div class="dock__right"><span class="dock__clock mono" id="clock" aria-hidden="true">--:--</span>
+  <button class="dock__burger" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menu</span><i></i></button></div>
+</header>
+<main id="page" class="page page--home">
+
+<section class="hero" id="top">
+  <div class="hero__bg" aria-hidden="true"><span class="hero__sun" data-parallax="0.07"></span><span class="hero__grid"></span></div>
+  <p class="hero__kicker mono">Unofficial fan archive &mdash; fancy that &times; to hell with it &mdash; est. 2021</p>
+  <h1 class="wordmark" aria-label="PinkPantheress">
+    <span class="wm wm--1" aria-hidden="true">Pink</span>
+    <span class="wm wm--2" aria-hidden="true">Pantheress</span>
+  </h1>
+  <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="stamp-circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+    <circle cx="100" cy="100" r="96" fill="#F02B87"/><circle cx="100" cy="100" r="62" fill="#FFF5F0"/>
+    <text class="stamp__t"><textPath href="#stamp-circ" textLength="486" lengthAdjust="spacing">fancy that &#9733; to hell with it &#9733; fancy that &#9733; to hell with it &#9733;</textPath></text>
+    <use href="#i-sparkle" x="76" y="76" width="48" height="48" fill="#641B39"/></svg>
+
+  <div class="hero__stage">
+    <div class="hero__intro" data-reveal>
+      <p class="hero__lede">Songs about two minutes long that feel like a whole afternoon. Garage drums, sampled melodies, a whisper-close vocal &mdash; collected here across two eras.</p>
+      <div class="hero__btns">
+        <a class="btn" href="discography.html">Enter the archive</a>
+        <button class="btn btn--ghost" type="button" data-open-player>Open the player</button>
+      </div>
+      <div class="win win--mini">
+        <div class="win__bar"><span>now_featuring.exe</span><span class="win__btns" aria-hidden="true"><b></b><b></b></span></div>
+        <div class="win__body">
+          <p class="mono">Track pick</p>
+          <p class="win__big">Tonight</p>
+          <p class="mono win__sub">Fancy That &middot; 2025</p>
+          <button class="btn btn--small" type="button" data-play-song="fancy-that-tonight"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg> Play in the player</button>
+        </div>
+      </div>
+    </div>
+
+    <figure class="cut cut--a" data-tilt data-parallax="-0.05">
+      <div class="cut__img"><img src="assets/images/collage-red-crown.jpg" width="1024" height="1024" alt="Red collage artwork: a woman in a small jewelled crown among roses, lilies, a red phone box, lipstick and a glittering star" fetchpriority="high"></div>
+      <span class="tape tape--l" aria-hidden="true"></span><span class="tape tape--r" aria-hidden="true"></span>
+      <figcaption class="note note--a hand">the crown era <svg class="note__arrow" viewBox="0 0 80 50" aria-hidden="true"><path d="M4 8C30 4 58 14 70 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M60 38l11 5 1-12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></figcaption>
+    </figure>
+
+    <figure class="cut cut--b" data-tilt data-parallax="0.06">
+      <div class="cut__img"><img src="assets/images/storm-picket-fence.jpg" width="1024" height="1024" alt="Night-time photo of a figure with long braids behind a white picket fence, a pale house and lightning in the sky" loading="eager"></div>
+      <span class="tape tape--l" aria-hidden="true"></span>
+      <figcaption class="note note--b hand">storms &amp; picket fences</figcaption>
+    </figure>
+  </div>
+
+  <img class="float float--bow1" src="assets/icons/bow.svg" alt="" width="160" height="110" aria-hidden="true">
+  <img class="float float--bow2" src="assets/icons/bow.svg" alt="" width="160" height="110" aria-hidden="true">
+  <svg class="float float--s1 ico" aria-hidden="true"><use href="#i-sparkle"/></svg>
+  <svg class="float float--s2 ico" aria-hidden="true"><use href="#i-sparkle"/></svg>
+  <svg class="float float--h1 ico" aria-hidden="true"><use href="#i-heart"/></svg>
+  <svg class="float float--st1 ico" aria-hidden="true"><use href="#i-star"/></svg>
+
+  <div class="ribbons" aria-hidden="true">
+    <div class="ribbon ribbon--a marquee" data-marquee="mix" data-speed="46"></div>
+    <div class="ribbon ribbon--b marquee marquee--rev" data-marquee="albums" data-speed="36"></div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="intro__label" data-reveal><span class="hand">01</span><span class="cond">The universe</span></div>
+  <div class="intro__text" data-reveal="80">
+    <p class="dropcap">PinkPantheress is a British singer, songwriter and producer whose bedroom-made songs turned into a world of their own. Her sound folds UK garage and drum and bass breaks around hushed, confessional vocals, and her best songs are over before you are ready for them.</p>
+    <p>This site is a fan-made corner of the internet for the two mixtapes that define her so far: <em>to hell with it</em> (2021) and <em>Fancy That</em> (2025). Wander through the discography, hunt through every song, flick through the picture archive, or switch on the player and load your own files to hear them in here.</p>
+  </div>
+  <ul class="intro__stats" data-reveal="140">
+    <li><b>2</b><span class="mono">mixtapes</span></li>
+    <li><b>20</b><span class="mono">songs indexed</span></li>
+    <li><b>2021&ndash;25</b><span class="mono">two eras</span></li>
+    <li><b>100%</b><span class="mono">unofficial</span></li>
+  </ul>
+</section>
+
+<section class="featured" data-theme="ft" aria-labelledby="feat-h">
+  <div class="featured__tartan" aria-hidden="true"></div>
+  <p class="mono featured__label">&#9733; Featured release</p>
+  <div class="featured__art" data-tilt data-reveal>
+    <div class="vinyl featured__vinyl" aria-hidden="true"><span class="vinyl__label"></span></div>
+    <img class="featured__cover" src="assets/album-art/fancy-that-cover.jpg" width="1099" height="1099" alt="Fancy That artwork: four frames of one figure in red tartan on a deep blue background" loading="lazy">
+    <span class="rel-sheen" aria-hidden="true"></span>
+  </div>
+  <div class="featured__text" data-reveal="120">
+    <h2 class="featured__title" id="feat-h">Fancy <em>That</em></h2>
+    <p class="hand featured__era">the glossy one &#10023;</p>
+    <p class="mono">Mixtape &middot; 9 May 2025 &middot; Warner Records UK</p>
+    <p class="featured__copy">Tartan, crowns, lipstick and Big Ben. A louder, brighter, very British second mixtape, nine tracks and about twenty minutes, that reached number three in the UK and made the 2025 Mercury Prize shortlist.</p>
+    <ul class="featured__chips mono"><li>UK #3</li><li>Mercury shortlist</li><li>with The Dare</li></ul>
+    <div class="hero__btns">
+      <a class="btn" href="discography.html#fancy-that">Open the release</a>
+      <button class="btn btn--ghost" type="button" data-play-release="fancy-that"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg> Play the tracklist</button>
+    </div>
+  </div>
+</section>
+
+<section class="dial-sec" aria-labelledby="dial-h">
+  <header class="dial-sec__head" data-reveal>
+    <p class="mono">Era dial</p>
+    <h2 id="dial-h">Two eras, <em>one universe</em></h2>
+    <p>Drag across the picture. On the left, flash-bulb glam in full colour. On the right, the same frame run through a soft-focus, early-internet haze, the To Hell With It way of seeing.</p>
+  </header>
+  <div class="dial" style="--pos:50%" data-reveal="100">
+    <div class="dial__stage">
+      <img class="dial__a" src="assets/images/collage-big-ben.jpg" width="736" height="736" alt="Blue, red and white collage: a woman in a crown and red tartan jacket with Big Ben, roses and a silver glitter star" loading="lazy">
+      <div class="dial__b" aria-hidden="true"><img src="assets/images/collage-big-ben.jpg" width="736" height="736" alt="" loading="lazy"><span class="dial__date mono">&rsquo;21 10 15</span></div>
+      <span class="dial__line" aria-hidden="true"><i>&#8596;</i></span>
+      <span class="dial__tag dial__tag--a mono">Fancy That</span>
+      <span class="dial__tag dial__tag--b mono">to hell with it</span>
+    </div>
+    <label class="sr-only" for="dial-range">Era dial: slide between Fancy That and To Hell With It</label>
+    <input id="dial-range" type="range" min="0" max="100" value="50" step="1">
+    <div class="dial__btns">
+      <button type="button" class="btn btn--small btn--ghost" data-dial-to="100">Fancy That</button>
+      <button type="button" class="btn btn--small btn--ghost" data-dial-to="50">Blend</button>
+      <button type="button" class="btn btn--small btn--ghost" data-dial-to="0">to hell with it</button>
+    </div>
+  </div>
+</section>
+
+<section class="desk" aria-labelledby="desk-h">
+  <div class="desk__bg" aria-hidden="true"><img src="assets/images/collage-red-crown.jpg" alt="" width="1024" height="1024" loading="lazy" data-parallax="0.05"></div>
+  <header class="desk__head" data-reveal>
+    <p class="mono">Early-2000s corner</p>
+    <h2 id="desk-h">my_desktop<span>.exe</span></h2>
+    <p class="hand">drag the windows around. click a song to send it to the player.</p>
+  </header>
+  <div class="desk__area">
+    <article class="win win--tracks" data-win="tracks" style="left:4%;top:6%">
+      <div class="win__bar"><span>tracklist.txt</span><span class="win__btns"><button type="button" data-win-close aria-label="Close tracklist.txt">&times;</button></span></div>
+      <div class="win__body"><ol class="mini-tracks" data-fill-tracks></ol></div>
+    </article>
+    <article class="win win--readme" data-win="readme" style="left:38%;top:4%">
+      <div class="win__bar"><span>readme.txt</span><span class="win__btns"><button type="button" data-win-close aria-label="Close readme.txt">&times;</button></span></div>
+      <div class="win__body">
+        <p class="mono">&gt; welcome</p>
+        <p>this is a fan-built archive. no audio is bundled, so the player is honest: load your own files, or add some to <code>assets/audio</code> if you host a copy of this site.</p>
+        <p class="mono">&gt; tip</p>
+        <p>look for the little pink player in the corner. it remembers your playlist.</p>
+      </div>
+    </article>
+    <article class="win win--disc" data-win="disc" style="left:68%;top:14%">
+      <div class="win__bar"><span>my_cd.exe</span><span class="win__btns"><button type="button" data-win-close aria-label="Close my_cd.exe">&times;</button></span></div>
+      <div class="win__body win__body--center"><div class="cd cd--big is-spinning" data-spin-cd role="button" tabindex="0" aria-label="Spin or stop the disc"></div><p class="mono">click the disc to stop it</p></div>
+    </article>
+    <p class="sticky hand" style="left:42%;top:62%" data-reveal>don&rsquo;t forget to burn the good ones &#9825;</p>
+  </div>
+  <div class="desk__bar" role="toolbar" aria-label="Open windows">
+    <span class="desk__start"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg> start</span>
+    <button type="button" class="desk__task" data-task="tracks" aria-pressed="true">tracklist.txt</button>
+    <button type="button" class="desk__task" data-task="readme" aria-pressed="true">readme.txt</button>
+    <button type="button" class="desk__task" data-task="disc" aria-pressed="true">my_cd.exe</button>
+  </div>
+</section>
+
+<section class="enter" aria-labelledby="enter-h">
+  <p class="mono enter__label" id="enter-h">Enter the archive</p>
+  <ul class="enter__list">
+    <li class="enter__row" data-reveal><a href="discography.html"><span class="enter__n mono">02</span><span class="enter__t">Discography</span><span class="enter__d mono">two mixtapes, two worlds</span><svg class="ico enter__go" aria-hidden="true"><use href="#i-arrow"/></svg><img class="enter__peek" src="assets/album-art/to-hell-with-it.jpg" alt="" width="240" height="240" loading="lazy"></a></li>
+    <li class="enter__row" data-reveal="60"><a href="songs.html"><span class="enter__n mono">03</span><span class="enter__t">Songs</span><span class="enter__d mono">search, filter, playlist</span><svg class="ico enter__go" aria-hidden="true"><use href="#i-arrow"/></svg><img class="enter__peek" src="assets/images/detail-crown.jpg" alt="" width="240" height="240" loading="lazy"></a></li>
+    <li class="enter__row" data-reveal="120"><a href="gallery.html"><span class="enter__n mono">04</span><span class="enter__t">Gallery</span><span class="enter__d mono">the scrapbook</span><svg class="ico enter__go" aria-hidden="true"><use href="#i-arrow"/></svg><img class="enter__peek" src="assets/images/box-frame-tr.jpg" alt="" width="240" height="240" loading="lazy"></a></li>
+    <li class="enter__row" data-reveal="180"><a href="about.html"><span class="enter__n mono">05</span><span class="enter__t">About</span><span class="enter__d mono">the artist, in print</span><svg class="ico enter__go" aria-hidden="true"><use href="#i-arrow"/></svg><img class="enter__peek" src="assets/images/detail-big-ben.jpg" alt="" width="240" height="240" loading="lazy"></a></li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <div class="foot__mark" aria-hidden="true">pinkpantheress</div>
+  <div class="foot__row">
+    <p class="mono foot__fine">Unofficial fan archive. Not affiliated with PinkPantheress, Warner Records or Parlophone. Music and artwork belong to their owners. Made with love, glitter and too many sparkles.</p>
+    <nav class="foot__nav mono" aria-label="Footer"><a href="index.html">Home</a><a href="discography.html">Discography</a><a href="songs.html">Songs</a><a href="gallery.html">Gallery</a><a href="about.html">About</a></nav>
+  </div>
+</footer>
+</main>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/player.js"></script>
+<script src="js/discography.js"></script>
+<script src="js/gallery.js"></script>
+</body>
+</html>

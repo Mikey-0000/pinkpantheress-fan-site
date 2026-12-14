@@ -1,0 +1,59 @@
+/* ==========================================================================
+   animations.css — keyframes, reveals, page-transition curtain, cursor.
+   Everything respects prefers-reduced-motion at the bottom of the file.
+   ========================================================================== */
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+@keyframes eq{from{transform:scaleY(1)}to{transform:scaleY(4.6)}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes needs{0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,.3)}50%{box-shadow:0 0 0 4px var(--cream),0 0 18px 4px rgba(255,255,255,.7)}}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0);translate:0 .08em}to{clip-path:inset(-12% -2% -12% -2%);translate:0 0}}
+@keyframes trail{from{opacity:.95;transform:translate(0,0) rotate(0deg) scale(1)}to{opacity:0;transform:translate(0,24px) rotate(var(--tr,60deg)) scale(.2)}}
+@keyframes rise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+
+/* scroll reveals (only hidden when JS is running) */
+.js [data-reveal]{opacity:0;translate:0 30px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
+.js [data-reveal].in{opacity:1;translate:0 0}
+
+/* hero entrance */
+.wm{animation:wipe 1.1s var(--ease) both}
+.wm--2{animation-delay:.18s}
+.hero__kicker{animation:rise .8s .1s both}
+.cut--a{animation:rise 1s .55s var(--ease) backwards}
+.cut--b{animation:rise 1s .75s var(--ease) backwards}
+.stamp,.float{animation-fill-mode:both}
+
+/* page-transition curtain */
+.curtain{position:fixed;inset:0;z-index:200;display:flex;pointer-events:none}
+.curtain i{flex:1;transform:scaleY(0);transform-origin:bottom;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.curtain i:nth-child(1){background:var(--burg)}
+.curtain i:nth-child(2){background:var(--hot);transition-delay:.05s}
+.curtain i:nth-child(3){background:var(--baby);transition-delay:.1s}
+.curtain i:nth-child(4){background:var(--cream);transition-delay:.15s}
+.curtain[data-state=in]{pointer-events:auto}
+.curtain[data-state=in] i{transform:scaleY(1)}
+.curtain[data-state=out] i{transform:scaleY(0);transform-origin:top}
+.curtain[data-state=idle] i{transition:none}
+
+/* custom cursor: a sparkle + a lagging ring (fine pointers only) */
+.cursor,.cursor-ring{position:fixed;left:0;top:0;z-index:300;pointer-events:none;opacity:0;transition:opacity .2s}
+.cursor{width:22px;height:22px;margin:-11px 0 0 -11px;color:var(--hot)}
+.cursor svg{width:100%;height:100%;fill:currentColor;filter:drop-shadow(1px 1px 0 var(--burg))}
+.cursor-ring{width:44px;height:44px;margin:-22px 0 0 -22px;border:1.5px solid var(--hot);border-radius:50%;transition:opacity .2s,width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),background .25s}
+.cursor-ring.is-link{width:72px;height:72px;margin:-36px 0 0 -36px;background:rgba(240,43,135,.14)}
+html.cursor-live .cursor,html.cursor-live .cursor-ring{opacity:1}
+html.has-cursor,html.has-cursor *{cursor:none!important}
+html.has-cursor.cursor-text *{cursor:text!important}
+html.has-cursor.cursor-text .cursor,html.has-cursor.cursor-text .cursor-ring{opacity:0}
+.trail{position:fixed;z-index:290;width:14px;height:14px;margin:-7px 0 0 -7px;background:currentColor;pointer-events:none;
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:trail .9s ease-out forwards}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .js [data-reveal],.js .shot{opacity:1;translate:none}
+  .marquee__track{animation:none}
+  .curtain{display:none}
+}

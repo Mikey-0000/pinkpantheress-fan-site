@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Song Explorer: PinkPantheress Fan Archive</title>
+<meta name="description" content="Search and filter every song in the archive, keep a lyric notebook and build a playlist.">
+<meta name="theme-color" content="#641B39">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/discography.css">
+<link rel="stylesheet" href="css/editorial.css">
+<link rel="stylesheet" href="css/animations.css">
+<script>document.documentElement.className+=' js';</script>
+</head>
+<body data-page="songs">
+<a class="skip" href="#page">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.5l3 6.9 7.5.7-5.7 5 1.7 7.4L12 17.6 5.5 21.5l1.7-7.4-5.7-5 7.5-.7z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5h2.5v14H5zM20 5v14L8.5 12z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M16.5 5H19v14h-2.5zM4 5l11.5 7L4 19z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5l-1.8-1.8L9 13.9 5.8 10.7z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5.6 4.2L12 10.6l6.4-6.4 1.4 1.4L13.4 12l6.4 6.4-1.4 1.4L12 13.4l-6.4 6.4-1.4-1.4L10.6 12 4.2 5.6z"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3l5.5 5.5H14V15h-4V8.5H6.5zM4 17h16v3.5H4z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 6h11v11h-2V9.4L6.7 18.7 5.3 17.3 14.6 8H7z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M5 8l7 8 7-8z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M5 16l7-8 7 8z"/></symbol>
+</defs></svg>
+<div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header class="dock">
+  <a class="dock__logo" href="index.html" aria-label="PinkPantheress fan archive, home"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span>pp.archive</span></a>
+  <nav class="dock__nav" id="site-nav" aria-label="Main"><a href="index.html" data-nav="home"><span class="n">01</span>Home</a><a href="discography.html" data-nav="discography"><span class="n">02</span>Discography</a><a href="songs.html" data-nav="songs"><span class="n">03</span>Songs</a><a href="gallery.html" data-nav="gallery"><span class="n">04</span>Gallery</a><a href="about.html" data-nav="about"><span class="n">05</span>About</a></nav>
+  <div class="dock__right"><span class="dock__clock mono" id="clock" aria-hidden="true">--:--</span>
+  <button class="dock__burger" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menu</span><i></i></button></div>
+</header>
+<main id="page" class="page page--songs">
+
+<header class="pagehead pagehead--songs">
+  <p class="mono pagehead__no" data-reveal>03 &mdash; Song explorer</p>
+  <h1 class="pagehead__t" data-reveal="60"><span>Every</span> <em>song,</em> <span>one search away</span></h1>
+  <p class="pagehead__d" data-reveal="120">Search the archive, filter by release, open a song for its note and links, keep your own lyric notebook, and build a playlist in the notebook on the right.</p>
+</header>
+
+<div class="explorer">
+  <div class="explorer__main">
+    <div class="win win--find">
+      <div class="win__bar"><span>find: songs</span><span class="win__btns" aria-hidden="true"><b></b><b></b></span></div>
+      <div class="win__body">
+        <div class="find__row">
+          <label class="mono" for="song-search">Search</label>
+          <input id="song-search" type="search" placeholder="try &ldquo;stars&rdquo;, &ldquo;2021&rdquo; or &ldquo;fancy&rdquo;" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="find__chips" role="group" aria-label="Filter songs">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="to-hell-with-it" aria-pressed="false">to hell with it</button>
+          <button class="chip" type="button" data-filter="fancy-that" aria-pressed="false">Fancy That</button>
+          <button class="chip" type="button" data-filter="mine" aria-pressed="false">In my playlist</button>
+        </div>
+        <div class="find__row find__row--sort">
+          <label class="mono" for="song-sort">Sort</label>
+          <select id="song-sort"><option value="release">Release order</option><option value="az">A to Z</option><option value="za">Z to A</option><option value="new">Newest first</option></select>
+          <span class="mono find__count" id="song-count" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+    <ol class="songlist" aria-label="Songs"></ol>
+  </div>
+
+  <aside class="pl" aria-label="My playlist">
+    <div class="pl__spiral" aria-hidden="true"></div>
+    <label class="sr-only" for="pl-name">Playlist name</label>
+    <input id="pl-name" class="pl__name hand" maxlength="40" value="my playlist" autocomplete="off">
+    <p class="mono pl__count" id="pl-count">0 songs</p>
+    <ol class="pl__list" aria-label="Songs in your playlist"></ol>
+    <div class="pl__actions">
+      <button class="btn btn--small" type="button" data-pl-playall>Play all</button>
+      <button class="btn btn--small btn--ghost" type="button" data-pl-copy>Copy list</button>
+      <button class="btn btn--small btn--ghost" type="button" data-pl-clear>Clear</button>
+    </div>
+    <p class="mono pl__fine">Saved in this browser only.</p>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot__mark" aria-hidden="true">pinkpantheress</div>
+  <div class="foot__row">
+    <p class="mono foot__fine">Unofficial fan archive. Not affiliated with PinkPantheress, Warner Records or Parlophone. Music and artwork belong to their owners. Made with love, glitter and too many sparkles.</p>
+    <nav class="foot__nav mono" aria-label="Footer"><a href="index.html">Home</a><a href="discography.html">Discography</a><a href="songs.html">Songs</a><a href="gallery.html">Gallery</a><a href="about.html">About</a></nav>
+  </div>
+</footer>
+</main>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/player.js"></script>
+<script src="js/discography.js"></script>
+<script src="js/gallery.js"></script>
+</body>
+</html>
