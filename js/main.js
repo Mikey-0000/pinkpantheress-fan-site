@@ -268,22 +268,54 @@
   function initDial() {
     $$('.dial').forEach(function (d) {
       var input = $('input[type=range]', d);
-      var set = function (v) { d.style.setProperty('--pos', v + '%'); };
-      set(input.value);
-      input.addEventListener('input', function () { set(input.value); });
-      var dragging = false;
-      var fromPointer = function (e) {
-        var r = $('.dial__stage', d).getBoundingClientRect();
-        var v = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
-        input.value = v; set(v);
-      };
       var stage = $('.dial__stage', d);
-      stage.addEventListener('pointerdown', function (e) { dragging = true; stage.setPointerCapture(e.pointerId); fromPointer(e); });
-      stage.addEventListener('pointermove', function (e) { if (dragging) fromPointer(e); });
-      stage.addEventListener('pointerup', function () { dragging = false; });
-      $$('[data-dial-to]', d).forEach(function (b) {
-        b.addEventListener('click', function () { input.value = b.dataset.dialTo; set(b.dataset.dialTo); });
+      var set = function (v) { v = Math.min(100, Math.max(0, +v)); d.style.setProperty('--pos', v + '%'); input.value = v; };
+      set(input.value);
+      input.addEventListener('input', function () { stop(); set(input.value); });
+      var anim = null;
+      function stop() { if (anim) { cancelAnimationFrame(anim); anim = null; } d.classList.remove('is-hint'); }
+      function xToVal(x) { var r = stage.getBoundingClientRect(); return ((x - r.left) / r.width) * 100; }
+      /* pointer events (mouse, pen, most touch) */
+      var dragging = false;
+      stage.addEventListener('pointerdown', function (e) { stop(); dragging = true; try { stage.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } set(xToVal(e.clientX)); });
+      stage.addEventListener('pointermove', function (e) { if (dragging) set(xToVal(e.clientX)); });
+      var up = function () { dragging = false; };
+      stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+      /* touch fallback for iOS Safari: horizontal swipes move the dial, vertical swipes still scroll the page */
+      var t0 = null, horiz = null;
+      stage.addEventListener('touchstart', function (e) { stop(); var t = e.touches[0]; t0 = { x: t.clientX, y: t.clientY }; horiz = null; set(xToVal(t.clientX)); }, { passive: true });
+      stage.addEventListener('touchmove', function (e) {
+        if (!t0) return;
+        var t = e.touches[0];
+        if (horiz === null && (Math.abs(t.clientX - t0.x) > 6 || Math.abs(t.clientY - t0.y) > 6)) horiz = Math.abs(t.clientX - t0.x) >= Math.abs(t.clientY - t0.y);
+        if (horiz) { e.preventDefault(); set(xToVal(t.clientX)); }
+      }, { passive: false });
+      stage.addEventListener('touchend', function () { t0 = null; });
+      stage.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { set(+input.value - 5); e.preventDefault(); }
+        if (e.key === 'ArrowRight') { set(+input.value + 5); e.preventDefault(); }
       });
+      $$('[data-dial-to]', d).forEach(function (b) {
+        b.addEventListener('click', function () {
+          stop();
+          var from = +input.value, to = +b.dataset.dialTo, t = 0;
+          var step = function () { t += 0.08; var k = 1 - Math.pow(1 - Math.min(1, t), 3); set(from + (to - from) * k); anim = t < 1 ? requestAnimationFrame(step) : null; };
+          anim = requestAnimationFrame(step);
+        });
+      });
+      /* a little demo sweep the first time it scrolls into view, so it is obvious it moves */
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        d.classList.add('is-hint');
+        var io = new IntersectionObserver(function (es) {
+          if (!es[0].isIntersecting) return;
+          io.disconnect();
+          var t = 0;
+          var step = function () { t += 0.012; set(50 + Math.sin(t * Math.PI * 2) * 40 * (1 - t)); anim = t < 1 ? requestAnimationFrame(step) : (set(50), d.classList.remove('is-hint'), null); };
+          anim = requestAnimationFrame(step);
+        }, { threshold: 0.6 });
+        io.observe(stage);
+        PP.onLeave(function () { io.disconnect(); stop(); });
+      }
     });
   }
 
