@@ -108,6 +108,7 @@
     els.root.classList.toggle('is-playing', playing);
     els.cd.classList.toggle('is-spinning', playing);
     els.fabcd.classList.toggle('is-spinning', playing);
+    els.fabcd.style.backgroundImage = s ? 'url("' + s.art + '")' : '';
     els.play.innerHTML = PP.icon(playing ? 'pause' : 'play');
     els.play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
     if (st.mode === 'loading') status('LOADING SPOTIFY');
@@ -119,7 +120,11 @@
     document.dispatchEvent(new CustomEvent('pp:player', { detail: { id: st.id, playing: playing, hasAudio: true } }));
     if ('mediaSession' in navigator && s) {
       try {
-        navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: 'PinkPantheress', album: s.releaseTitle });
+        navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: 'PinkPantheress', album: s.releaseTitle, artwork: [{ src: new URL(s.art, location.href).href, sizes: '1024x1024' }] });
+        if (!refresh.ms) {
+          refresh.ms = true;
+          [['play', function () { PP.player.toggle(); }], ['pause', function () { PP.player.toggle(); }], ['previoustrack', function () { PP.player.prev(); }], ['nexttrack', function () { PP.player.next(); }]].forEach(function (a) { try { navigator.mediaSession.setActionHandler(a[0], a[1]); } catch (x) { /* unsupported action */ } });
+        }
       } catch (e) { /* unsupported */ }
     }
   }

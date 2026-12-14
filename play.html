@@ -4,9 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Play: PinkPantheress Fan Archive</title>
-<meta name="description" content="A coquette sticker studio and a checkerboard memory game.">
+<meta name="description" content="Sticker studio, memory game, sample-flip lab, quiz, stopwatch and a mood matcher.">
 <meta name="theme-color" content="#521A2E">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="pp.archive">
 <link rel="preload" href="assets/fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
@@ -15,7 +20,8 @@
 <link rel="stylesheet" href="css/animations.css">
 <link rel="stylesheet" href="css/coquette.css">
 <link rel="stylesheet" href="css/lore.css">
-<script>document.documentElement.className+=' js';</script>
+<link rel="stylesheet" href="css/extras.css">
+<script>document.documentElement.className+=' js';try{if(localStorage.getItem('pp.theme')==='y2k')document.documentElement.setAttribute('data-theme','y2k')}catch(e){}</script>
 </head>
 <body data-page="play">
 <a class="skip" href="#page">Skip to content</a>
@@ -40,8 +46,8 @@
 <div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header class="dock">
   <a class="dock__logo" href="index.html" aria-label="PinkPantheress fan archive, home"><svg class="ico" aria-hidden="true"><use href="#i-bow"/></svg><span>pp.archive</span></a>
-  <nav class="dock__nav" id="site-nav" aria-label="Main"><a href="index.html" data-nav="home"><span class="n">01</span>Home</a><a href="discography.html" data-nav="discography"><span class="n">02</span>Discography</a><a href="songs.html" data-nav="songs"><span class="n">03</span>Songs</a><a href="gallery.html" data-nav="gallery"><span class="n">04</span>Gallery</a><a href="about.html" data-nav="about"><span class="n">05</span>About</a><a href="lore.html" data-nav="lore"><span class="n">06</span>Lore</a><a href="play.html" data-nav="play"><span class="n">07</span>Play</a></nav>
-  <div class="dock__right"><span class="dock__clock mono" id="clock" aria-hidden="true">--:--</span>
+  <nav class="dock__nav" id="site-nav" aria-label="Main"><a href="index.html" data-nav="home"><span class="n">01</span>Home</a><a href="discography.html" data-nav="discography"><span class="n">02</span>Discography</a><a href="songs.html" data-nav="songs"><span class="n">03</span>Songs</a><a href="gallery.html" data-nav="gallery"><span class="n">04</span>Gallery</a><a href="about.html" data-nav="about"><span class="n">05</span>About</a><a href="lore.html" data-nav="lore"><span class="n">06</span>Lore</a><a href="play.html" data-nav="play"><span class="n">07</span>Play</a><a href="make.html" data-nav="make"><span class="n">08</span>Make</a></nav>
+  <div class="dock__right"><button class="dock__theme mono" type="button" id="theme-btn" aria-pressed="false" title="Switch look: Fancy That or Y2K gloss"><span>Fancy</span></button><span class="dock__clock mono" id="clock" aria-hidden="true">--:--</span>
   <button class="dock__burger" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menu</span><i></i></button></div>
 </header>
 <main id="page" class="page page--play">
@@ -49,7 +55,7 @@
 <header class="pagehead pagehead--play">
   <p class="mono pagehead__no" data-reveal>07 &mdash; Play</p>
   <h1 class="pagehead__t" data-reveal="60"><span>Dress it,</span> <em>match it</em></h1>
-  <p class="pagehead__d" data-reveal="120">Little toys in the Fancy That spirit: make your own four-frame cover from a photo, pin stickers on the artwork, match the checkerboard, take the sample quiz, get a song for your mood, or spin a record.</p>
+  <p class="pagehead__d" data-reveal="120">Little toys in the Fancy That spirit (the cover, poster and ticket makers have moved to Make): pin stickers on the artwork, match the checkerboard, take the sample quiz, get a song for your mood, or spin a record.</p>
 </header>
 <div class="play">
   <section class="studio-sec" aria-labelledby="studio-h">
@@ -85,33 +91,38 @@
     <div class="memory__grid" id="mgrid" role="group" aria-label="Memory cards"></div>
     <p class="memory__msg hand" id="mmsg" role="status" aria-live="polite"></p>
   </section>
-  <section class="cover" aria-labelledby="cover-h">
-    <h2 id="cover-h">Make your <em>own cover</em></h2>
-    <p class="play__lede">Drop in a photo and get a four-frame Fancy That sleeve: cobalt boxes, red tartan, a crown if you want one. Your photo stays on your device and is never uploaded.</p>
-    <div class="cover__wrap">
-      <div class="cover__stage"><canvas id="cv" width="1000" height="1000" aria-label="Your Fancy That style cover preview"></canvas></div>
-      <div class="cover__side">
-        <label class="btn btn--small cover__file">Choose a photo<input id="cv-file" type="file" accept="image/*" hidden></label>
-        <label class="cover__field mono">Title<input id="cv-title" type="text" maxlength="22" value="Fancy That"></label>
-        <label class="cover__field mono">Name<input id="cv-name" type="text" maxlength="26" value="" placeholder="your name"></label>
-        <div class="tools" id="cv-opts">
-          <button class="chip" type="button" data-cv="crown" aria-pressed="true">Crown</button>
-          <button class="chip" type="button" data-cv="bow" aria-pressed="true">Bow</button>
-          <button class="chip" type="button" data-cv="tartan" aria-pressed="true">Tartan frame</button>
-        </div>
-        <div class="tools">
-          <button class="btn btn--small btn--ghost" type="button" id="cv-shuffle">Shuffle the frames</button>
-          <button class="btn btn--small" type="button" id="cv-save">Save as picture</button>
-        </div>
-        <p class="mono studio__hint" id="cv-msg" role="status">Showing the Fancy That artwork until you add a photo.</p>
-      </div>
-    </div>
-  </section>
   <section class="mood" aria-labelledby="mood-h">
     <h2 id="mood-h">Song for <em>your mood</em></h2>
     <p class="play__lede">Pick the feeling and I will queue a song for it. These are subjective picks, not official anything.</p>
     <div class="mood__chips" id="mood-chips" role="group" aria-label="Moods"></div>
     <div class="mood__out" id="mood-out" aria-live="polite"><p class="mono">Pick a mood.</p></div>
+  </section>
+  <section class="lab" aria-labelledby="lab-h">
+    <h2 id="lab-h">Sample-flip <em>lab</em></h2>
+    <p class="play__lede">Her sound is chopped breaks and little stolen-feeling melodies. Click the grid to program a loop, press play, then hit Flip to re-chop the melody. Every sound is synthesised right here in your browser, nothing is sampled.</p>
+    <div class="lab__rig">
+      <div class="lab__grid" id="lab-grid" role="group" aria-label="Sequencer"></div>
+      <div class="lab__bar">
+        <button class="btn btn--small" type="button" id="lab-play" aria-pressed="false">Play</button>
+        <button class="btn btn--small btn--ghost" type="button" id="lab-flip">Flip the chops</button>
+        <button class="btn btn--small btn--ghost" type="button" id="lab-clear">Clear</button>
+        <label class="mono lab__tempo">Tempo <input type="range" id="lab-bpm" min="120" max="190" value="168"><output id="lab-bpm-out">168</output></label>
+        <label class="mono lab__tempo">Preset <select id="lab-preset"><option value="jungle">Bedroom jungle</option><option value="two">Two-step</option><option value="skip">Garage skip</option></select></label>
+      </div>
+      <p class="mono studio__hint" id="lab-msg" role="status">Press play. Your browser needs a tap before it will make sound.</p>
+    </div>
+  </section>
+  <section class="sw" aria-labelledby="sw-h">
+    <h2 id="sw-h">Short-song <em>stopwatch</em></h2>
+    <p class="play__lede">Her songs are short. Each round gives you a real song and a clock: stop it at one tenth of the song's length. The numbers vanish after two seconds, so it comes down to feel.</p>
+    <div class="sw__card">
+      <p class="mono sw__round" id="sw-round">Round 1 of 5</p>
+      <p class="sw__target" id="sw-target">Press start</p>
+      <p class="sw__clock" id="sw-clock" aria-live="off">0.00</p>
+      <div class="tools"><button class="btn" type="button" id="sw-go">Start</button><button class="btn btn--ghost" type="button" id="sw-again" hidden>Play again</button></div>
+      <p class="mono" id="sw-out" role="status"></p>
+      <p class="mono sw__best" id="sw-best"></p>
+    </div>
   </section>
   <section class="quiz" aria-labelledby="quiz-h">
     <h2 id="quiz-h">Sample <em>detective</em></h2>
@@ -132,7 +143,7 @@
   <div class="foot__mark" aria-hidden="true">pinkpantheress</div>
   <div class="foot__row">
     <p class="mono foot__fine">Unofficial fan archive. Not affiliated with PinkPantheress, Warner Records or Parlophone. Music and artwork belong to their owners. Built by Mikey-0000 with love, bows and too many sparkles.</p>
-    <nav class="foot__nav mono" aria-label="Footer"><a href="index.html">Home</a><a href="discography.html">Discography</a><a href="songs.html">Songs</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="lore.html">Lore</a><a href="play.html">Play</a></nav>
+    <nav class="foot__nav mono" aria-label="Footer"><a href="index.html">Home</a><a href="discography.html">Discography</a><a href="songs.html">Songs</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="lore.html">Lore</a><a href="play.html">Play</a><a href="make.html">Make</a><button type="button" class="foot__install" id="install-btn">Install as app</button></nav>
   </div>
 </footer>
 </main>
@@ -143,5 +154,6 @@
 <script src="js/gallery.js"></script>
 <script src="js/play.js"></script>
 <script src="js/lore.js"></script>
+<script src="js/extras.js"></script>
 </body>
 </html>

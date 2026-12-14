@@ -395,5 +395,6 @@
     });
   }
 
-  PP.pages.play = function () { studio(); memory(); cover(); mood(); quiz(); spin(); };
+  PP.pages.play = function () { studio(); memory(); mood(); quiz(); spin(); };
+  PP.pages.make = function () { cover(); };
 })();
