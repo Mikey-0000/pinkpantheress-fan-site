@@ -49,7 +49,7 @@
 <header class="pagehead pagehead--play">
   <p class="mono pagehead__no" data-reveal>07 &mdash; Play</p>
   <h1 class="pagehead__t" data-reveal="60"><span>Dress it,</span> <em>match it</em></h1>
-  <p class="pagehead__d" data-reveal="120">Four little toys in the Fancy That spirit: a sticker studio, a checkerboard memory game, a sample quiz and a record you can spin for a random song.</p>
+  <p class="pagehead__d" data-reveal="120">Little toys in the Fancy That spirit: make your own four-frame cover from a photo, pin stickers on the artwork, match the checkerboard, take the sample quiz, get a song for your mood, or spin a record.</p>
 </header>
 <div class="play">
   <section class="studio-sec" aria-labelledby="studio-h">
@@ -84,6 +84,34 @@
     </div>
     <div class="memory__grid" id="mgrid" role="group" aria-label="Memory cards"></div>
     <p class="memory__msg hand" id="mmsg" role="status" aria-live="polite"></p>
+  </section>
+  <section class="cover" aria-labelledby="cover-h">
+    <h2 id="cover-h">Make your <em>own cover</em></h2>
+    <p class="play__lede">Drop in a photo and get a four-frame Fancy That sleeve: cobalt boxes, red tartan, a crown if you want one. Your photo stays on your device and is never uploaded.</p>
+    <div class="cover__wrap">
+      <div class="cover__stage"><canvas id="cv" width="1000" height="1000" aria-label="Your Fancy That style cover preview"></canvas></div>
+      <div class="cover__side">
+        <label class="btn btn--small cover__file">Choose a photo<input id="cv-file" type="file" accept="image/*" hidden></label>
+        <label class="cover__field mono">Title<input id="cv-title" type="text" maxlength="22" value="Fancy That"></label>
+        <label class="cover__field mono">Name<input id="cv-name" type="text" maxlength="26" value="" placeholder="your name"></label>
+        <div class="tools" id="cv-opts">
+          <button class="chip" type="button" data-cv="crown" aria-pressed="true">Crown</button>
+          <button class="chip" type="button" data-cv="bow" aria-pressed="true">Bow</button>
+          <button class="chip" type="button" data-cv="tartan" aria-pressed="true">Tartan frame</button>
+        </div>
+        <div class="tools">
+          <button class="btn btn--small btn--ghost" type="button" id="cv-shuffle">Shuffle the frames</button>
+          <button class="btn btn--small" type="button" id="cv-save">Save as picture</button>
+        </div>
+        <p class="mono studio__hint" id="cv-msg" role="status">Showing the Fancy That artwork until you add a photo.</p>
+      </div>
+    </div>
+  </section>
+  <section class="mood" aria-labelledby="mood-h">
+    <h2 id="mood-h">Song for <em>your mood</em></h2>
+    <p class="play__lede">Pick the feeling and I will queue a song for it. These are subjective picks, not official anything.</p>
+    <div class="mood__chips" id="mood-chips" role="group" aria-label="Moods"></div>
+    <div class="mood__out" id="mood-out" aria-live="polite"><p class="mono">Pick a mood.</p></div>
   </section>
   <section class="quiz" aria-labelledby="quiz-h">
     <h2 id="quiz-h">Sample <em>detective</em></h2>

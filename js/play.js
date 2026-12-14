@@ -265,5 +265,135 @@
     });
   }
 
-  PP.pages.play = function () { studio(); memory(); quiz(); spin(); };
+
+  /* ---------- make your own cover ---------- */
+  function cover() {
+    var cv = $('#cv'); if (!cv) return;
+    var ctx = cv.getContext('2d'), W = 1000;
+    var D = PP.DATA;
+    var img = new Image(), url = null;
+    var opts = { crown: true, bow: true, tartan: true };
+    var seed = 1;
+    var rnd = function (n) { var x = Math.sin(seed * 9301 + n * 49297) * 233280; return x - Math.floor(x); };
+    var title = $('#cv-title'), nm = $('#cv-name'), msg = $('#cv-msg');
+    var BOWD = (ST.bow.inner.match(/d="([^"]+)"/g) || []).map(function (m) { return m.slice(3, -1); });
+    var CROWN = 'M3 18h18l1-11-5 4-5-7-5 7-5-4zM4 20h16v2.5H4z';
+
+    function tartanPattern() {
+      var c = document.createElement('canvas'); c.width = c.height = 120;
+      var g = c.getContext('2d');
+      g.fillStyle = '#8f1626'; g.fillRect(0, 0, 120, 120);
+      g.fillStyle = 'rgba(14,20,60,.8)'; g.fillRect(0, 30, 120, 22); g.fillRect(30, 0, 22, 120);
+      g.fillStyle = 'rgba(245,234,221,.85)'; g.fillRect(0, 82, 120, 4); g.fillRect(82, 0, 4, 120);
+      g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(0, 60, 120, 12); g.fillRect(60, 0, 12, 120);
+      return ctx.createPattern(c, 'repeat');
+    }
+    function drawCover(im, x, y, w, h, zoom, ox, oy, rot) {
+      var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+      var sc = Math.max(w / iw, h / ih) * zoom;
+      ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+      ctx.translate(x + w / 2 + ox, y + h / 2 + oy); ctx.rotate(rot);
+      ctx.drawImage(im, -iw * sc / 2, -ih * sc / 2, iw * sc, ih * sc);
+      ctx.restore();
+    }
+    function render() {
+      ctx.clearRect(0, 0, W, W);
+      /* cobalt wall */
+      var g = ctx.createLinearGradient(0, 0, W, W); g.addColorStop(0, '#22408a'); g.addColorStop(1, '#14275f');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, W);
+      /* four cubby boxes */
+      var m = 70, gap = 34, cell = (W - m * 2 - gap) / 2;
+      for (var i = 0; i < 4; i++) {
+        var x = m + (i % 2) * (cell + gap), y = m + Math.floor(i / 2) * (cell + gap) - 8;
+        ctx.fillStyle = '#0f1d4a'; ctx.fillRect(x - 8, y - 8, cell + 16, cell + 16);
+        var zoom = 1 + rnd(i * 3 + 1) * 0.6, ox = (rnd(i * 3 + 2) - 0.5) * 120, oy = (rnd(i * 3 + 3) - 0.5) * 120, rot = (rnd(i * 5 + 9) - 0.5) * 0.18;
+        drawCover(img, x, y, cell, cell, zoom, ox, oy, rot);
+        /* each frame gets its own tint so it feels like four takes */
+        ctx.save(); ctx.globalCompositeOperation = 'multiply';
+        ctx.fillStyle = ['rgba(255,214,214,.55)', 'rgba(214,224,255,.5)', 'rgba(255,240,226,.5)', 'rgba(255,205,215,.55)'][i];
+        ctx.fillRect(x, y, cell, cell); ctx.restore();
+        var sh = ctx.createLinearGradient(x, y, x, y + cell);
+        sh.addColorStop(0, 'rgba(0,0,0,.45)'); sh.addColorStop(.18, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.25)');
+        ctx.fillStyle = sh; ctx.fillRect(x, y, cell, cell);
+      }
+      /* tartan frame */
+      if (opts.tartan) {
+        ctx.save(); ctx.fillStyle = tartanPattern();
+        ctx.beginPath(); ctx.rect(0, 0, W, W); ctx.rect(34, 34, W - 68, W - 68);
+        ctx.fill('evenodd'); ctx.restore();
+        ctx.strokeStyle = '#f5eadd'; ctx.lineWidth = 6; ctx.strokeRect(34, 34, W - 68, W - 68);
+      }
+      /* title plate */
+      var t = (title.value || 'Fancy That').trim(), n = (nm.value || '').trim();
+      ctx.save();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      var fs = 118; ctx.font = 'italic 700 ' + fs + 'px "Bodoni Moda", Georgia, serif';
+      while (ctx.measureText(t).width > W - 200 && fs > 40) { fs -= 4; ctx.font = 'italic 700 ' + fs + 'px "Bodoni Moda", Georgia, serif'; }
+      ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(20,10,30,.85)'; ctx.lineJoin = 'round';
+      ctx.strokeText(t, W / 2, W - 120); ctx.fillStyle = '#f5eadd'; ctx.fillText(t, W / 2, W - 120);
+      if (n) { ctx.font = '500 34px "DM Mono", monospace'; ctx.fillStyle = '#f5eadd'; ctx.strokeStyle = 'rgba(20,10,30,.8)'; ctx.lineWidth = 8; var nn = n.toUpperCase().split('').join(' '); ctx.strokeText(nn, W / 2, W - 70); ctx.fillText(nn, W / 2, W - 70); }
+      ctx.restore();
+      /* stickers */
+      if (opts.crown) { ctx.save(); ctx.translate(W / 2 - 78, 6); ctx.scale(7, 7); ctx.rotate(-.04); ctx.fillStyle = '#e8c36a'; ctx.strokeStyle = '#3a2a08'; ctx.lineWidth = .35; var cp = new Path2D(CROWN); ctx.fill(cp); ctx.stroke(cp); ctx.restore(); }
+      if (opts.bow) { ctx.save(); ctx.translate(W - 250, 30); ctx.rotate(.22); ctx.scale(1.15, 1.15); ctx.fillStyle = '#ba3a63'; ctx.strokeStyle = '#4f1530'; ctx.lineWidth = 3; BOWD.forEach(function (d) { var pth = new Path2D(d); ctx.fill(pth); ctx.stroke(pth); }); ctx.restore(); }
+    }
+    function load(src, note) {
+      img = new Image();
+      img.onload = function () { render(); if (note) msg.textContent = note; };
+      img.onerror = function () { msg.textContent = 'That file could not be read as a picture.'; };
+      img.src = src;
+    }
+    $('#cv-file').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0]; if (!f) return;
+      if (!/^image\//.test(f.type)) { msg.textContent = 'Please choose an image file.'; return; }
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(f);
+      load(url, 'Looking good. Shuffle the frames until you like the crops, then save.');
+    });
+    [title, nm].forEach(function (el) { el.addEventListener('input', render); });
+    $$('[data-cv]').forEach(function (b) {
+      b.addEventListener('click', function () { var k = b.dataset.cv; opts[k] = !opts[k]; b.setAttribute('aria-pressed', opts[k] ? 'true' : 'false'); render(); });
+    });
+    $('#cv-shuffle').addEventListener('click', function () { seed = Math.floor(Math.random() * 1e6); render(); });
+    $('#cv-save').addEventListener('click', function () {
+      try {
+        cv.toBlob(function (blob) {
+          if (!blob) { PP.toast('Could not save that picture.'); return; }
+          var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-fancy-that-cover.png';
+          document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+          PP.toast('Saved my-fancy-that-cover.png');
+        }, 'image/png');
+      } catch (e) { PP.toast('Saving is not supported in this browser.'); }
+    });
+    PP.onLeave(function () { if (url) URL.revokeObjectURL(url); });
+    var go = function () { load('assets/images/collage-red-crown.jpg'); };
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('italic 700 40px "Bodoni Moda"'), document.fonts.load('500 20px "DM Mono"')]).then(go, go); else go();
+  }
+
+  /* ---------- song for your mood ---------- */
+  function mood() {
+    var host = $('#mood-chips'), out = $('#mood-out'); if (!host) return;
+    var M = [
+      ['Getting ready to go out', 'fancy-that-tonight', 'Club-ready from the first beat. Good for doing your eyeliner to.'],
+      ['Main character energy', 'fancy-that-illegal', 'The opener, swaggering and bright.'],
+      ['Late bus home', 'to-hell-with-it-noticed-i-cried', 'Hushed, short and made for headphones.'],
+      ['Heartbreak, but make it a banger', 'to-hell-with-it-pain', 'Sad lyrics over breakbeats. The classic combination.'],
+      ['Texting someone far away', 'fancy-that-stateside', 'A transatlantic crush in under three minutes.'],
+      ['Need 24 seconds of calm', 'fancy-that-intermission', 'The shortest song in the archive. Breathe.'],
+      ['Missing being nineteen', 'to-hell-with-it-nineteen', 'The longest song on the first tape, and the most wistful.'],
+      ['Dancing in the kitchen', 'fancy-that-stars', 'Glittery and light on its feet.']
+    ];
+    host.innerHTML = M.map(function (m, i) { return '<button type="button" class="chip" data-m="' + i + '" aria-pressed="false">' + PP.esc(m[0]) + '</button>'; }).join('');
+    host.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-m]'); if (!b) return;
+      var m = M[+b.dataset.m], s = PP.song(m[1]);
+      $$('[data-m]', host).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      out.innerHTML = '<p class="mood__pick">' + PP.esc(s.title) + '</p><p class="mono">' + PP.esc(s.releaseTitle) + ' &middot; ' + s.year + '</p><p>' + PP.esc(m[2]) + '</p>';
+      out.classList.remove('is-in'); void out.offsetWidth; out.classList.add('is-in');
+      PP.player.playSong(s.id, 'all');
+      if (PP.burst) PP.burst(e.clientX, e.clientY, 8);
+    });
+  }
+
+  PP.pages.play = function () { studio(); memory(); cover(); mood(); quiz(); spin(); };
 })();

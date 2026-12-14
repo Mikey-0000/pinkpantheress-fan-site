@@ -138,26 +138,29 @@
   </div>
 </section>
 
-<section class="dial-sec" aria-labelledby="dial-h">
-  <header class="dial-sec__head" data-reveal>
-    <p class="mono">Era dial</p>
-    <h2 id="dial-h">Two eras, <em>one universe</em></h2>
-    <p>Drag across the picture. On the left, flash-bulb glam in full colour. On the right, the same frame run through a soft-focus, early-internet haze, the To Hell With It way of seeing.</p>
+<section class="deck" aria-labelledby="deck-h">
+  <header class="deck__head" data-reveal>
+    <p class="mono">The turntable</p>
+    <h2 id="deck-h">Drop the <em>needle</em></h2>
+    <p>Grab the record and scratch it. Pick a sleeve, then tap the needle to play it through Spotify.</p>
   </header>
-  <div class="dial" style="--pos:50%" data-reveal="100">
-    <div class="dial__stage">
-      <img class="dial__a" src="assets/images/collage-big-ben.jpg" width="736" height="736" alt="Blue, red and white collage: a woman in a crown and red tartan jacket with Big Ben, roses and a silver glitter star" loading="lazy">
-      <div class="dial__b" aria-hidden="true"><img src="assets/images/collage-big-ben.jpg" width="736" height="736" alt="" loading="lazy"><span class="dial__date mono">&rsquo;21 10 15</span></div>
-      <span class="dial__line" aria-hidden="true"><i>&#8596;</i></span>
-      <span class="dial__tag dial__tag--a mono">Fancy That</span>
-      <span class="dial__tag dial__tag--b mono">to hell with it</span>
+  <div class="deck__rig" data-reveal="100">
+    <div class="deck__plinth">
+      <button class="deck__rec" id="deck-rec" type="button" aria-label="Record: drag to scratch it"><span class="deck__sheen"></span><img class="deck__label" id="deck-label" src="assets/images/collage-red-crown.jpg" alt="" width="300" height="300"><i class="deck__pin"></i></button>
+      <button class="deck__arm" id="deck-arm" type="button" aria-pressed="false" aria-label="Needle: play or pause"><b></b></button>
+      <div class="deck__read mono" id="deck-read" aria-live="polite">press the needle</div>
+      <span class="deck__led" aria-hidden="true"></span>
     </div>
-    <label class="sr-only" for="dial-range">Era dial: slide between Fancy That and To Hell With It</label>
-    <input id="dial-range" type="range" min="0" max="100" value="50" step="1">
-    <div class="dial__btns">
-      <button type="button" class="btn btn--small btn--ghost" data-dial-to="100">Fancy That</button>
-      <button type="button" class="btn btn--small btn--ghost" data-dial-to="50">Blend</button>
-      <button type="button" class="btn btn--small btn--ghost" data-dial-to="0">to hell with it</button>
+    <div class="deck__ctl">
+      <div class="deck__crate" role="group" aria-label="Choose a record">
+        <button type="button" class="deck__sleeve" data-deck-rel="fancy-that" aria-pressed="true"><img src="assets/images/collage-red-crown.jpg" alt="" width="120" height="120"><span>Fancy That</span><small class="mono">2025</small></button>
+        <button type="button" class="deck__sleeve" data-deck-rel="to-hell-with-it" aria-pressed="false"><img src="assets/album-art/to-hell-with-it.jpg" alt="" width="120" height="120"><span>to hell with it</span><small class="mono">2021</small></button>
+      </div>
+      <div class="deck__btns">
+        <button type="button" class="btn btn--small btn--ghost" id="deck-prev">&larr; Prev</button>
+        <button type="button" class="btn btn--small btn--ghost" id="deck-next">Next &rarr;</button>
+        <button type="button" class="btn btn--small btn--ghost" id="deck-speed" aria-pressed="false">33 rpm</button>
+      </div>
     </div>
   </div>
 </section>
@@ -206,7 +209,7 @@
     <li class="enter__row" data-reveal="120"><a href="gallery.html"><span class="enter__n mono">04</span><span class="enter__t">Gallery</span><span class="enter__d mono">the scrapbook</span><svg class="ico enter__go" aria-hidden="true"><use href="#i-arrow"/></svg><img class="enter__peek" src="assets/images/box-frame-tr.jpg" alt="" width="240" height="240" loading="lazy"></a></li>
     <li class="enter__row" data-reveal="180"><a href="about.html"><span class="enter__n mono">05</span><span class="enter__t">About</span><span class="enter__d mono">the artist, in print</span><svg class="ico enter__go" aria-hidden="true"><use href="#i-arrow"/></svg><img class="enter__peek" src="assets/images/detail-big-ben.jpg" alt="" width="240" height="240" loading="lazy"></a></li>
     <li class="enter__row" data-reveal="210"><a href="lore.html"><span class="enter__n mono">06</span><span class="enter__t">Lore</span><span class="enter__d mono">timeline, samples, facts</span><svg class="ico enter__go" aria-hidden="true"><use href="#i-arrow"/></svg><img class="enter__peek" src="assets/images/detail-roses.jpg" alt="" width="240" height="240" loading="lazy"></a></li>
-    <li class="enter__row" data-reveal="240"><a href="play.html"><span class="enter__n mono">07</span><span class="enter__t">Play</span><span class="enter__d mono">stickers &amp; memory match</span><svg class="ico enter__go" aria-hidden="true"><use href="#i-arrow"/></svg><img class="enter__peek" src="assets/images/box-frame-br.jpg" alt="" width="240" height="240" loading="lazy"></a></li>
+    <li class="enter__row" data-reveal="240"><a href="play.html"><span class="enter__n mono">07</span><span class="enter__t">Play</span><span class="enter__d mono">cover maker, quizzes, games</span><svg class="ico enter__go" aria-hidden="true"><use href="#i-arrow"/></svg><img class="enter__peek" src="assets/images/box-frame-br.jpg" alt="" width="240" height="240" loading="lazy"></a></li>
   </ul>
 </section>
 

@@ -128,3 +128,67 @@
 @keyframes nudge{50%{transform:scale(1.14)}}
 .dial__stage::after{content:"drag or tap";position:absolute;left:50%;bottom:12px;translate:-50%;z-index:5;pointer-events:none;background:var(--black);color:var(--cream);font:500 .7rem var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:.3rem .7rem}
 .dial:not(.is-hint) .dial__stage::after{opacity:0;transition:opacity .6s}
+
+/* sparkle trail */
+.trail{position:fixed;z-index:300;pointer-events:none;font-style:normal;translate:-50% -50%;animation:trail .9s ease-out forwards;text-shadow:0 0 6px rgba(245,234,221,.9)}
+@keyframes trail{to{opacity:0;translate:calc(-50% + var(--dx)) calc(-50% + 46px);rotate:90deg;scale:.4}}
+
+/* turntable */
+.deck{max-width:1400px;margin-inline:auto;padding:clamp(70px,9vw,140px) var(--pad);display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:center}
+.deck__head .mono{color:var(--hot);margin-bottom:.6rem}
+.deck__head h2{font:italic 700 clamp(2.6rem,6vw,5.6rem)/.92 var(--serif);letter-spacing:-.03em;margin-bottom:1rem;color:var(--burg)}
+.deck__head h2 em{color:var(--hot)}
+.deck__head p:last-child{font-size:1.15rem;max-width:40ch}
+.deck__plinth{position:relative;aspect-ratio:1.15;max-width:680px;margin-inline:auto;background:linear-gradient(160deg,#2a1c26,#1a1418);border:4px solid var(--black);box-shadow:12px 14px 0 var(--ft-red);overflow:hidden}
+.deck__plinth::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(168,25,43,.12) 50%,transparent 0),linear-gradient(rgba(28,53,120,.16) 50%,transparent 0);background-size:26px 26px}
+.deck__plinth.is-on{box-shadow:12px 14px 0 var(--ft-blue)}
+.deck__rec{position:absolute;left:4%;top:8%;width:72%;aspect-ratio:1;border-radius:50%;border:0;padding:0;cursor:grab;touch-action:none;will-change:transform;
+  background:repeating-radial-gradient(circle,#0b090c 0 2px,#241b21 2px 4px);box-shadow:0 0 0 3px #000,0 14px 30px rgba(0,0,0,.55)}
+.deck__rec.is-grab{cursor:grabbing}
+.deck__sheen{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 10%,rgba(255,255,255,.16) 15%,transparent 22% 55%,rgba(255,255,255,.12) 62%,transparent 70%);pointer-events:none}
+.deck__rec[data-speed=fast] .deck__sheen{background:conic-gradient(from 20deg,transparent 0 5%,rgba(255,255,255,.3) 10%,transparent 18% 45%,rgba(255,255,255,.26) 55%,transparent 65%)}
+.deck__label{position:absolute;inset:33%;width:34%;height:34%;border-radius:50%;object-fit:cover;border:3px solid var(--cream);pointer-events:none}
+.deck__pin{position:absolute;left:50%;top:50%;width:5%;height:5%;translate:-50% -50%;border-radius:50%;background:var(--cream);box-shadow:0 0 0 2px #000;pointer-events:none}
+.deck__arm{position:absolute;right:11%;top:9%;width:5%;height:62%;border:0;background:none;cursor:pointer;transform-origin:50% 6%;rotate:8deg;transition:rotate .9s var(--ease)}
+.deck__arm.is-on{rotate:27deg}
+.deck__arm b{position:absolute;inset:0;display:block;background:linear-gradient(90deg,#c9c3cc,#f1ecf0 45%,#8d8892);border:2px solid #000;border-radius:6px}
+.deck__arm b::before{content:"";position:absolute;left:50%;top:-5%;width:260%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#aaa 60%,#555);border:2px solid #000}
+.deck__arm b::after{content:"";position:absolute;left:-60%;bottom:-6%;width:220%;height:12%;background:var(--ft-red);border:2px solid #000;border-radius:3px}
+.deck__arm:focus-visible{outline:3px solid var(--hot);outline-offset:6px}
+.deck__read{position:absolute;left:5%;bottom:4%;right:5%;padding:.3rem .6rem;background:rgba(15,10,18,.85);color:#e3b7c2;border:1px solid #6b4a5a;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deck__led{position:absolute;right:6%;bottom:12%;width:12px;height:12px;border-radius:50%;background:#4a1a22;box-shadow:0 0 0 2px #000}
+.deck__plinth.is-on .deck__led{background:#ff4a5e;box-shadow:0 0 0 2px #000,0 0 14px #ff4a5e}
+.deck__ctl{display:grid;gap:1rem;grid-column:2;max-width:680px;margin-inline:auto;width:100%}
+.deck__crate{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.deck__sleeve{display:grid;gap:.2rem;justify-items:start;text-align:left;padding:.6rem;border:3px solid var(--black);background:var(--cream);cursor:pointer;color:var(--black);transition:transform .25s var(--ease),box-shadow .25s}
+.deck__sleeve img{width:100%;aspect-ratio:1;object-fit:cover;border:2px solid var(--black)}
+.deck__sleeve span{font:700 italic 1.2rem var(--serif)}
+.deck__sleeve[aria-pressed=true]{box-shadow:6px 6px 0 var(--ft-red);transform:translate(-3px,-3px) rotate(-1deg)}
+.deck__btns{display:flex;gap:.6rem;flex-wrap:wrap}
+@media (max-width:860px){.deck{grid-template-columns:1fr}.deck__ctl{grid-column:1}}
+
+/* cover maker */
+.cover,.mood{max-width:none}
+.cover h2,.mood h2{font:italic 700 clamp(2.4rem,5.5vw,5rem)/.92 var(--serif);letter-spacing:-.03em;color:var(--ft-red);margin-bottom:.4rem}
+.cover h2 em,.mood h2 em{color:var(--ft-blue)}
+.cover__wrap{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.cover__stage{border:4px solid var(--black);box-shadow:10px 10px 0 var(--ft-red);background:#14275f;line-height:0}
+.cover__stage canvas{width:100%;height:auto;display:block}
+.cover__side{display:grid;gap:1rem;align-content:start}
+.cover__file{cursor:pointer;justify-self:start}
+.cover__field{display:grid;gap:.3rem;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
+.cover__field input{font:500 1rem var(--mono);padding:.6rem .7rem;border:2px solid var(--black);background:var(--cream);color:var(--black);text-transform:none;letter-spacing:0;max-width:340px}
+@media (max-width:860px){.cover__wrap{grid-template-columns:1fr}}
+
+/* mood */
+.mood__chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.4rem}
+.mood__out{max-width:560px;padding:1.2rem 1.4rem;border:3px solid var(--black);background:var(--baby);box-shadow:8px 8px 0 var(--ft-blue)}
+.mood__out.is-in{animation:tlin .45s var(--ease)}
+.mood__pick{font:700 italic clamp(1.8rem,4vw,2.8rem)/1.05 var(--serif);color:var(--ft-red)}
+.deck__rig{display:grid;gap:2rem;min-width:0}
+.deck__ctl{grid-column:auto;margin-top:.5rem}
+.deck__crate{max-width:440px}
+.deck__sleeve{padding:.45rem}
+.deck__sleeve span{font-size:1rem}
+@media (max-width:860px){.deck__ctl{margin-top:1.2rem}}
+.deck__plinth{width:100%}

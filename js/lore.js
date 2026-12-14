@@ -123,6 +123,84 @@
     });
   }
 
+  /* ---------- the turntable (home) ---------- */
+  function deck() {
+    var rec = $('#deck-rec'); if (!rec) return;
+    var arm = $('#deck-arm'), read = $('#deck-read'), label = $('#deck-label'), speedBtn = $('#deck-speed');
+    var rel = 'fancy-that', rpm = 33, angle = 0, vel = 0, dragging = false, lastA = 0, lastT = 0, raf = 0, last = 0, visible = true;
+    var playing = function () { return PP.player && PP.player.isPlaying(); };
+    function curSong() { var s = PP.player && PP.player.current() ? PP.song(PP.player.current()) : null; return s; }
+    function sync() {
+      var on = !!playing(), s = curSong();
+      arm.setAttribute('aria-pressed', on ? 'true' : 'false');
+      arm.classList.toggle('is-on', on);
+      $('.deck__plinth').classList.toggle('is-on', on);
+      if (s && s.release === rel) read.textContent = (on ? 'now spinning: ' : 'cued: ') + s.title;
+      else read.textContent = on && s ? 'now spinning: ' + s.title : (PP.release(rel).display + ' on the deck');
+    }
+    function setRel(id) {
+      rel = id; var r = PP.release(id);
+      label.src = r.art;
+      $$('[data-deck-rel]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.deckRel === id ? 'true' : 'false'); });
+      if (playing()) PP.player.playQueue(r.trackIds.slice(), 0, id); else sync();
+    }
+    function ang(e) { var r = rec.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; }
+    rec.addEventListener('pointerdown', function (e) {
+      dragging = true; lastA = ang(e); lastT = performance.now();
+      try { rec.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
+      rec.classList.add('is-grab'); e.preventDefault();
+    });
+    rec.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var a = ang(e), t = performance.now(), d = a - lastA;
+      if (d > 180) d -= 360; if (d < -180) d += 360;
+      angle += d;
+      var dt = Math.max(0.008, (t - lastT) / 1000);
+      vel = vel * 0.6 + (d / dt) * 0.4;
+      lastA = a; lastT = t;
+    });
+    var release = function () { dragging = false; rec.classList.remove('is-grab'); };
+    rec.addEventListener('pointerup', release); rec.addEventListener('pointercancel', release);
+    rec.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') vel += 400; if (e.key === 'ArrowLeft') vel -= 400; });
+    function loop(now) {
+      var dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
+      if (!dragging) {
+        var target = playing() ? (rpm === 33 ? 200 : 270) : 0;
+        vel += (target - vel) * Math.min(1, dt * (playing() ? 2.5 : 1.4));
+        angle += vel * dt;
+      }
+      rec.style.transform = 'rotate(' + angle.toFixed(2) + 'deg)';
+      rec.dataset.speed = Math.abs(vel) > 900 ? 'fast' : '';
+      raf = visible ? requestAnimationFrame(loop) : 0;
+    }
+    raf = requestAnimationFrame(loop);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+        if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
+      });
+      io.observe(rec);
+      PP.onLeave(function () { io.disconnect(); });
+    }
+    arm.addEventListener('click', function () {
+      var s = curSong();
+      if (playing()) PP.player.toggle();
+      else if (s && s.release === rel) PP.player.toggle();
+      else PP.player.playQueue(PP.release(rel).trackIds.slice(), 0, rel);
+      setTimeout(sync, 300);
+    });
+    $$('[data-deck-rel]').forEach(function (b) { b.addEventListener('click', function () { setRel(b.dataset.deckRel); }); });
+    $('#deck-prev').addEventListener('click', function () { PP.player.prev(); });
+    $('#deck-next').addEventListener('click', function () { PP.player.next(); });
+    speedBtn.addEventListener('click', function () {
+      rpm = rpm === 33 ? 45 : 33; speedBtn.textContent = rpm + ' rpm'; speedBtn.setAttribute('aria-pressed', rpm === 45 ? 'true' : 'false');
+    });
+    document.addEventListener('pp:player', sync);
+    PP.onLeave(function () { document.removeEventListener('pp:player', sync); cancelAnimationFrame(raf); raf = 0; visible = false; });
+    sync();
+  }
+  PP.pages.home = deck;
+
   PP.pages.lore = function () { timeline(); samples(); didYouKnow(); palette(); };
 
   /* ---------- album wall (discography page) ---------- */

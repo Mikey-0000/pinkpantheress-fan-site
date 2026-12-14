@@ -378,6 +378,28 @@
     });
   }
 
+
+  /* ---------- sparkle trail behind the mouse (desktop only) ---------- */
+  (function () {
+    if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var glyphs = ['✦', '♡', '★', '✧'], cols = ['#ba3a63', '#a8192b', '#1c3578', '#e3b7c2'];
+    var lx = 0, ly = 0, n = 0;
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var dx = e.clientX - lx, dy = e.clientY - ly;
+      if (dx * dx + dy * dy < 1600) return;
+      lx = e.clientX; ly = e.clientY;
+      if (document.querySelectorAll('.trail').length > 14) return;
+      var el = document.createElement('i');
+      el.className = 'trail'; el.setAttribute('aria-hidden', 'true');
+      el.textContent = glyphs[n % glyphs.length]; n++;
+      el.style.cssText = 'left:' + e.clientX + 'px;top:' + e.clientY + 'px;color:' + cols[n % cols.length] + ';--dx:' + ((Math.random() - .5) * 40).toFixed(0) + 'px;font-size:' + (12 + Math.random() * 12).toFixed(0) + 'px';
+      document.body.appendChild(el);
+      setTimeout(function () { el.remove(); }, 900);
+    }, { passive: true });
+  })();
+
   /* ---------- page registry ---------- */
   PP.pages = PP.pages || {};
   PP.initPage = function () {
