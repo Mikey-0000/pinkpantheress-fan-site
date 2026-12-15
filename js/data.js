@@ -248,7 +248,10 @@
     { src: 'assets/images/detail-phone-box.jpg', w: 280, h: 280, cat: 'details', title: 'Red phone box', note: 'detail from red collage' },
     { src: 'assets/images/box-frame-br.jpg', w: 549, h: 549, cat: 'editorial', title: 'Frame four: lying down', note: 'from Fancy That artwork' },
     { src: 'assets/images/detail-silver-star.jpg', w: 306, h: 316, cat: 'details', title: 'Silver glitter star', note: 'detail from blue collage' },
-    { src: 'assets/images/detail-lilies.jpg', w: 380, h: 320, cat: 'details', title: 'Lilies & lipstick', note: 'detail from red collage' }
+    { src: 'assets/images/detail-lilies.jpg', w: 380, h: 320, cat: 'details', title: 'Lilies & lipstick', note: 'detail from red collage' },
+    { src: 'assets/images/blue-wall-shoot.jpg', w: 600, h: 600, cat: 'editorial', title: 'Blue wall, red tights', note: 'supplied by the site owner' },
+    { src: 'assets/images/lace-tea-collage.jpg', w: 760, h: 760, cat: 'artwork', title: 'Lace, tea & tartan', note: 'supplied by the site owner' },
+    { src: 'assets/images/fancy-that-zine.jpg', w: 976, h: 1400, cat: 'promo', title: 'Fancy That: the zine', note: 'cover scan, supplied by the site owner' }
   ];
 
   var catLabels = {
