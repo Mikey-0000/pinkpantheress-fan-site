@@ -41,3 +41,11 @@ html[data-theme=tartan] .btn{background-image:none}
 html[data-theme=tartan] .dock{background:rgba(243,240,238,.92)}
 html[data-theme=tartan] .deck__plinth{background:linear-gradient(160deg,#3a3a46,#17171d)}
 @media (max-width:700px){html[data-theme=tartan] body::after{width:46vw;opacity:.55}}
+
+.arch{margin-top:clamp(30px,4vw,60px)}
+.arch__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem}
+.arch__i a{display:grid;gap:.3rem;height:100%;padding:1rem;border:3px solid var(--black);background:var(--cream);color:var(--black);text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s}
+.arch__i a:hover,.arch__i a:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ft-blue)}
+.arch__c{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--hot)}
+.arch__t{font:700 italic 1.3rem/1.15 var(--serif)}
+.arch__n{font-size:.9rem;opacity:.8}
