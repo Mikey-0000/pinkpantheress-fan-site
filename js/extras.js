@@ -6,19 +6,27 @@
   var store = function (k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } return null; };
   var wrap = function (name, fn) { var old = PP.pages[name]; PP.pages[name] = function () { if (old) old(); fn(); }; };
 
-  /* ---------- look switch: Fancy That <-> Y2K gloss ---------- */
+  /* ---------- look switch: Fancy That -> Y2K gloss -> London tartan ---------- */
   (function () {
     var btn = $('#theme-btn'); if (!btn) return;
-    function apply(y2k, quiet) {
-      if (y2k) document.documentElement.setAttribute('data-theme', 'y2k'); else document.documentElement.removeAttribute('data-theme');
-      btn.setAttribute('aria-pressed', y2k ? 'true' : 'false');
-      btn.firstChild.textContent = y2k ? 'Y2K' : 'Fancy';
-      var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', y2k ? '#4A3A78' : '#521A2E');
-      try { localStorage.setItem('pp.theme', y2k ? 'y2k' : 'fancy'); } catch (e) { /* ignore */ }
-      if (!quiet) PP.toast(y2k ? 'Y2K gloss: pastel, shiny, 2005.' : 'Fancy That: tartan, cobalt, red.');
+    var ORDER = ['fancy', 'y2k', 'tartan'], LABEL = { fancy: 'Fancy', y2k: 'Y2K', tartan: 'Tartan' }, TC = { fancy: '#521A2E', y2k: '#4A3A78', tartan: '#B3121C' };
+    var MSG = { fancy: 'Fancy That: tartan, cobalt, red.', y2k: 'Y2K gloss: pastel, shiny, 2005.', tartan: 'London tartan: red plaid, blue sky, a clock tower.' };
+    function apply(name, quiet) {
+      if (name === 'fancy') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', name);
+      btn.setAttribute('aria-pressed', name === 'fancy' ? 'false' : 'true');
+      btn.setAttribute('data-look', name);
+      btn.firstChild.textContent = LABEL[name];
+      btn.title = 'Look: ' + LABEL[name] + '. Tap to change.';
+      var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', TC[name]);
+      try { localStorage.setItem('pp.theme', name); } catch (e) { /* ignore */ }
+      if (!quiet) PP.toast(MSG[name]);
     }
-    apply(document.documentElement.getAttribute('data-theme') === 'y2k', true);
-    btn.addEventListener('click', function () { apply(document.documentElement.getAttribute('data-theme') !== 'y2k'); });
+    var cur = document.documentElement.getAttribute('data-theme') || 'fancy';
+    apply(ORDER.indexOf(cur) < 0 ? 'fancy' : cur, true);
+    btn.addEventListener('click', function () {
+      var c = document.documentElement.getAttribute('data-theme') || 'fancy';
+      apply(ORDER[(ORDER.indexOf(c) + 1) % ORDER.length]);
+    });
   })();
 
   /* ---------- install as app ---------- */
@@ -336,5 +344,32 @@
     $('#tx-save').addEventListener('click', function () { download(cv, 'my-fan-made-ticket.png', msg); });
     var go = function () { draw(); }; if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('italic 700 40px "Bodoni Moda"'), document.fonts.load('400 40px "Bebas Neue"'), document.fonts.load('500 20px "DM Mono"')]).then(go, go); else go();
   }
+
+  /* ---------- feed page: Instagram embed + brand deals ---------- */
+  var DEALS = [
+    { b: 'Starface', y: '2023', t: 'Campaign model for the acne-patch brand\'s launch, built around its space-alien mascot and a supernatural theme.', u: 'https://www.glossy.co/pop/starface-brings-on-gen-z-singer-songwriter-pinkpantheress-for-its-latest-campaign/', s: 'Glossy' },
+    { b: 'SKIMS', y: 'see source', t: 'Her first SKIMS campaign, wearing a bodysuit from the Everyday Sculpt collection in a shoot by Vanessa Beecroft.', u: 'https://www.aol.com/pinkpantheress-doesnt-anywhere-without-her-214400202.html', s: 'Harper\'s Bazaar via AOL' },
+    { b: 'Old Navy x Anna Sui', y: 'see source', t: 'The face of the Old Navy collaboration with designer Anna Sui, leaning into her playful, kitsch styling.', u: 'https://www.wmagazine.com/culture/pinkpantheress-old-navy-anna-sui-campaign-interview', s: 'W Magazine' },
+    { b: 'National Album Day', y: 'see source', t: 'Ambassador for the event, chosen to point a younger audience towards albums.', u: 'https://www.musicweek.com/labels/read/warner-records-and-up-close-management-on-how-pinkpantheress-became-a-global-phenomenon/094994', s: 'Music Week' },
+    { b: 'UGG', y: 'Apr 2026', t: 'Face of a social-first campaign set in a fictional pink bedroom, announced just before her Coachella debut. Shot by Moni Haworth with creative direction from Ava Nirui.', u: 'https://hypebae.com/2026/4/pinkpantheress-ugg-campaign-moni-haworth-ballet-sneaker-tazz-mule', s: 'Hypebae' },
+    { b: 'Victoria\'s Secret PINK', y: 'Sep 2026', t: 'Fronted the Fall 2026 campaign for the Foldover Super Flare leggings, her first partnership with the label.', u: 'https://hypebae.com/2026/9/pinkpantheress-victorias-secret-pink-foldover-super-flare-campaign-y2k-where-to-buy', s: 'Hypebae' }
+  ];
+  function feed() {
+    var list = $('#deals-list'); if (!list) return;
+    list.innerHTML = DEALS.slice().reverse().map(function (d, i) {
+      return '<li class="deal"><a href="' + esc(d.u) + '" target="_blank" rel="noopener"><span class="deal__y mono">' + esc(d.y) + '</span><span class="deal__b">' + esc(d.b) + '</span><span class="deal__t">' + esc(d.t) + '</span><span class="deal__s mono">Read on ' + esc(d.s) + ' &rarr;</span></a></li>';
+    }).join('');
+    var load = $('#ig-load'), frame = $('#ig-frame'), msg = $('#ig-msg');
+    load.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.className = 'ig__iframe'; f.title = 'PinkPantheress on Instagram'; f.loading = 'lazy'; f.setAttribute('allowtransparency', 'true'); f.setAttribute('scrolling', 'yes');
+      f.src = 'https://www.instagram.com/pinkpantheress/embed';
+      frame.innerHTML = ''; frame.appendChild(f);
+      var note = document.createElement('p'); note.className = 'mono studio__hint';
+      note.innerHTML = 'Blank or blocked? Some browsers and ad-blockers stop Instagram embeds. <a href="https://www.instagram.com/pinkpantheress/" target="_blank" rel="noopener">Open her profile</a> instead.';
+      frame.appendChild(note);
+    });
+  }
+  wrap('feed', feed);
   wrap('make', function () { poster(); ticket(); });
 })();

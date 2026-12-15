@@ -1,0 +1,43 @@
+/* feed page + London tartan look */
+.feed .soc,.feed .ig,.feed .deals{margin-top:clamp(30px,4vw,60px)}
+.feed .soc:first-child{margin-top:0}
+.feed h2{font:italic 700 clamp(2.4rem,5.5vw,5rem)/.92 var(--serif);letter-spacing:-.03em;color:var(--ft-red);margin:0 0 .6rem}
+.feed h2 em{color:var(--ft-blue)}
+.soc__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;max-width:900px}
+.soc__card{display:grid;gap:.2rem;padding:1.1rem;border:3px solid var(--black);background:var(--cream);color:var(--black);text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s}
+.soc__card:hover,.soc__card:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ft-red)}
+.soc__card b{font:700 italic 1.8rem var(--serif)}
+.soc__ic{font-size:1.6rem;color:var(--ft-red)}
+.ig__frame{max-width:560px;border:3px solid var(--black);background:var(--cream);box-shadow:8px 8px 0 var(--ft-blue);padding:1rem}
+.ig__idle{display:grid;gap:.8rem;min-height:220px;align-content:center;justify-items:start}
+.ig__t{font:700 italic 2rem var(--serif);margin:0}
+.ig__iframe{width:100%;height:720px;border:0;display:block;background:#fff}
+.ig__frame .studio__hint{margin-top:.8rem}
+.deals__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.1rem}
+.deal a{display:grid;gap:.4rem;height:100%;padding:1.1rem;border:3px solid var(--black);background:var(--cream);color:var(--black);text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s}
+.deal a:hover,.deal a:focus-visible{transform:translate(-3px,-3px) rotate(-.5deg);box-shadow:7px 7px 0 var(--ft-red)}
+.deal__y{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--hot)}
+.deal__b{font:700 italic 1.7rem/1.1 var(--serif)}
+.deal__t{font-size:.98rem;line-height:1.45}
+.deal__s{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;align-self:end}
+
+/* dock fit for 9 links */
+@media (max-width:1400px){.dock__clock{display:none}.dock__nav a .n{display:none}}
+.dock__theme[data-look=tartan]{background:linear-gradient(180deg,#fff,#cfe6f7);color:#b3121c}
+
+/* ---------- London tartan look: red plaid, grey bands, a blue sky cut-out and a clock tower ---------- */
+html[data-theme=tartan]{--cream:#F3F0EE;--baby:#CFE6F7;--hot:#C8141F;--burg:#2A2A34;--ft-red:#C8141F;--ft-blue:#4C9BDB;--black:#17171d;--lav:#DCE6F2;--silver:#E4E4E6;--bevel-dark:#8b8b92}
+html[data-theme=tartan] body{background:
+  linear-gradient(rgba(243,240,238,.58),rgba(243,240,238,.58)),
+  repeating-linear-gradient(90deg,transparent 0 56px,rgba(150,152,160,.85) 56px 112px,transparent 112px 168px),
+  repeating-linear-gradient(0deg,transparent 0 56px,rgba(150,152,160,.85) 56px 112px,transparent 112px 168px),
+  repeating-linear-gradient(90deg,transparent 0 24px,rgba(25,35,85,.75) 24px 27px,transparent 27px 168px),
+  repeating-linear-gradient(0deg,transparent 0 24px,rgba(25,35,85,.75) 24px 27px,transparent 27px 168px),
+  repeating-linear-gradient(90deg,transparent 0 140px,rgba(255,255,255,.9) 140px 143px,transparent 143px 168px),
+  repeating-linear-gradient(0deg,transparent 0 140px,rgba(255,255,255,.9) 140px 143px,transparent 143px 168px),#D8212B fixed}
+html[data-theme=tartan] body::after{content:"";position:fixed;left:auto;top:auto;inset:auto -2vw -2vh auto;transform:none;border:0;mix-blend-mode:normal;width:min(24vw,290px);aspect-ratio:3/4;z-index:-1;pointer-events:none;opacity:.9;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Cpolygon points='24,400 8,150 70,62 150,10 236,48 292,190 262,400' fill='%236DB3EC'/%3E%3Cpolygon points='24,400 8,150 70,62 150,10 236,48 292,190 262,400' fill='none' stroke='%23F3F0EE' stroke-width='5'/%3E%3Cg fill='%23D9B45A' stroke='%238A6A22' stroke-width='3'%3E%3Cpolygon points='150,70 130,150 170,150'/%3E%3Crect x='118' y='150' width='64' height='34'/%3E%3Crect x='112' y='184' width='76' height='70'/%3E%3Crect x='104' y='254' width='92' height='146'/%3E%3C/g%3E%3Ccircle cx='150' cy='219' r='24' fill='%23F3F0EE' stroke='%238A6A22' stroke-width='3'/%3E%3Cpath d='M150 203v16l10 6' stroke='%2317171d' stroke-width='3' fill='none'/%3E%3Cg fill='%238A6A22'%3E%3Crect x='124' y='290' width='10' height='40' rx='5'/%3E%3Crect x='145' y='290' width='10' height='40' rx='5'/%3E%3Crect x='166' y='290' width='10' height='40' rx='5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+html[data-theme=tartan] .btn{background-image:none}
+html[data-theme=tartan] .dock{background:rgba(243,240,238,.92)}
+html[data-theme=tartan] .deck__plinth{background:linear-gradient(160deg,#3a3a46,#17171d)}
+@media (max-width:700px){html[data-theme=tartan] body::after{width:46vw;opacity:.55}}
