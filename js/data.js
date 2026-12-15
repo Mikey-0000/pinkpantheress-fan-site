@@ -235,23 +235,15 @@
   var gallery = [
     { src: 'assets/images/collage-red-crown.jpg', w: 1024, h: 1024, cat: 'artwork', title: 'Crown, phone box & roses', note: 'red collage, 01' },
     { src: 'assets/images/storm-picket-fence.jpg', w: 1024, h: 1024, cat: 'editorial', title: 'Storm over the picket fence', note: 'night shoot' },
-    { src: 'assets/images/collage-big-ben.jpg', w: 736, h: 736, cat: 'artwork', title: 'Big Ben & tartan', note: 'blue collage, 02' },
+    { src: 'assets/images/collage-big-ben.jpg', w: 1472, h: 1472, cat: 'artwork', title: 'Big Ben & tartan', note: 'blue collage, 02' },
     { src: 'assets/album-art/fancy-that-cover.jpg', w: 1099, h: 1099, cat: 'artwork', title: 'Fancy That: four frames', note: 'mixtape artwork' },
-    { src: 'assets/images/detail-crown.jpg', w: 320, h: 320, cat: 'details', title: 'The crown', note: 'detail from red collage' },
-    { src: 'assets/images/box-frame-tr.jpg', w: 549, h: 549, cat: 'editorial', title: 'Frame two: perched', note: 'from Fancy That artwork' },
-    { src: 'assets/images/detail-fence-portrait.jpg', w: 400, h: 440, cat: 'details', title: 'Behind the fence', note: 'detail from night shoot' },
-    { src: 'assets/images/detail-big-ben.jpg', w: 220, h: 400, cat: 'details', title: 'Big Ben, up close', note: 'detail from blue collage' },
-    { src: 'assets/images/box-frame-bl.jpg', w: 549, h: 549, cat: 'editorial', title: 'Frame three: curled up', note: 'from Fancy That artwork' },
-    { src: 'assets/images/detail-roses.jpg', w: 340, h: 480, cat: 'details', title: 'Roses & feathers', note: 'detail from red collage' },
-    { src: 'assets/images/box-frame-tl.jpg', w: 549, h: 549, cat: 'editorial', title: 'Frame one: pressed to the glass', note: 'from Fancy That artwork' },
-    { src: 'assets/images/detail-house.jpg', w: 430, h: 590, cat: 'details', title: 'The house at night', note: 'detail from night shoot' },
-    { src: 'assets/images/detail-phone-box.jpg', w: 280, h: 280, cat: 'details', title: 'Red phone box', note: 'detail from red collage' },
-    { src: 'assets/images/box-frame-br.jpg', w: 549, h: 549, cat: 'editorial', title: 'Frame four: lying down', note: 'from Fancy That artwork' },
-    { src: 'assets/images/detail-silver-star.jpg', w: 306, h: 316, cat: 'details', title: 'Silver glitter star', note: 'detail from blue collage' },
-    { src: 'assets/images/detail-lilies.jpg', w: 380, h: 320, cat: 'details', title: 'Lilies & lipstick', note: 'detail from red collage' },
-    { src: 'assets/images/blue-wall-shoot.jpg', w: 600, h: 600, cat: 'editorial', title: 'Blue wall, red tights', note: 'supplied by the site owner' },
-    { src: 'assets/images/lace-tea-collage.jpg', w: 760, h: 760, cat: 'artwork', title: 'Lace, tea & tartan', note: 'supplied by the site owner' },
-    { src: 'assets/images/fancy-that-zine.jpg', w: 976, h: 1400, cat: 'promo', title: 'Fancy That: the zine', note: 'cover scan, supplied by the site owner' }
+    { src: 'assets/images/box-frame-tr.jpg', w: 878, h: 878, cat: 'editorial', title: 'Frame two: perched', note: 'from Fancy That artwork' },
+    { src: 'assets/images/box-frame-bl.jpg', w: 878, h: 878, cat: 'editorial', title: 'Frame three: curled up', note: 'from Fancy That artwork' },
+    { src: 'assets/images/box-frame-tl.jpg', w: 878, h: 878, cat: 'editorial', title: 'Frame one: pressed to the glass', note: 'from Fancy That artwork' },
+    { src: 'assets/images/box-frame-br.jpg', w: 878, h: 878, cat: 'editorial', title: 'Frame four: lying down', note: 'from Fancy That artwork' },
+    { src: 'assets/images/blue-wall-shoot.jpg', w: 1200, h: 1200, cat: 'editorial', title: 'Blue wall, red tights', note: 'supplied by the site owner' },
+    { src: 'assets/images/lace-tea-collage.jpg', w: 1520, h: 1520, cat: 'artwork', title: 'Lace, tea & tartan', note: 'supplied by the site owner' },
+    { src: 'assets/images/fancy-that-zine.jpg', w: 1800, h: 2581, cat: 'promo', title: 'Fancy That: the zine', note: 'cover scan, supplied by the site owner' }
   ];
 
   var catLabels = {
