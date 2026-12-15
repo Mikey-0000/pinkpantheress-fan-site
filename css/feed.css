@@ -49,3 +49,9 @@ html[data-theme=tartan] .deck__plinth{background:linear-gradient(160deg,#3a3a46,
 .arch__c{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--hot)}
 .arch__t{font:700 italic 1.3rem/1.15 var(--serif)}
 .arch__n{font-size:.9rem;opacity:.8}
+
+/* dock: wide enough for 9 links + look switch at every desktop size */
+.dock{width:min(1180px,calc(100% - 24px))}
+.dock__nav a{min-width:0;padding-inline:.5rem}
+.dock__nav a .n{display:none}
+@media (max-width:1600px){.dock__clock{display:none}}
