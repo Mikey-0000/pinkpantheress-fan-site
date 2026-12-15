@@ -1,5 +1,5 @@
 /* offline cache for the fan archive shell; Spotify and other hosts are never cached */
-var V = 'pp-archive-v6';
+var V = 'pp-archive-v7';
 var SHELL = ['./', 'index.html', 'discography.html', 'songs.html', 'gallery.html', 'about.html', 'lore.html', 'play.html', 'make.html', 'feed.html',
   'css/style.css', 'css/discography.css', 'css/editorial.css', 'css/animations.css', 'css/coquette.css', 'css/lore.css', 'css/extras.css', 'css/feed.css', 'css/bow.css',
   'js/data.js', 'js/main.js', 'js/player.js', 'js/discography.js', 'js/gallery.js', 'js/play.js', 'js/lore.js', 'js/extras.js', 'js/bow.js', 'manifest.webmanifest'];
@@ -13,7 +13,7 @@ self.addEventListener('fetch', function (e) {
   var r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;
   /* network first so new deploys show straight away; the cache is only the offline fallback */
-  e.respondWith(fetch(r).then(function (res) {
+  e.respondWith(fetch(r, { cache: 'no-cache' }).then(function (res) {
     if (res && res.ok) { var copy = res.clone(); caches.open(V).then(function (c) { c.put(r, copy); }); }
     return res;
   }).catch(function () { return caches.match(r); }));
