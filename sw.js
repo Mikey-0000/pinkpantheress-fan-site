@@ -1,5 +1,5 @@
 /* offline cache for the fan archive shell; Spotify and other hosts are never cached */
-var V = 'pp-archive-v4';
+var V = 'pp-archive-v5';
 var SHELL = ['./', 'index.html', 'discography.html', 'songs.html', 'gallery.html', 'about.html', 'lore.html', 'play.html', 'make.html', 'feed.html',
   'css/style.css', 'css/discography.css', 'css/editorial.css', 'css/animations.css', 'css/coquette.css', 'css/lore.css', 'css/extras.css', 'css/feed.css', 'css/bow.css',
   'js/data.js', 'js/main.js', 'js/player.js', 'js/discography.js', 'js/gallery.js', 'js/play.js', 'js/lore.js', 'js/extras.js', 'js/bow.js', 'manifest.webmanifest'];

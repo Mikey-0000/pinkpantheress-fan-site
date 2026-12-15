@@ -41,7 +41,7 @@
       label: 'Parlophone / Elektra',
       length: '18:36 (10 tracks)',
       art: 'assets/album-art/to-hell-with-it.jpg',
-      artAlt: 'Fan-made sleeve for To Hell With It: a window on a blurred silver CD',
+      artAlt: 'Cover of to hell with it: a woman with long braids behind a white picket fence in front of a house at night, with lightning in the sky',
       theme: 'twi',
       era: 'the bedroom one',
       kicker: 'Debut mixtape · 2021',
@@ -233,6 +233,7 @@
   /* Gallery. Add your own: put a file in assets/images and add a line here.
      cat: artwork | editorial | details | live | video | bts | promo */
   var gallery = [
+    { src: 'assets/album-art/to-hell-with-it.jpg', w: 1600, h: 1600, cat: 'artwork', title: 'to hell with it: the cover', note: 'mixtape artwork, supplied by the site owner' },
     { src: 'assets/images/collage-red-crown.jpg', w: 1024, h: 1024, cat: 'artwork', title: 'Crown, phone box & roses', note: 'red collage, 01' },
     { src: 'assets/images/storm-picket-fence.jpg', w: 1024, h: 1024, cat: 'editorial', title: 'Storm over the picket fence', note: 'night shoot' },
     { src: 'assets/images/collage-big-ben.jpg', w: 1472, h: 1472, cat: 'artwork', title: 'Big Ben & tartan', note: 'blue collage, 02' },

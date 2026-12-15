@@ -16,7 +16,7 @@ Spotify ids live in `js/data.js` (`SPOTIFY` and the `spotify` field on each trac
 Drop images in `assets/images/` and add a line to the `gallery` array in `js/data.js`.
 
 ## Notes
-- `assets/album-art/to-hell-with-it.jpg` is a fan-made sleeve. Real covers appear inside the Spotify embeds.
+- `assets/album-art/to-hell-with-it.jpg` is the *to hell with it* cover, supplied by the site owner. Artwork belongs to its owners.
 - Tracklists and sample credits follow public listings (Spotify, Wikipedia). No lyrics are reproduced.
 - Not affiliated with PinkPantheress or her labels.
 
