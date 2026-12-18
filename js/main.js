@@ -435,7 +435,7 @@
       var doc = new DOMParser().parseFromString(html, 'text/html');
       var next = doc.getElementById('page');
       if (!next) throw new Error('no page');
-      return sleep(reduce ? 0 : Math.max(0, 560 - (performance.now() - t0))).then(function () {
+      return sleep(reduce ? 0 : Math.max(0, 700 - (performance.now() - t0))).then(function () {
         cleanups.splice(0).forEach(function (fn) { try { fn(); } catch (e) { /* noop */ } });
         $$('.release.is-open,.lightbox.is-open').forEach(function (o) { o.remove(); });
         document.documentElement.classList.remove('is-locked');
