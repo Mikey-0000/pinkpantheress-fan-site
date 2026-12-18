@@ -36,6 +36,7 @@
     o.addEventListener('click', end); document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { end(); document.removeEventListener('keydown', k); } });
     setTimeout(end, 3300);
   }
-  function go() { if (reduce || off) { hang(); } else intro(); }
+  var embed = document.documentElement.classList.contains('is-embed');
+  function go() { if (embed) return; if (reduce || off) { hang(); } else intro(); }
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 })();

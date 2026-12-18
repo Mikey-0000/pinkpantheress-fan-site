@@ -14,6 +14,17 @@
   'use strict';
   var PP = window.PP, D = PP.DATA, $ = PP.$;
 
+  /* inside a desktop-mode window: borrow the parent page's player instead of making a second one */
+  if (document.documentElement.classList.contains('is-embed')) {
+    try {
+      if (window.parent && window.parent.PP && window.parent.PP.player) {
+        PP.player = window.parent.PP.player;
+        window.parent.document.addEventListener('pp:player', function (e) { document.dispatchEvent(new CustomEvent('pp:player', { detail: e.detail })); });
+        return;
+      }
+    } catch (e) { /* cross-origin: fall through */ }
+  }
+
   var st = { listId: 'all', queue: [], idx: -1, id: null, playing: false, mode: 'loading', pos: 0, dur: 0, advanced: null };
   var els = {};
   var ctl = null;

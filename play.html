@@ -14,16 +14,17 @@
 <meta name="apple-mobile-web-app-title" content="pp.archive">
 <link rel="preload" href="assets/fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=202612151944">
-<link rel="stylesheet" href="css/discography.css?v=202612151944">
-<link rel="stylesheet" href="css/editorial.css?v=202612151944">
-<link rel="stylesheet" href="css/animations.css?v=202612151944">
-<link rel="stylesheet" href="css/coquette.css?v=202612151944">
-<link rel="stylesheet" href="css/lore.css?v=202612151944">
-<link rel="stylesheet" href="css/extras.css?v=202612151944">
-<link rel="stylesheet" href="css/feed.css?v=202612151944">
-<link rel="stylesheet" href="css/bow.css?v=202612151944">
-<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('pp.theme');if(t==='y2k'||t==='tartan')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css?v=202612181204">
+<link rel="stylesheet" href="css/discography.css?v=202612181204">
+<link rel="stylesheet" href="css/editorial.css?v=202612181204">
+<link rel="stylesheet" href="css/animations.css?v=202612181204">
+<link rel="stylesheet" href="css/coquette.css?v=202612181204">
+<link rel="stylesheet" href="css/lore.css?v=202612181204">
+<link rel="stylesheet" href="css/extras.css?v=202612181204">
+<link rel="stylesheet" href="css/feed.css?v=202612181204">
+<link rel="stylesheet" href="css/bow.css?v=202612181204">
+<link rel="stylesheet" href="css/more.css?v=202612181204">
+<script>document.documentElement.className+=' js';try{if(window.self!==window.top)document.documentElement.className+=' is-embed'}catch(e){document.documentElement.className+=' is-embed'}try{var t=localStorage.getItem('pp.theme');if(t==='y2k'||t==='tartan')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body data-page="play">
 <a class="skip" href="#page">Skip to content</a>
@@ -126,6 +127,21 @@
       <p class="mono sw__best" id="sw-best"></p>
     </div>
   </section>
+  <section class="eq" aria-labelledby="eq-h">
+    <h2 id="eq-h">Which song <em>are you?</em></h2>
+    <p class="play__lede">Eight quick questions, one result card you can save. Just for fun and not scientific.</p>
+    <div class="eq__card" id="eq"></div>
+  </section>
+  <section class="rd" aria-labelledby="rd-h">
+    <h2 id="rd-h">24-second <em>radio</em></h2>
+    <p class="play__lede">A sampler that hops to a new random song every 24 seconds, the length of the shortest song in the archive. Press start and let it run.</p>
+    <div class="rd__card"><p class="rd__now" id="rd-now">Press start</p><div class="rd__bar"><i id="rd-bar"></i></div><p class="mono" id="rd-meta">0 songs sampled</p><div class="tools"><button class="btn" type="button" id="rd-go" aria-pressed="false">Start the radio</button><button class="btn btn--ghost" type="button" id="rd-skip">Skip</button></div></div>
+  </section>
+  <section class="rc" aria-labelledby="rc-h">
+    <h2 id="rc-h">Your listening <em>recap</em></h2>
+    <p class="play__lede">A card built from what you play on this site. It is counted in your browser only and never sent anywhere.</p>
+    <div class="rc__wrap"><div class="rc__stage"><canvas id="rc-cv" width="1080" height="1350" aria-label="Your recap card"></canvas></div><div class="rc__side"><p id="rc-txt" class="rc__txt">Play a few songs and come back.</p><div class="tools"><button class="btn btn--small" type="button" id="rc-save">Save card</button><button class="btn btn--small btn--ghost" type="button" id="rc-reset">Reset counts</button></div></div></div>
+  </section>
   <section class="quiz" aria-labelledby="quiz-h">
     <h2 id="quiz-h">Sample <em>detective</em></h2>
     <p class="play__lede">Eight rounds. Which song does each track borrow from? Credits come from public track listings, and a track can borrow from more than one song, so the answer is its main credited sample.</p>
@@ -145,18 +161,19 @@
   <div class="foot__mark" aria-hidden="true">pinkpantheress</div>
   <div class="foot__row">
     <p class="mono foot__fine">Unofficial fan archive. Not affiliated with PinkPantheress, Warner Records or Parlophone. Music and artwork belong to their owners. Built by Mikey-0000 with love, bows and too many sparkles.</p>
-    <nav class="foot__nav mono" aria-label="Footer"><a href="index.html">Home</a><a href="discography.html">Discography</a><a href="songs.html">Songs</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="lore.html">Lore</a><a href="play.html">Play</a><a href="make.html">Make</a><a href="feed.html">Feed</a><button type="button" class="foot__install" id="install-btn">Install as app</button></nav>
+    <nav class="foot__nav mono" aria-label="Footer"><a href="index.html">Home</a><a href="discography.html">Discography</a><a href="songs.html">Songs</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="lore.html">Lore</a><a href="play.html">Play</a><a href="make.html">Make</a><a href="feed.html">Feed</a><button type="button" class="foot__install" id="install-btn">Install as app</button><button type="button" class="foot__install" id="desk-btn">Desktop mode</button><button type="button" class="foot__install" id="cursor-btn" aria-pressed="false">Bow cursor</button></nav>
   </div>
 </footer>
 </main>
-<script src="js/data.js?v=202612151944"></script>
-<script src="js/main.js?v=202612151944"></script>
-<script src="js/player.js?v=202612151944"></script>
-<script src="js/discography.js?v=202612151944"></script>
-<script src="js/gallery.js?v=202612151944"></script>
-<script src="js/play.js?v=202612151944"></script>
-<script src="js/lore.js?v=202612151944"></script>
-<script src="js/extras.js?v=202612151944"></script>
-<script src="js/bow.js?v=202612151944"></script>
+<script src="js/data.js?v=202612181204"></script>
+<script src="js/main.js?v=202612181204"></script>
+<script src="js/player.js?v=202612181204"></script>
+<script src="js/discography.js?v=202612181204"></script>
+<script src="js/gallery.js?v=202612181204"></script>
+<script src="js/play.js?v=202612181204"></script>
+<script src="js/lore.js?v=202612181204"></script>
+<script src="js/extras.js?v=202612181204"></script>
+<script src="js/bow.js?v=202612181204"></script>
+<script src="js/more.js?v=202612181204"></script>
 </body>
 </html>

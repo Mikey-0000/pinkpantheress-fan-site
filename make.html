@@ -14,16 +14,17 @@
 <meta name="apple-mobile-web-app-title" content="pp.archive">
 <link rel="preload" href="assets/fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=202612151944">
-<link rel="stylesheet" href="css/discography.css?v=202612151944">
-<link rel="stylesheet" href="css/editorial.css?v=202612151944">
-<link rel="stylesheet" href="css/animations.css?v=202612151944">
-<link rel="stylesheet" href="css/coquette.css?v=202612151944">
-<link rel="stylesheet" href="css/lore.css?v=202612151944">
-<link rel="stylesheet" href="css/extras.css?v=202612151944">
-<link rel="stylesheet" href="css/feed.css?v=202612151944">
-<link rel="stylesheet" href="css/bow.css?v=202612151944">
-<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('pp.theme');if(t==='y2k'||t==='tartan')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css?v=202612181204">
+<link rel="stylesheet" href="css/discography.css?v=202612181204">
+<link rel="stylesheet" href="css/editorial.css?v=202612181204">
+<link rel="stylesheet" href="css/animations.css?v=202612181204">
+<link rel="stylesheet" href="css/coquette.css?v=202612181204">
+<link rel="stylesheet" href="css/lore.css?v=202612181204">
+<link rel="stylesheet" href="css/extras.css?v=202612181204">
+<link rel="stylesheet" href="css/feed.css?v=202612181204">
+<link rel="stylesheet" href="css/bow.css?v=202612181204">
+<link rel="stylesheet" href="css/more.css?v=202612181204">
+<script>document.documentElement.className+=' js';try{if(window.self!==window.top)document.documentElement.className+=' is-embed'}catch(e){document.documentElement.className+=' is-embed'}try{var t=localStorage.getItem('pp.theme');if(t==='y2k'||t==='tartan')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body data-page="make">
 <a class="skip" href="#page">Skip to content</a>
@@ -60,6 +61,9 @@
   <p class="pagehead__d" data-reveal="120">A cover, a phone wallpaper and a fan-made ticket stub, all drawn in your browser and saved as pictures. Nothing you add is uploaded anywhere.</p>
 </header>
 <div class="play make">
+  <nav class="jump mono" aria-label="Jump to a tool">
+    <a href="#cover-h">Cover</a><a href="#poster-h">Wallpaper</a><a href="#tix-h">Ticket</a><a href="#tm-h">Tartan</a><a href="#pb-h">Photobooth</a><a href="#zn-h">Zine</a><a href="#sl-h">Setlist</a>
+  </nav>
   <section class="cover" aria-labelledby="cover-h">
     <h2 id="cover-h">Make your <em>own cover</em></h2>
     <p class="play__lede">Drop in a photo and get a four-frame Fancy That sleeve: cobalt boxes, red tartan, a crown if you want one. Your photo stays on your device and is never uploaded.</p>
@@ -122,24 +126,95 @@
       </div>
     </div>
   </section>
+  <section class="tm" aria-labelledby="tm-h">
+    <h2 id="tm-h">Tartan <em>maker</em></h2>
+    <p class="play__lede">Weave your own tartan: choose the colours and how chunky the stripes are. Save it as a phone wallpaper, or use it as the background of this whole site (kept in your browser only).</p>
+    <div class="tm__wrap">
+      <div class="tm__stage"><canvas id="tm-cv" width="720" height="480" aria-label="Tartan preview"></canvas></div>
+      <div class="tm__side">
+        <div class="tm__cols">
+          <label class="cover__field mono">Base<input type="color" id="tm-base" value="#a8192b"></label>
+          <label class="cover__field mono">Band 1<input type="color" id="tm-a" value="#1c3578"></label>
+          <label class="cover__field mono">Line<input type="color" id="tm-b" value="#f5eadd"></label>
+          <label class="cover__field mono">Band 2<input type="color" id="tm-c" value="#521a2e"></label>
+        </div>
+        <label class="cover__field mono">Stripe width<input type="range" id="tm-w" min="0.5" max="1.6" step="0.1" value="1"></label>
+        <div class="tools" id="tm-presets" role="group" aria-label="Presets">
+          <button class="chip" type="button" data-tmp="fancy">Fancy red</button><button class="chip" type="button" data-tmp="cobalt">Cobalt</button><button class="chip" type="button" data-tmp="london">London grey</button><button class="chip" type="button" data-tmp="blush">Blush</button>
+        </div>
+        <div class="tools"><button class="btn btn--small btn--ghost" type="button" id="tm-rand">Surprise me</button><button class="btn btn--small" type="button" id="tm-save">Save wallpaper</button></div>
+        <div class="tools"><button class="btn btn--small" type="button" id="tm-use">Use on this site</button><button class="btn btn--small btn--ghost" type="button" id="tm-reset">Reset site background</button></div>
+        <p class="mono studio__hint" id="tm-msg" role="status">Pick a preset or mix your own.</p>
+      </div>
+    </div>
+  </section>
+  <section class="pb" aria-labelledby="pb-h">
+    <h2 id="pb-h">Photo<em>booth</em></h2>
+    <p class="play__lede">Four poses, a three-second countdown each, and a strip with a crown and a bow. The camera is used only in this tab and nothing is uploaded. No camera? Choose up to four photos instead.</p>
+    <div class="pb__wrap">
+      <div class="pb__cam">
+        <div class="pb__view"><video id="pb-video" playsinline muted hidden></video><div class="pb__count" id="pb-count" aria-live="assertive"></div><p class="pb__idle mono" id="pb-idle">Camera is off</p></div>
+      </div>
+      <div class="pb__strip"><canvas id="pb-strip" width="600" height="1800" aria-label="Your photo strip"></canvas></div>
+      <div class="pb__side">
+        <div class="tools"><button class="btn btn--small" type="button" id="pb-start">Start camera</button><button class="btn btn--small" type="button" id="pb-shoot" disabled>Take 4 photos</button></div>
+        <label class="btn btn--small btn--ghost cover__file">Choose photos instead<input id="pb-files" type="file" accept="image/*" multiple hidden></label>
+        <div class="tools" id="pb-styles" role="group" aria-label="Strip style"><button class="chip" type="button" data-pbf="cobalt" aria-pressed="true">Cobalt</button><button class="chip" type="button" data-pbf="tartan" aria-pressed="false">Tartan</button><button class="chip" type="button" data-pbf="gingham" aria-pressed="false">Gingham</button></div>
+        <label class="cover__field mono">Caption<input id="pb-cap" type="text" maxlength="20" value="fancy that"></label>
+        <button class="btn btn--small" type="button" id="pb-save">Save strip</button>
+        <p class="mono studio__hint" id="pb-msg" role="status">Start the camera, or choose photos.</p>
+      </div>
+    </div>
+  </section>
+  <section class="zn" aria-labelledby="zn-h">
+    <h2 id="zn-h">Zine cover <em>maker</em></h2>
+    <p class="play__lede">A cut-and-paste magazine cover: tartan wall, a jagged paper cut-out with your photo, a ribbon and a title banner. Your photo stays on your device.</p>
+    <div class="zn__wrap">
+      <div class="zn__stage"><canvas id="zn-cv" width="1000" height="1400" aria-label="Zine cover preview"></canvas></div>
+      <div class="zn__side">
+        <label class="btn btn--small cover__file">Choose a photo<input id="zn-file" type="file" accept="image/*" hidden></label>
+        <label class="cover__field mono">Title<input id="zn-title" type="text" maxlength="18" value="my fancy zine"></label>
+        <label class="cover__field mono">Small line<input id="zn-sub" type="text" maxlength="22" value="the zine"></label>
+        <div class="tools" id="zn-schemes" role="group" aria-label="Colours"><button class="chip" type="button" data-zs="blue" aria-pressed="true">Blue tartan</button><button class="chip" type="button" data-zs="red" aria-pressed="false">Red tartan</button><button class="chip" type="button" data-zs="blush" aria-pressed="false">Blush</button></div>
+        <div class="tools"><button class="btn btn--small btn--ghost" type="button" id="zn-shuffle">Re-cut the paper</button><button class="btn btn--small" type="button" id="zn-save">Save cover</button></div>
+        <p class="mono studio__hint" id="zn-msg" role="status">Add a photo to fill the cut-out.</p>
+      </div>
+    </div>
+  </section>
+  <section class="sl" aria-labelledby="sl-h">
+    <h2 id="sl-h">Setlist <em>builder</em></h2>
+    <p class="play__lede">Build your dream show. Add songs, shuffle the order, then save a poster or play the whole set through the player.</p>
+    <div class="sl__wrap">
+      <div class="sl__pool"><p class="mono">1. Add songs</p><div class="sl__songs" id="sl-pool"></div></div>
+      <div class="sl__set"><p class="mono">2. Your set</p><ol class="sl__list" id="sl-list"></ol>
+        <label class="cover__field mono">Show name<input id="sl-title" type="text" maxlength="26" value="my dream night"></label>
+        <label class="cover__field mono">Where<input id="sl-venue" type="text" maxlength="30" value="my bedroom, 2am"></label>
+        <div class="tools"><button class="btn btn--small" type="button" id="sl-play">Play the set</button><button class="btn btn--small" type="button" id="sl-save">Save poster</button><button class="btn btn--small btn--ghost" type="button" id="sl-clear">Clear</button></div>
+        <p class="mono studio__hint" id="sl-msg" role="status">Add a few songs.</p>
+      </div>
+      <div class="sl__prev"><canvas id="sl-cv" width="1080" height="1440" aria-label="Setlist poster preview"></canvas></div>
+    </div>
+  </section>
 </div>
+
 
 <footer class="foot">
   <div class="foot__mark" aria-hidden="true">pinkpantheress</div>
   <div class="foot__row">
     <p class="mono foot__fine">Unofficial fan archive. Not affiliated with PinkPantheress, Warner Records or Parlophone. Music and artwork belong to their owners. Built by Mikey-0000 with love, bows and too many sparkles.</p>
-    <nav class="foot__nav mono" aria-label="Footer"><a href="index.html">Home</a><a href="discography.html">Discography</a><a href="songs.html">Songs</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="lore.html">Lore</a><a href="play.html">Play</a><a href="make.html">Make</a><a href="feed.html">Feed</a><button type="button" class="foot__install" id="install-btn">Install as app</button></nav>
+    <nav class="foot__nav mono" aria-label="Footer"><a href="index.html">Home</a><a href="discography.html">Discography</a><a href="songs.html">Songs</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="lore.html">Lore</a><a href="play.html">Play</a><a href="make.html">Make</a><a href="feed.html">Feed</a><button type="button" class="foot__install" id="install-btn">Install as app</button><button type="button" class="foot__install" id="desk-btn">Desktop mode</button><button type="button" class="foot__install" id="cursor-btn" aria-pressed="false">Bow cursor</button></nav>
   </div>
 </footer>
 </main>
-<script src="js/data.js?v=202612151944"></script>
-<script src="js/main.js?v=202612151944"></script>
-<script src="js/player.js?v=202612151944"></script>
-<script src="js/discography.js?v=202612151944"></script>
-<script src="js/gallery.js?v=202612151944"></script>
-<script src="js/play.js?v=202612151944"></script>
-<script src="js/lore.js?v=202612151944"></script>
-<script src="js/extras.js?v=202612151944"></script>
-<script src="js/bow.js?v=202612151944"></script>
+<script src="js/data.js?v=202612181204"></script>
+<script src="js/main.js?v=202612181204"></script>
+<script src="js/player.js?v=202612181204"></script>
+<script src="js/discography.js?v=202612181204"></script>
+<script src="js/gallery.js?v=202612181204"></script>
+<script src="js/play.js?v=202612181204"></script>
+<script src="js/lore.js?v=202612181204"></script>
+<script src="js/extras.js?v=202612181204"></script>
+<script src="js/bow.js?v=202612181204"></script>
+<script src="js/more.js?v=202612181204"></script>
 </body>
 </html>
