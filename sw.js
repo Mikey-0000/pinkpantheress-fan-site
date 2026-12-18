@@ -1,8 +1,8 @@
 /* offline cache for the fan archive shell; Spotify and other hosts are never cached */
-var V = 'pp-archive-v10';
+var V = 'pp-archive-v11';
 var SHELL = ['./', 'index.html', 'discography.html', 'songs.html', 'gallery.html', 'about.html', 'lore.html', 'play.html', 'make.html', 'feed.html',
-  'css/style.css', 'css/discography.css', 'css/editorial.css', 'css/animations.css', 'css/coquette.css', 'css/lore.css', 'css/extras.css', 'css/feed.css', 'css/bow.css', 'css/more.css', 'css/more2.css',
-  'js/data.js', 'js/main.js', 'js/player.js', 'js/discography.js', 'js/gallery.js', 'js/play.js', 'js/lore.js', 'js/extras.js', 'js/bow.js', 'js/more.js', 'js/more2.js', 'manifest.webmanifest'];
+  'css/style.css', 'css/discography.css', 'css/editorial.css', 'css/animations.css', 'css/coquette.css', 'css/lore.css', 'css/extras.css', 'css/feed.css', 'css/bow.css', 'css/more.css', 'css/more2.css', 'css/more3.css',
+  'js/data.js', 'js/main.js', 'js/player.js', 'js/discography.js', 'js/gallery.js', 'js/play.js', 'js/lore.js', 'js/extras.js', 'js/bow.js', 'js/more.js', 'js/more2.js', 'js/more3.js', 'manifest.webmanifest'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
 });

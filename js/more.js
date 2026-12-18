@@ -11,7 +11,7 @@
       canvas.toBlob(function (blob) {
         if (!blob) { PP.toast('Could not save that picture.'); return; }
         var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); PP.toast('Saved ' + name); if (msgEl) msgEl.textContent = 'Saved ' + name + '.';
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); PP.toast('Saved ' + name); document.dispatchEvent(new CustomEvent('pp:saved', { detail: name })); if (msgEl) msgEl.textContent = 'Saved ' + name + '.';
       }, 'image/png');
     } catch (e) { PP.toast('Saving is not supported in this browser.'); }
   }
