@@ -2,6 +2,24 @@
 (function () {
   'use strict';
   var PP = window.PP; if (!PP) return;
+  /* turntable can play everything: album-only records and single-first queues */
+  (function () {
+    var D = PP.DATA, ALB = {
+      'alb-heaven-knows': ['Heaven knows', 2023, 'heaven-knows'], 'alb-fancy-some-more': ['Fancy Some More?', 2025, 'fancy-some-more'], 'alb-take-me-home': ['Take me home', 2022, 'take-me-home']
+    }, song0 = PP.song, rel0 = PP.release;
+    function albSong(id) { var a = ALB[id]; if (!a) return null; return { id: id, slug: a[2], title: a[0], year: a[1], release: a[2], releaseTitle: a[0], spotifyAlbum: D.spotify.albums[a[2]], art: 'assets/album-art/album-' + a[2] + '.jpg', time: '', desc: '', hidden: true }; }
+    PP.song = function (id) { return song0(id) || albSong(id); };
+    PP.release = function (id) {
+      var r = rel0(id); if (r) return r;
+      if (ALB[id]) return { id: id, display: ALB[id][0], year: ALB[id][1], art: 'assets/album-art/album-' + ALB[id][2] + '.jpg', trackIds: [id], hidden: true };
+      if (/^sgl-/.test(id)) {
+        var sid = 'singles-' + id.slice(4), all = D.songs.filter(function (x) { return x.release === 'singles'; }).sort(function (a, b) { return a.year - b.year; }), at = all.map(function (x) { return x.id; }).indexOf(sid);
+        if (at < 0) return null;
+        return { id: id, display: all[at].title, year: all[at].year, art: all[at].art, trackIds: all.slice(at).concat(all.slice(0, at)).map(function (x) { return x.id; }), hidden: true };
+      }
+      return null;
+    };
+  })();
   var $ = PP.$, $$ = PP.$$, reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CARDS = '.sg,.rk,.soc__card,.tl__card,.dyk__card,.gd__item,.sw__card,.rd__card';
 
