@@ -190,7 +190,7 @@
   ];
   var singlesRel = { id: 'singles', title: 'Singles and features', display: 'Singles & features', year: '2021-25', type: 'Singles', art: 'assets/album-art/singles.jpg', theme: releases[0].theme, blurb: ['Standalone singles, features and guest spots from 2021 to 2025.'], trackIds: [], hidden: true };
   SINGLES.forEach(function (x, i) {
-    var s = { id: 'singles-' + slug(x.t), slug: slug(x.t), n: i + 1, title: x.t, desc: x.desc, time: x.time, sample: null, spotify: x.track || null, spotifyAlbum: x.album || null, bonus: false, release: 'singles', releaseTitle: 'Singles & features', year: x.y, art: singlesRel.art, theme: singlesRel.theme, kind: x.kind, who: x.who };
+    var s = { id: 'singles-' + slug(x.t), slug: slug(x.t), n: i + 1, title: x.t, desc: x.desc, time: x.time, sample: null, spotify: x.track || null, spotifyAlbum: x.album || null, bonus: false, release: 'singles', releaseTitle: 'Singles & features', year: x.y, art: 'assets/album-art/single-' + slug(x.t) + '.jpg', theme: singlesRel.theme, kind: x.kind, who: x.who };
     var url = x.track ? 'https://open.spotify.com/track/' + x.track : 'https://open.spotify.com/album/' + x.album;
     s.links = { spotify: url, apple: links.appleSearch(x.t), youtube: links.youtubeMusic(x.t), genius: links.genius(x.t) };
     songs.push(s); singlesRel.trackIds.push(s.id);

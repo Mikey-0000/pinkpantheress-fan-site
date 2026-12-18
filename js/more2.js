@@ -46,6 +46,8 @@
   wrap('home', function () {
     var track = $('#cr-track'); if (!track) return;
     var rels = D.releases.filter(function (r) { return r.trackIds && r.trackIds.length; });
+    var singles = D.songs.filter(function (x) { return x.release === 'singles'; }).sort(function (x, y) { return x.year - y.year; });
+    rels = rels.concat(singles.map(function (x, k) { return { id: x.id, display: x.title, year: x.year, art: x.art, trackIds: [x.id], single: true, at: k }; }));
     var idx = Math.max(0, rels.findIndex(function (r) { return r.id === 'fancy-that'; }));
     track.innerHTML = rels.map(function (r, i) {
       return '<button type="button" class="crate__rec" role="option" data-i="' + i + '" aria-label="' + esc(r.display + ' (' + r.year + ')') + '"><img src="' + esc(r.art) + '" alt="" width="260" height="260" loading="lazy" draggable="false"><i class="crate__disc"></i></button>';
@@ -58,13 +60,13 @@
         el.style.zIndex = String(20 - a); el.style.opacity = vis ? String(1 - a * .22) : '0'; el.style.pointerEvents = vis ? 'auto' : 'none';
         el.classList.toggle('is-front', !o); el.setAttribute('aria-selected', !o ? 'true' : 'false'); el.tabIndex = !o ? 0 : -1;
       });
-      var r = rels[idx]; $('#cr-title').textContent = r.display; $('#cr-meta').textContent = r.year + ' · ' + r.trackIds.length + ' track' + (r.trackIds.length === 1 ? '' : 's');
+      var r = rels[idx]; $('#cr-title').textContent = r.display; $('#cr-meta').textContent = r.single ? 'Single · ' + r.year : r.year + ' · ' + r.trackIds.length + ' track' + (r.trackIds.length === 1 ? '' : 's');
     }
     function go(n) { idx = (n + rels.length) % rels.length; layout(); }
     function drop() {
       var r = rels[idx], b = document.querySelector('[data-deck-rel="' + r.id + '"]');
       if (b) b.click(); else { var l = $('#deck-label'); if (l) l.src = r.art; var rd = $('#deck-read'); if (rd) rd.textContent = r.display + ' on the deck'; }
-      if (PP.player) PP.player.playQueue(r.trackIds.slice(), 0, r.id);
+      if (PP.player) { if (r.single) PP.player.playQueue(singles.map(function (x) { return x.id; }), r.at, 'singles'); else PP.player.playQueue(r.trackIds.slice(), 0, r.id); }
       var d = $('.deck'); if (d) d.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
       PP.toast(r.display + ' is on the turntable.');
     }

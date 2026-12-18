@@ -1,0 +1,66 @@
+/* more6 — tartan + Y2K British scrapbook layer */
+:root{
+  --tr:rgba(168,25,43,.065);--tb:rgba(28,53,120,.07);--tk:rgba(26,16,22,.06);--tw:rgba(255,250,240,.3);
+}
+html[data-mode=night]{--tr:rgba(238,122,160,.06);--tb:rgba(110,140,230,.06);--tk:rgba(0,0,0,.2);--tw:rgba(255,255,255,.04)}
+body{
+  background-image:
+    repeating-linear-gradient(90deg,transparent 0 46px,var(--tb) 46px 70px,transparent 70px 96px,var(--tk) 96px 100px,transparent 100px 148px,var(--tw) 148px 150px,transparent 150px 192px),
+    repeating-linear-gradient(0deg,transparent 0 46px,var(--tb) 46px 70px,transparent 70px 96px,var(--tk) 96px 100px,transparent 100px 148px,var(--tw) 148px 150px,transparent 150px 192px),
+    repeating-linear-gradient(90deg,var(--tr) 0 96px,transparent 96px 192px),
+    repeating-linear-gradient(0deg,var(--tr) 0 96px,transparent 96px 192px);
+  background-size:auto;
+}
+/* union-jack-ish ribbon across the very top */
+html::before{content:"";position:fixed;left:0;right:0;top:0;height:5px;z-index:400;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#A8192B 0 18px,#F5EADD 18px 24px,#1C3578 24px 42px,#F5EADD 42px 48px)}
+
+/* ransom-note page titles */
+.pagehead__t span .fxl{display:inline-block;padding:.02em .07em .0em;margin:0 .012em;font-style:normal;color:var(--black);
+  background:#f6ecdc;box-shadow:.025em .035em 0 rgba(26,16,22,.28),0 0 0 1px rgba(26,16,22,.12);letter-spacing:0}
+.pagehead__t span .fxl:nth-child(5n+1){rotate:-3deg;background:#f6ecdc}
+.pagehead__t span .fxl:nth-child(5n+2){rotate:2.5deg;background:#E3B7C2;font-family:var(--serif);font-weight:700}
+.pagehead__t span .fxl:nth-child(5n+3){rotate:-1.5deg;background:var(--ft-blue,#1C3578);color:#f6ecdc;font-style:italic}
+.pagehead__t span .fxl:nth-child(5n+4){rotate:3.5deg;background:var(--ft-red,#A8192B);color:#f6ecdc;font-family:'Bebas Neue',var(--serif);font-weight:400}
+.pagehead__t span .fxl:nth-child(5n){rotate:-2.5deg;background:#fff;font-family:'DM Mono',monospace;font-weight:500;font-size:.8em;vertical-align:.06em}
+.pagehead__t em .fxl{display:inline-block;rotate:1.5deg}
+.pagehead__t em .fxl:nth-child(2n){rotate:-2deg}
+
+/* torn tartan edge under every page header */
+.fx6-torn{display:block;height:22px;margin:-6px 0 0;pointer-events:none;
+  background:
+    linear-gradient(135deg,transparent 33%,#f6ecdc 33% 66%,transparent 66%) 0 100%/22px 11px repeat-x,
+    repeating-linear-gradient(90deg,#A8192B 0 20px,#F5EADD 20px 24px,#1C3578 24px 44px,#F5EADD 44px 48px) 0 0/auto 11px repeat-x;
+  filter:drop-shadow(0 2px 0 rgba(26,16,22,.2));opacity:.95}
+html[data-mode=night] .fx6-torn{filter:brightness(.6)}
+
+/* washi tape */
+.wt{position:absolute;z-index:3;width:74px;height:22px;pointer-events:none;opacity:.9;
+  background:repeating-linear-gradient(90deg,rgba(168,25,43,.82) 0 10px,rgba(245,234,221,.85) 10px 13px,rgba(28,53,120,.82) 13px 23px,rgba(245,234,221,.85) 23px 26px);
+  box-shadow:0 1px 3px rgba(26,16,22,.25);
+  -webkit-mask:linear-gradient(135deg,transparent 3px,#000 0) top left/51% 100% no-repeat,linear-gradient(-135deg,transparent 3px,#000 0) top right/51% 100% no-repeat;mask:linear-gradient(135deg,transparent 3px,#000 0) top left/51% 100% no-repeat,linear-gradient(-135deg,transparent 3px,#000 0) top right/51% 100% no-repeat}
+.wt--p{background:repeating-linear-gradient(90deg,rgba(186,58,99,.8) 0 8px,rgba(255,243,236,.9) 8px 12px)}
+.wt--b{background:repeating-linear-gradient(135deg,rgba(60,90,170,.8) 0 7px,rgba(245,234,221,.9) 7px 14px)}
+
+/* section headings: marker underline in tartan */
+main h2 em,.crate__head h2 em,.shelf h2 em,.recs h2 em{background:linear-gradient(transparent 62%,rgba(168,25,43,.22) 62% 78%,rgba(28,53,120,.22) 78% 92%,transparent 92%);padding:0 .08em}
+
+/* polaroid tilt on gallery-like grids (uses `rotate`, so it never fights tilt transforms) */
+.gd__item:nth-child(3n+1){rotate:-.8deg}.gd__item:nth-child(3n+2){rotate:.6deg}.gd__item:nth-child(3n){rotate:-.3deg}
+.sg:nth-child(odd){rotate:-.7deg}.sg:nth-child(even){rotate:.7deg}
+
+/* margin stickers */
+#fx6st{position:fixed;inset:0;pointer-events:none;z-index:60}
+.fx6s{position:absolute;width:64px;height:64px;pointer-events:auto;cursor:grab;touch-action:none;filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 3px 4px rgba(26,16,22,.3));transition:transform .25s cubic-bezier(.3,1.6,.5,1);user-select:none;-webkit-user-select:none}
+.fx6s:hover{transform:rotate(-8deg) scale(1.12)}
+.fx6s.is-drag{cursor:grabbing;transform:scale(1.2) rotate(6deg);transition:none}
+.fx6s svg{width:100%;height:100%;display:block;pointer-events:none}
+@media (max-width:900px){#fx6st{display:none}}
+@media (prefers-reduced-motion:reduce){.fx6s{transition:none}}
+
+/* scrapbook corner label */
+.fx6-hint{position:fixed;left:112px;bottom:14px;z-index:61;font:500 .62rem/1 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;background:#f6ecdc;color:#1a1016;padding:.5rem .7rem;border:1.5px dashed #A8192B;border-radius:3px;rotate:2deg;cursor:pointer;box-shadow:0 2px 0 rgba(26,16,22,.25)}
+@media (max-width:900px){.fx6-hint{display:none}}
+
+.pagehead__t em{white-space:nowrap}
+@media (max-width:520px){.pagehead__t{font-size:clamp(2.4rem,12.5vw,4rem)!important}}
