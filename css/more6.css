@@ -216,3 +216,22 @@ html[data-mode=night] .dock__nav a{background:linear-gradient(180deg,#4a2f3b,#2d
   .dock__nav{gap:clamp(2px,.35vw,5px)}
 }
 @media (min-width:861px) and (max-width:1180px){.dock__right .dock__clock,.dock__right time,.dock__right span:last-child{display:none}}
+
+/* ===== candy jelly buttons ===== */
+.btn{border-radius:999px!important;border:2.5px solid #1a1016!important;font-weight:700;padding:.7rem 1.5rem .65rem;
+  background:linear-gradient(180deg,#f27fa4 0,#d94f7c 48%,#b8305c 52%,#a02450 100%)!important;color:#fff!important;text-shadow:0 1px 0 rgba(0,0,0,.35);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.18),0 5px 0 #1a1016,0 10px 18px rgba(26,16,22,.2)!important;
+  transition:transform .22s cubic-bezier(.3,1.7,.5,1),box-shadow .2s!important}
+.btn::before{inset:3px 10px auto!important;height:42%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.05))!important}
+.btn:hover{transform:translateY(-4px) scale(1.04)!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.18),0 9px 0 #1a1016,0 16px 24px rgba(186,58,99,.35)!important}
+.btn:active{transform:translateY(3px) scale(.97)!important;box-shadow:inset 0 3px 0 rgba(0,0,0,.2),0 1px 0 #1a1016!important}
+.btn--ghost,.btn--silver{background:linear-gradient(180deg,#fff 0,#fbeee3 48%,#ecd3d2 52%,#e2c0c4 100%)!important;color:#1a1016!important;text-shadow:none}
+.btn--ghost:hover{background:linear-gradient(180deg,#fff,#ffe4ee 48%,#f7bfd2 52%,#f2a9c2)!important}
+.hero__btns .btn:not(.btn--ghost){animation:fx6-jelly 3.6s ease-in-out infinite}
+@keyframes fx6-jelly{0%,86%,100%{scale:1}90%{scale:1.07 .94}94%{scale:.96 1.05}97%{scale:1.02 .99}}
+/* the editor button looks like a terminal */
+a.btn[href$="#ide"]{background:linear-gradient(180deg,#3a2230,#211219)!important;color:#a8e6a0!important;font-family:'DM Mono',monospace;letter-spacing:.04em;text-transform:none;text-shadow:0 0 8px rgba(168,230,160,.6);border-color:#a8e6a0!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 5px 0 #0d2616,0 0 18px rgba(168,230,160,.25)!important}
+a.btn[href$="#ide"]::before{display:none!important}
+a.btn[href$="#ide"]::after{content:"\258C";position:static;display:inline;width:auto;background:none;transform:none;animation:fx6-blink 1s steps(1) infinite;color:#a8e6a0;margin-left:-.2rem}
+@media (prefers-reduced-motion:reduce){.hero__btns .btn{animation:none!important}}
