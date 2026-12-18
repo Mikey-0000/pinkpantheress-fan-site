@@ -238,6 +238,7 @@
     { src: 'assets/images/storm-picket-fence.jpg', w: 1024, h: 1024, cat: 'editorial', title: 'Storm over the picket fence', note: 'night shoot' },
     { src: 'assets/images/collage-big-ben.jpg', w: 1472, h: 1472, cat: 'artwork', title: 'Big Ben & tartan', note: 'blue collage, 02' },
     { src: 'assets/album-art/fancy-that-cover.jpg', w: 1099, h: 1099, cat: 'artwork', title: 'Fancy That: four frames', note: 'mixtape artwork' },
+    { src: 'assets/images/lace-tights-cutout.webp', w: 1636, h: 648, cat: 'editorial', title: 'Lace tights cut-out', note: 'cut-out, supplied by the site owner' },
     { src: 'assets/images/box-frame-tr.jpg', w: 878, h: 878, cat: 'editorial', title: 'Frame two: perched', note: 'from Fancy That artwork' },
     { src: 'assets/images/woven-trench-window.jpg', w: 1600, h: 2000, cat: 'editorial', title: 'Woven trench by the window', note: 'supplied by the site owner' },
     { src: 'assets/images/lilac-studio-hair-pull.jpg', w: 1791, h: 1500, cat: 'editorial', title: 'Lilac studio: hand in hair', note: 'supplied by the site owner' },
