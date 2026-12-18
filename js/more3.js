@@ -217,9 +217,9 @@
 
   /* ---------- polaroid wall + film strip (Gallery) ---------- */
   wrap('gallery', function () {
-    var G = D.gallery.slice(0, 14), pb = $('#pol-board');
+    var G = D.gallery.slice(0, 28), pb = $('#pol-board');
     if (pb) {
-      pb.innerHTML = G.slice(0, 10).map(function (g, i) {
+      pb.innerHTML = G.slice(0, 12).map(function (g, i) {
         var r = ((i * 37) % 11) - 5;
         return '<button type="button" class="pol__c" style="--r:' + r + 'deg" aria-label="' + esc(g.title) + ': flip to read about it"><span class="pol__pin"></span><span class="pol__in"><span class="pol__f"><img src="' + esc(g.src) + '" alt="" loading="lazy" decoding="async"><b>' + esc((g.title || '').split(':')[0]) + '</b></span><span class="pol__k"><b>' + esc(g.title) + '</b><span>' + esc(g.note || '') + '</span></span></span></button>';
       }).join('');
