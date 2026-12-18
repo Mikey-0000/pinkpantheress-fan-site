@@ -281,7 +281,7 @@
 
     var grid = $('#recs-grid');
     grid.innerHTML = (D.records || []).map(function (r) {
-      var rel = PP.release(r.id), art = rel && rel.art;
+      var rel = PP.release(r.id), art = (rel && rel.art) || 'assets/album-art/album-' + r.id + '.jpg';
       return '<article class="rk" data-rk="' + r.id + '"><div class="rk__top">' + (art ? '<img class="rk__art" src="' + esc(art) + '" alt="' + esc(r.title) + ' cover" loading="lazy">' : '')
         + '<div><p class="mono">' + r.year + ' &middot; ' + r.tracks.length + ' tracks</p><h3>' + esc(r.title) + '</h3><button type="button" class="btn btn--small" data-open="' + r.id + '">&#9654; Play this record</button></div></div>'
         + '<ol class="rk__list">' + r.tracks.map(function (t) { return '<li><span>' + esc(t[0]) + '</span><span class="mono">' + esc(t[1]) + '</span></li>'; }).join('') + '</ol><div class="rk__embed" hidden></div></article>';
