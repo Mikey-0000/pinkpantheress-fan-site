@@ -186,3 +186,12 @@ html[data-mode=night] .dock__nav a{background:linear-gradient(180deg,#4a2f3b,#2d
 .deck__sleeve[aria-pressed=true]{transform:translateY(-3px);background:#ffe3ec;box-shadow:0 0 0 3px #A8192B,4px 6px 0 3px #1a1016}
 .deck__sleeve[aria-pressed=true]::before{content:"▶ ON DECK";position:absolute;left:50%;top:-9px;translate:-50% 0;background:#A8192B;color:#fff;font:700 .52rem/1 'DM Mono',monospace;letter-spacing:.1em;padding:.25rem .45rem;border-radius:99px;border:1.5px solid #1a1016;z-index:2;white-space:nowrap}
 @media (max-width:760px){.deck__crate{grid-template-columns:repeat(3,1fr);gap:.55rem}.deck__sleeve{width:auto}}
+
+/* zine: smoother, fully-landing page turn */
+.zine__leaf{transition:transform 1.05s cubic-bezier(.45,.02,.25,1);will-change:transform;backface-visibility:hidden}
+.zine__leaf>div{-webkit-backface-visibility:hidden;backface-visibility:hidden;transform-style:flat}
+.zine__leaf>div+div{transform:rotateY(180deg) translateZ(.1px)}
+.zine__leaf>div:first-child{transform:translateZ(.1px)}
+.zine__leaf.go>div::after{animation-duration:1.05s}
+.zine__leaf--one{transition:transform .8s cubic-bezier(.45,.02,.25,1),opacity .8s ease}
+@keyframes znshade{0%{opacity:0}50%{opacity:1}100%{opacity:0}}

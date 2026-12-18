@@ -282,7 +282,7 @@
         busy = true; var old = m; m = nm; var lf = document.createElement('div'); lf.className = 'zine__leaf zine__leaf--one ' + (dir > 0 ? 'zine__leaf--out' : 'zine__leaf--in');
         lf.innerHTML = '<div>' + pg(pages[dir > 0 ? old : m], 'r') + '</div>';
         book.innerHTML = pg(pages[dir > 0 ? m : old], 'r'); label(); book.appendChild(lf); void lf.offsetWidth; lf.classList.add('go');
-        setTimeout(function () { paint(); busy = false; }, 760); return;
+        var f1 = false, d1 = function (ev) { if (f1 || (ev && ev.target !== lf)) return; f1 = true; requestAnimationFrame(function () { paint(); busy = false; }); }; lf.addEventListener('transitionend', d1); setTimeout(d1, 1100); return;
       }
       var t = s + dir; if (t < 0 || t >= nspread) return;
       if (reduced) { s = t; paint(); return; }
@@ -290,7 +290,12 @@
       if (dir > 0) { leaf.innerHTML = '<div>' + pg(pages[s * 2 + 1], 'r') + '</div><div>' + pg(pages[t * 2], 'l') + '</div>'; book.children[1].outerHTML = pg(pages[t * 2 + 1], 'r'); }
       else { leaf.innerHTML = '<div>' + pg(pages[s * 2], 'l') + '</div><div>' + pg(pages[t * 2 + 1], 'r') + '</div>'; book.children[0].outerHTML = pg(pages[t * 2], 'l'); }
       book.appendChild(leaf); void leaf.offsetWidth; leaf.classList.add('go');
-      setTimeout(function () { s = t; paint(); busy = false; }, 880);
+      var fin = false, done = function (ev) {
+        if (fin || (ev && ev.target !== leaf)) return; fin = true; leaf.removeEventListener('transitionend', done);
+        /* land the leaf, then swap in the finished spread in the same frame so nothing flashes */
+        s = t; requestAnimationFrame(function () { paint(); busy = false; });
+      };
+      leaf.addEventListener('transitionend', done); setTimeout(done, 1250);
     }
     $('#zn-next').addEventListener('click', function () { flip(1); }); $('#zn-prev').addEventListener('click', function () { flip(-1); });
     book.setAttribute('tabindex', '0'); book.setAttribute('aria-label', 'Zine. Use left and right arrow keys to turn pages.');
