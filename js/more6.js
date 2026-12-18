@@ -112,6 +112,7 @@
       var p = v.split(/\s+/), f = CMDS[p[0].toLowerCase()]; if (f) f(p.slice(1).join(' ')); else out('command not found: ' + p[0] + ' (try help)', 'e');
     });
     $('#ide-run').addEventListener('click', function () { run(cur || songs[0]); });
+    if (location.hash === '#ide') setTimeout(function () { var w = $('#ide'); if (w) w.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 700);
     show(null); out('pp.ide ready ✦ type help', 'u');
   });
 })();

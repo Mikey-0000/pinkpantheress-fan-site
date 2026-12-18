@@ -153,7 +153,7 @@
 
   /* ---------- command palette: press / or Ctrl/Cmd+K, or tap the jump button ---------- */
   var PAGES = [['Home', 'index.html'], ['Discography', 'discography.html'], ['Songs', 'songs.html'], ['Gallery', 'gallery.html'], ['About', 'about.html'], ['Lore', 'lore.html'], ['Play', 'play.html'], ['Make', 'make.html'], ['Feed', 'feed.html']];
-  var TOOLS = [['Cover maker', 'make.html', 'cover-h'], ['Wallpaper maker', 'make.html', 'poster-h'], ['Tartan maker', 'make.html', 'tm-h'], ['Photobooth', 'make.html', 'pb-h'], ['Setlist maker', 'make.html', 'sl-h'], ['Dress-up doll', 'make.html', 'dd-h'], ['Dear diary', 'make.html', 'dy-h'], ['Gig diary', 'make.html', 'gd-h'], ['Mixtape maker', 'make.html', 'mt-h'], ['Poster maker', 'make.html', 'ps-h'], ['Scrapbook', 'index.html', 'scrap-h'], ['Turntable', 'index.html', 'deck-h']];
+  var TOOLS = [['pp.ide (code editor)', 'play.html', 'ide'], ['Cover maker', 'make.html', 'cover-h'], ['Wallpaper maker', 'make.html', 'poster-h'], ['Tartan maker', 'make.html', 'tm-h'], ['Photobooth', 'make.html', 'pb-h'], ['Setlist maker', 'make.html', 'sl-h'], ['Dress-up doll', 'make.html', 'dd-h'], ['Dear diary', 'make.html', 'dy-h'], ['Gig diary', 'make.html', 'gd-h'], ['Mixtape maker', 'make.html', 'mt-h'], ['Poster maker', 'make.html', 'ps-h'], ['Scrapbook', 'index.html', 'scrap-h'], ['Turntable', 'index.html', 'deck-h']];
   var ACTS = [['Toggle night mode', '#night-btn'], ['Change font style', '#type-btn'], ['Living tartan on or off', '#live-btn'], ['Bow cursor on or off', '#cursor-btn']];
   var box, inp, listEl, items = [], sel = 0, prevFocus = null;
   function build() {
