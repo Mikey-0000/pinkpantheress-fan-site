@@ -132,7 +132,8 @@
   wrap('home', function () {
     var board = $('#sc-board'); if (!board) return;
     var G = D.gallery, byS = function (s) { return G.filter(function (g) { return g.src === s; })[0]; };
-    var PH = ['assets/images/collage-red-crown.jpg', 'assets/images/storm-picket-fence.jpg', 'assets/images/collage-big-ben.jpg', 'assets/album-art/fancy-that-cover.jpg', 'assets/album-art/to-hell-with-it.jpg'].filter(byS);
+    var PH = ['assets/images/collage-red-crown.jpg', 'assets/images/collage-big-ben.jpg', 'assets/album-art/fancy-that-cover.jpg', 'assets/album-art/to-hell-with-it.jpg'].filter(byS);
+    var MORE = [['assets/images/copper-hair-white-wall.jpg', 62, 34, 19, 5], ['assets/images/braids-in-the-garden.jpg', 80, 40, 18, -5], ['assets/images/holographic-curtain-tartan.jpg', 40, 38, 18, -4], ['assets/images/plaid-suit-red-wall.jpg', 2, 36, 18, 4], ['assets/images/pink-bokeh-sitting.jpg', 24, 30, 17, -3]].filter(function (m) { return byS(m[0]); });
     var CUT = 'assets/images/lace-tights-cutout.webp', seq = 0, items = store('pp.scrap');
     function defaults() {
       var pos = [[4, 8, 22, -6], [28, 4, 20, 4], [50, 10, 22, -3], [74, 6, 20, 6], [16, 46, 20, 3]], a = [];
@@ -144,7 +145,12 @@
       return a;
     }
     if (!items || !items.length) items = defaults(); seq = items.length + 50;
-    if (store('pp.scrapv') !== 2) { if (!items.some(function (z) { return z.t === 'cut'; })) items.push({ id: 'c' + (seq++), t: 'cut', src: CUT, ratio: .3961, x: 6, y: 62, w: 52, r: -3, z: 3 }); store('pp.scrapv', 2); store('pp.scrap', items); }
+    if ((store('pp.scrapv') || 0) < 3) {
+      items = items.filter(function (z) { return !(z.src && /storm-picket-fence/.test(z.src)); });
+      MORE.forEach(function (m) { if (!items.some(function (z) { return z.src === m[0]; })) items.push({ id: 'p' + (seq++), t: 'photo', src: m[0], cap: (byS(m[0]).title || '').split(':')[0].slice(0, 22), x: m[1], y: m[2], w: m[3], r: m[4] }); });
+      store('pp.scrapv', 3); store('pp.scrap', items);
+    }
+    if ((store('pp.scrapv') || 0) < 2) { if (!items.some(function (z) { return z.t === 'cut'; })) items.push({ id: 'c' + (seq++), t: 'cut', src: CUT, ratio: .3961, x: 6, y: 62, w: 52, r: -3, z: 3 }); store('pp.scrapv', 2); store('pp.scrap', items); }
     function save() { store('pp.scrap', items); }
     function html(it) {
       var inner = it.t === 'cut' ? '<img src="' + esc(it.src) + '" alt="" draggable="false">' : it.t === 'photo' ? '<img src="' + esc(it.src) + '" alt="" draggable="false"><b>' + esc(it.cap) + '</b>' : it.t === 'note' ? esc(it.text) : SHAPES[it.k] || '';
