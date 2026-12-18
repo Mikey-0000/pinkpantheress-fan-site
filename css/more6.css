@@ -64,3 +64,29 @@ main h2 em,.crate__head h2 em,.shelf h2 em,.recs h2 em{background:linear-gradien
 
 .pagehead__t em{white-space:nowrap}
 @media (max-width:520px){.pagehead__t{font-size:clamp(2.4rem,12.5vw,4rem)!important}}
+
+/* ===== animated ribbon + lace divider (replaces the flat one) ===== */
+.lace{height:40px;margin:clamp(22px,4vw,48px) auto 6px;overflow:visible}
+.lace::before{height:16px;top:0;background:
+  radial-gradient(circle at 12px 0,#fff8ee 0 8px,transparent 8.5px) 0 0/24px 16px repeat-x,
+  radial-gradient(circle at 12px 0,var(--hot) 0 10px,transparent 10.6px) 0 3px/24px 16px repeat-x,
+  radial-gradient(circle at 12px 11px,#fff 0 1.8px,transparent 2.2px) 0 0/24px 16px repeat-x;
+  filter:drop-shadow(0 1px 0 rgba(26,16,22,.25));animation:fx6-lace 14s linear infinite}
+.lace::after{top:17px;height:16px;border:2px solid var(--black);border-radius:2px;opacity:1;
+  background:
+    linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%) 0 0/220px 100% repeat-x,
+    repeating-linear-gradient(90deg,transparent 0 6px,rgba(245,234,221,.9) 6px 8px,transparent 8px 14px) 0 50%/100% 2px no-repeat,
+    repeating-linear-gradient(90deg,#A8192B 0 20px,#F5EADD 20px 24px,#1C3578 24px 44px,#F5EADD 44px 48px);
+  background-size:220px 100%,100% 2px,48px 100%;animation:fx6-rib 5s linear infinite;box-shadow:0 3px 0 rgba(26,16,22,.18)}
+.lace i{z-index:3;top:-3px;width:44px;height:34px;scale:1.35;transform-origin:50% 55%;animation:fx6-bow 3.2s ease-in-out infinite;
+  background:linear-gradient(180deg,#d9507f,#BA3A63 60%,#8c2548);filter:drop-shadow(0 2px 0 var(--black))}
+@keyframes fx6-lace{to{background-position:24px 0,24px 3px,24px 0}}
+@keyframes fx6-rib{to{background-position:220px 0,0 50%,48px 0}}
+@keyframes fx6-bow{0%,100%{transform:rotate(-5deg) scale(1)}25%{transform:rotate(3deg) scale(1.08)}50%{transform:rotate(5deg) scale(1)}75%{transform:rotate(-3deg) scale(1.06)}}
+@supports (animation-timeline:view()){
+  .lace{animation:fx6-draw linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  @keyframes fx6-draw{from{clip-path:inset(-30px 50% -30px 50%);opacity:.2}to{clip-path:inset(-30px 0 -30px 0);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){.lace::before,.lace::after,.lace i{animation:none!important}}
+.lace i{width:64px;height:48px;scale:1;clip-path:none;top:-8px;filter:drop-shadow(0 2px 0 rgba(26,16,22,.35));
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath d='M32 24L4 8v32zM32 24l28-16v32z' fill='%23BA3A63' stroke='%231a1016' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M6 16l18 8M6 32l18-8M58 16L40 24M58 32L40 24' stroke='%23ffd9e4' stroke-width='1.6' opacity='.8'/%3E%3Cpath d='M30 28L22 46M34 28l8 18' stroke='%238c2548' stroke-width='6' stroke-linecap='round'/%3E%3Crect x='26' y='17' width='12' height='14' rx='4.5' fill='%23d9507f' stroke='%231a1016' stroke-width='2.5'/%3E%3C/svg%3E") center/contain no-repeat}
