@@ -244,13 +244,20 @@
     var book = $('#zine-book'); if (!book) return;
     var rels = D.releases.filter(function (r) { return r.trackIds && r.trackIds.length; });
     var pages = [{ k: 'cover' }, { k: 'toc' }];
-    rels.forEach(function (r) { pages.push({ k: 'art', r: r }); pages.push({ k: 'tracks', r: r }); });
+    rels.forEach(function (r) { pages.push({ k: 'art', r: r }); pages.push({ k: 'tracks', r: r }); pages.push({ k: 'notes', r: r }); pages.push({ k: 'samples', r: r }); });
+    var snaps = (D.gallery || []).filter(function (g) { return g.cat === 'editorial' || g.cat === 'promo'; }), step = Math.max(1, Math.floor(snaps.length / 8));
+    pages.push({ k: 'photos', ph: [0, 1, 2, 3].map(function (i) { return snaps[(i * step) % snaps.length]; }).filter(Boolean) }); pages.push({ k: 'photos', ph: [4, 5, 6, 7].map(function (i) { return snaps[(i * step + 1) % snaps.length]; }).filter(Boolean) });
     pages.push({ k: 'end' }); pages.push({ k: 'back' }); if (pages.length % 2) pages.push({ k: 'back' });
-    function pg(p, side) {
+    pages.forEach(function (p, i) { p.n = i + 1; });
+    function pg(p, side) { var h = pg0(p, side); return (p.k === 'cover' || p.k === 'back' || p.k === 'end') ? h : h.replace(/<\/div>$/, '<span class="zine__no mono">' + p.n + '</span></div>'); }
+    function pg0(p, side) {
       var c = 'zine__pg zine__pg--' + side, r = p.r;
+      if (p.k === 'notes') { var bl = (r.blurb || []).slice(0, 2); return '<div class="' + c + '"><p class="mono">Liner notes</p><h3>' + esc(r.display) + '</h3>' + bl.map(function (t) { return '<p>' + esc(t.length > 330 ? t.slice(0, 330).replace(/\s+\S*$/, '') + '\u2026' : t) + '</p>'; }).join('') + '<p class="mono zine__facts">' + esc(r.type || 'release') + ' \u00B7 ' + r.year + ' \u00B7 ' + r.trackIds.length + ' tracks</p></div>'; }
+      if (p.k === 'samples') { var rows = r.trackIds.map(function (id) { return PP.song(id); }).filter(function (x) { return x && x.sample; }); return '<div class="' + c + '"><p class="mono">Sample spotting</p><h3>Heard before</h3>' + (rows.length ? '<ul class="zine__smp">' + rows.map(function (x) { return '<li><b>' + esc(x.title) + '</b><span>' + esc(x.sample[0]) + ' \u2014 ' + esc(x.sample[1]) + '</span></li>'; }).join('') + '</ul>' : '<p>No samples listed for this one.</p>') + '</div>'; }
+      if (p.k === 'photos') return '<div class="' + c + ' zine__pg--ph"><p class="mono">Pinned up</p><div class="zine__grid">' + p.ph.map(function (g, i) { return '<figure style="--r:' + [-3, 2.5, 2, -2.5][i % 4] + 'deg"><img src="' + esc(g.src) + '" alt="' + esc(g.title) + '" loading="lazy"><figcaption class="hand">' + esc(g.title) + '</figcaption></figure>'; }).join('') + '</div></div>';
       if (p.k === 'cover') return '<div class="' + c + ' zine__pg--tart"><p class="mono">unofficial fan zine</p><h3>The pp.archive</h3><p>handmade, in your browser</p></div>';
       if (p.k === 'back' || p.k === 'end') return '<div class="' + c + ' zine__pg--tart"><h3>' + (p.k === 'end' ? 'The end' : 'xx') + '</h3><p>' + (p.k === 'end' ? 'Now go and play it loud.' : 'unofficial, with love') + '</p></div>';
-      if (p.k === 'toc') return '<div class="' + c + '"><p class="mono">Contents</p><h3>In this issue</h3><ol>' + rels.map(function (x, i) { return '<li><button type="button" data-go="' + (2 + i * 2) + '"><span>' + esc(x.display) + '</span><span>' + x.year + '</span></button></li>'; }).join('') + '</ol></div>';
+      if (p.k === 'toc') return '<div class="' + c + '"><p class="mono">Contents</p><h3>In this issue</h3><ol>' + rels.map(function (x, i) { return '<li><button type="button" data-go="' + (2 + i * 4) + '"><span>' + esc(x.display) + '</span><span>' + x.year + '</span></button></li>'; }).join('') + '</ol></div>';
       if (p.k === 'art') return '<div class="' + c + '"><p class="mono">' + esc(r.type || 'Release') + ' · ' + r.year + '</p><img class="zine__art" src="' + esc(r.art) + '" alt="' + esc(r.display) + ' cover" loading="lazy"><h3>' + esc(r.display) + '</h3></div>';
       var songs = r.trackIds.map(function (id) { return PP.song(id); }).filter(Boolean);
       return '<div class="' + c + '"><p class="mono">Tracklist</p><p>' + esc((r.blurb && r.blurb[0] || '').slice(0, 150)) + (r.blurb && r.blurb[0] && r.blurb[0].length > 150 ? '…' : '') + '</p><ol>' + songs.map(function (s, i) { return '<li><button type="button" data-play="' + s.id + '"><span>' + (i + 1) + '. ' + esc(s.title) + '</span><span>' + esc(s.time || '') + '</span></button></li>'; }).join('') + '</ol></div>';
@@ -263,7 +270,14 @@
     }
     function flip(dir) {
       if (busy) return;
-      if (one) { m = Math.max(0, Math.min(pages.length - 1, m + dir)); paint(); return; }
+      if (one) {
+        var nm = Math.max(0, Math.min(pages.length - 1, m + dir)); if (nm === m) return;
+        if (reduced) { m = nm; paint(); return; }
+        busy = true; var old = m; m = nm; var lf = document.createElement('div'); lf.className = 'zine__leaf zine__leaf--one ' + (dir > 0 ? 'zine__leaf--out' : 'zine__leaf--in');
+        lf.innerHTML = '<div>' + pg(pages[dir > 0 ? old : m], 'r') + '</div>';
+        book.innerHTML = pg(pages[dir > 0 ? m : old], 'r'); label(); book.appendChild(lf); void lf.offsetWidth; lf.classList.add('go');
+        setTimeout(function () { paint(); busy = false; }, 760); return;
+      }
       var t = s + dir; if (t < 0 || t >= nspread) return;
       if (reduced) { s = t; paint(); return; }
       busy = true; var leaf = document.createElement('div'); leaf.className = 'zine__leaf zine__leaf--' + (dir > 0 ? 'n' : 'p');
@@ -280,6 +294,7 @@
       var go = e.target.closest('[data-go]'); if (go) { var p = +go.dataset.go; if (one) { m = p; paint(); } else { var t = Math.floor(p / 2), d = t - s; if (d) { s = t - Math.sign(d); paint(); flip(Math.sign(d)); } } return; }
       if (e.target.closest('button')) return; var pgEl = e.target.closest('.zine__pg'); if (!pgEl) return; flip(pgEl.classList.contains('zine__pg--l') && !one ? -1 : 1);
     });
+    var sx = null; book.addEventListener('pointerdown', function (e) { sx = e.clientX; }); book.addEventListener('pointerup', function (e) { if (sx === null) return; var dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 60) flip(dx < 0 ? 1 : -1); });
     var mq = window.matchMedia('(max-width:700px)'), onM = function () { one = mq.matches; m = s * 2; paint(); };
     if (mq.addEventListener) { mq.addEventListener('change', onM); later(function () { mq.removeEventListener('change', onM); }); }
     paint();
