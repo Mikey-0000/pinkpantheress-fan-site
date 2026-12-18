@@ -123,3 +123,31 @@ main h2 em,.crate__head h2 em,.shelf h2 em,.recs h2 em{background:linear-gradien
 .ide__in span{color:#ee7aa0;white-space:nowrap}
 .ide__in input{flex:1;min-width:0;background:none;border:0;color:#fff;font:inherit;outline:0;font-size:16px}
 @media (max-width:720px){.ide__body{grid-template-columns:1fr}.ide__tree{max-height:130px;display:flex;flex-wrap:nowrap;overflow-x:auto;border-right:0;border-bottom:1px solid #4a2a3a}.ide__cap{display:none}.ide__f{width:auto;flex:none}.ide__ver{display:none}.ide__code{height:250px}.ide__win{box-shadow:5px 5px 0 #A8192B}}
+
+/* ===== candy Y2K dock (desktop) ===== */
+@media (min-width:861px){
+  .dock{top:14px;padding:6px;gap:6px;border-radius:999px;border:2px solid #1a1016;background:
+    linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.15) 48%,transparent 52%),
+    repeating-linear-gradient(90deg,#f6ecdc 0 24px,#f1d3da 24px 48px);
+    box-shadow:0 4px 0 #A8192B,0 4px 0 2px #1a1016,0 18px 30px rgba(26,16,22,.25);animation:fx6-drop .9s cubic-bezier(.2,1.4,.4,1) both}
+  .dock::after{display:none}
+  .dock__logo{border-radius:999px;border:2px solid #1a1016;background:linear-gradient(180deg,#e0476d,#A8192B 55%,#7d1226);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 2px 0 #1a1016;position:relative;overflow:hidden}
+  .dock__logo::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:fx6-sheen 4.5s ease-in-out infinite}
+  .dock__logo .ico{animation:fx6-bow 3.2s ease-in-out infinite}
+  .dock__nav{gap:5px;position:relative}
+  .dock__nav a{border-radius:999px;border:2px solid #1a1016;background:linear-gradient(180deg,#fff 0,#f6ecdc 45%,#e8cfd0 100%);box-shadow:inset 0 2px 0 #fff,0 2px 0 #1a1016;font-size:.7rem!important;letter-spacing:.05em!important;padding-inline:.7rem;font-weight:700;position:relative;z-index:1;
+    transition:transform .25s cubic-bezier(.3,1.7,.5,1),background .2s,color .2s,box-shadow .2s}
+  .dock__nav a:hover{transform:translateY(-3px) rotate(-1.5deg) scale(1.06);background:linear-gradient(180deg,#ffe3ec,#f5a9c1);color:#7d1226;box-shadow:inset 0 2px 0 #fff,0 5px 0 #1a1016}
+  .dock__nav a:nth-child(even):hover{rotate:2deg}
+  .dock__nav a:active{transform:translateY(2px) scale(.97);box-shadow:inset 0 2px 0 #fff,0 0 0 #1a1016}
+  .dock__nav a[aria-current=page]{background:linear-gradient(180deg,#e0476d,#A8192B 60%,#8a1428);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 2px 0 #1a1016;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+  .dock__nav a[aria-current=page]::before{content:"✦";margin-right:.35em;color:#ffd9e4;animation:fx6-tw 1.6s ease-in-out infinite}
+  .dock__right{border-radius:999px;border:2px solid #1a1016;background:#1a1016;color:#ffd9e4;box-shadow:inset 0 2px 0 rgba(255,255,255,.12);font-family:'DM Mono',monospace}
+  .dock__theme{border-radius:999px;box-shadow:none;background:#f6ecdc;color:#1a1016}
+}
+html[data-mode=night] .dock{background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 50%),repeating-linear-gradient(90deg,#2a1a22 0 24px,#33202a 24px 48px)}
+html[data-mode=night] .dock__nav a{background:linear-gradient(180deg,#4a2f3b,#2d1b24);color:#f1e6da}
+@keyframes fx6-drop{from{transform:translateY(-120%)}}
+@keyframes fx6-sheen{0%,60%{left:-60%}100%{left:140%}}
+@keyframes fx6-tw{50%{opacity:.35;transform:scale(.7) rotate(40deg)}}
+@media (prefers-reduced-motion:reduce){.dock,.dock__logo::after,.dock__logo .ico{animation:none!important}}
