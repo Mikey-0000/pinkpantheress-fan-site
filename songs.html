@@ -14,19 +14,19 @@
 <meta name="apple-mobile-web-app-title" content="pp.archive">
 <link rel="preload" href="assets/fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=202612181358">
-<link rel="stylesheet" href="css/discography.css?v=202612181358">
-<link rel="stylesheet" href="css/editorial.css?v=202612181358">
-<link rel="stylesheet" href="css/animations.css?v=202612181358">
-<link rel="stylesheet" href="css/coquette.css?v=202612181358">
-<link rel="stylesheet" href="css/lore.css?v=202612181358">
-<link rel="stylesheet" href="css/extras.css?v=202612181358">
-<link rel="stylesheet" href="css/feed.css?v=202612181358">
-<link rel="stylesheet" href="css/bow.css?v=202612181358">
-<link rel="stylesheet" href="css/more.css?v=202612181358">
-<link rel="stylesheet" href="css/more2.css?v=202612181358">
-<link rel="stylesheet" href="css/more3.css?v=202612181358">
-<link rel="stylesheet" href="css/more5.css?v=202612181358">
+<link rel="stylesheet" href="css/style.css?v=202612181755">
+<link rel="stylesheet" href="css/discography.css?v=202612181755">
+<link rel="stylesheet" href="css/editorial.css?v=202612181755">
+<link rel="stylesheet" href="css/animations.css?v=202612181755">
+<link rel="stylesheet" href="css/coquette.css?v=202612181755">
+<link rel="stylesheet" href="css/lore.css?v=202612181755">
+<link rel="stylesheet" href="css/extras.css?v=202612181755">
+<link rel="stylesheet" href="css/feed.css?v=202612181755">
+<link rel="stylesheet" href="css/bow.css?v=202612181755">
+<link rel="stylesheet" href="css/more.css?v=202612181755">
+<link rel="stylesheet" href="css/more2.css?v=202612181755">
+<link rel="stylesheet" href="css/more3.css?v=202612181755">
+<link rel="stylesheet" href="css/more5.css?v=202612181755">
 <script>document.documentElement.className+=' js';try{if(window.self!==window.top)document.documentElement.className+=' is-embed'}catch(e){document.documentElement.className+=' is-embed'}try{var t=localStorage.getItem('pp.theme');if(t==='y2k'||t==='tartan')document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('pp.night')==='1')document.documentElement.setAttribute('data-mode','night');document.documentElement.setAttribute('data-type',localStorage.getItem('pp.type')||'sweet')}catch(e){}</script>
 </head>
 <body data-page="songs">
@@ -64,6 +64,20 @@
   <p class="pagehead__d" data-reveal="120">Search the archive, filter by release, open a song for its note and links, keep your own lyric notebook, and build a playlist in the notebook on the right.</p>
 </header>
 
+<section class="shelf" aria-labelledby="shelf-h">
+  <div class="shelf__head"><h2 id="shelf-h">Singles <em>&amp; features</em></h2>
+    <div class="shelf__tools"><button class="btn btn--small" type="button" id="shelf-all">&#9654; Play all</button>
+      <span class="shelf__chips" role="group" aria-label="Filter singles"><button class="chip" type="button" data-sk="all" aria-pressed="true">All</button><button class="chip" type="button" data-sk="Single" aria-pressed="false">Singles</button><button class="chip" type="button" data-sk="Feature" aria-pressed="false">Features</button></span></div></div>
+  <p class="shelf__d">Nine more songs you can play right here, from 2021 to 2025. Tap a sleeve to play it, or drag the shelf sideways.</p>
+  <div class="shelf__rail" id="shelf-rail" tabindex="0" aria-label="Singles and features. Scroll sideways."></div>
+</section>
+
+<section class="recs" aria-labelledby="recs-h">
+  <h2 id="recs-h">The full <em>records</em></h2>
+  <p class="shelf__d">Heaven knows and Take me home, track by track. Press play on a record to open its own Spotify player.</p>
+  <div class="recs__grid" id="recs-grid"></div>
+</section>
+
 <div class="explorer">
   <div class="explorer__main">
     <div class="win win--find">
@@ -77,6 +91,7 @@
           <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
           <button class="chip" type="button" data-filter="to-hell-with-it" aria-pressed="false">to hell with it</button>
           <button class="chip" type="button" data-filter="fancy-that" aria-pressed="false">Fancy That</button>
+          <button class="chip" type="button" data-filter="singles" aria-pressed="false">Singles &amp; features</button>
           <button class="chip" type="button" data-filter="mine" aria-pressed="false">In my playlist</button>
         </div>
         <div class="find__row find__row--sort">
@@ -118,19 +133,19 @@
   </div>
 </footer>
 </main>
-<script src="js/data.js?v=202612181358"></script>
-<script src="js/main.js?v=202612181358"></script>
-<script src="js/player.js?v=202612181358"></script>
-<script src="js/discography.js?v=202612181358"></script>
-<script src="js/gallery.js?v=202612181358"></script>
-<script src="js/play.js?v=202612181358"></script>
-<script src="js/lore.js?v=202612181358"></script>
-<script src="js/extras.js?v=202612181358"></script>
-<script src="js/bow.js?v=202612181358"></script>
-<script src="js/more.js?v=202612181358"></script>
-<script src="js/more2.js?v=202612181358"></script>
-<script src="js/more3.js?v=202612181358"></script>
-<script src="js/more4.js?v=202612181358"></script>
-<script src="js/more5.js?v=202612181358"></script>
+<script src="js/data.js?v=202612181755"></script>
+<script src="js/main.js?v=202612181755"></script>
+<script src="js/player.js?v=202612181755"></script>
+<script src="js/discography.js?v=202612181755"></script>
+<script src="js/gallery.js?v=202612181755"></script>
+<script src="js/play.js?v=202612181755"></script>
+<script src="js/lore.js?v=202612181755"></script>
+<script src="js/extras.js?v=202612181755"></script>
+<script src="js/bow.js?v=202612181755"></script>
+<script src="js/more.js?v=202612181755"></script>
+<script src="js/more2.js?v=202612181755"></script>
+<script src="js/more3.js?v=202612181755"></script>
+<script src="js/more4.js?v=202612181755"></script>
+<script src="js/more5.js?v=202612181755"></script>
 </body>
 </html>

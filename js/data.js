@@ -175,6 +175,32 @@
     r.trackIds = songs.filter(function (s) { return s.release === r.id; }).map(function (s) { return s.id; });
   });
 
+  /* Singles and features: Spotify ids below were checked against Spotify's own listings.
+     "album" means the item is played as that single's album, from track one. */
+  var SINGLES = [
+    { t: 'Attracted to You', y: 2021, time: '1:07', track: '4fPjI40ElIwJQ4DJJxSCOe', album: '3tY6ZOPhcl9B5HVVhs7GkC', kind: 'Single', who: 'PinkPantheress', desc: 'One of her earliest songs: a one minute, seven second sketch from 2021.' },
+    { t: 'Picture in My Mind', y: 2022, time: '2:56', track: '0z3YYobsavHguLTgqg5GC1', kind: 'Single', who: 'with Sam Gellaitry', desc: 'A 2022 single made with the Scottish producer Sam Gellaitry, released in August that year.' },
+    { t: "Boy's a Liar", y: 2022, time: '2:11', track: '3NanY0K4okhIQzL33U5Ad8', album: '5Kdlc7Kds94W7UFFg6Me0N', kind: 'Single', who: 'with Mura Masa', desc: 'Her big viral moment, made with Mura Masa and released in late 2022. It later opened the Take me home EP.' },
+    { t: "Boy's a Liar Pt. 2", y: 2023, time: '2:11', track: '1EykrYMcP8KxWhVG5UBrC7', kind: 'Feature', who: 'with Ice Spice', desc: 'The February 2023 follow-up with Ice Spice, later added to Heaven knows as a bonus track.' },
+    { t: 'Rush', y: 2023, time: '2:36', track: '4gqakJ2DQ5NoTqNHxyIBAM', kind: 'Feature', who: 'Troye Sivan, with PinkPantheress and Hyunjin', desc: "A July 2023 single by Troye Sivan, with guest parts from PinkPantheress and Hyunjin of Stray Kids." },
+    { t: 'Mosquito', y: 2023, time: '2:27', album: '0v71HfYxKmyN4kGA96Iwn2', kind: 'Single', who: 'from Heaven knows', desc: 'The lead single from Heaven knows, released in October 2023. This plays the double single from its first track.' },
+    { t: 'Capable of Love', y: 2023, time: '3:43', album: '0v71HfYxKmyN4kGA96Iwn2', kind: 'Single', who: 'from Heaven knows', desc: 'A Heaven knows single from 2023, released as a pair with Mosquito.' },
+    { t: 'Turn It Up', y: 2024, time: '2:27', track: '1YhNljrEyPYaYNgBNsWap5', album: '53oYO35gOzGGGINKHB8cd0', kind: 'Single', who: 'PinkPantheress', desc: 'A standalone single from May 2024, not on any of her albums.' },
+    { t: 'Stateside + Zara Larsson', y: 2025, time: '3:04', album: '553gwPPa6VUWikljMiQyGM', kind: 'Feature', who: 'with Zara Larsson', desc: 'Stateside reworked with Zara Larsson, released in September 2025.' }
+  ];
+  var singlesRel = { id: 'singles', title: 'Singles and features', display: 'Singles & features', year: '2021-25', type: 'Singles', art: 'assets/album-art/singles.jpg', theme: releases[0].theme, blurb: ['Standalone singles, features and guest spots from 2021 to 2025.'], trackIds: [], hidden: true };
+  SINGLES.forEach(function (x, i) {
+    var s = { id: 'singles-' + slug(x.t), slug: slug(x.t), n: i + 1, title: x.t, desc: x.desc, time: x.time, sample: null, spotify: x.track || null, spotifyAlbum: x.album || null, bonus: false, release: 'singles', releaseTitle: 'Singles & features', year: x.y, art: singlesRel.art, theme: singlesRel.theme, kind: x.kind, who: x.who };
+    var url = x.track ? 'https://open.spotify.com/track/' + x.track : 'https://open.spotify.com/album/' + x.album;
+    s.links = { spotify: url, apple: links.appleSearch(x.t), youtube: links.youtubeMusic(x.t), genius: links.genius(x.t) };
+    songs.push(s); singlesRel.trackIds.push(s.id);
+  });
+  /* full tracklists for records that are not playable song by song (durations from Spotify's album listings) */
+  var RECORDS = [
+    { id: 'heaven-knows', title: 'Heaven knows', year: 2023, tracks: [['Another Life (feat. Rema)', '2:52'], ['True Romance', '2:16'], ['Mosquito', '2:27'], ['The Aisle', '2:45'], ['Nice to Meet You (feat. Central Cee)', '2:42'], ['Bury Me (feat. Kelela)', '2:04'], ['Internet Baby (interlude)', '2:11'], ['Ophelia', '2:35'], ['Feel Complete', '2:43'], ['Blue', '3:01'], ['Feelings', '2:40'], ['Capable of Love', '3:43'], ["Boy's a Liar Pt. 2 (feat. Ice Spice)", '2:11']] },
+    { id: 'take-me-home', title: 'Take me home', year: 2022, tracks: [["Boy's a Liar", '2:11'], ['Do You Miss Me?', '2:08'], ['Take Me Home', '3:20']] }
+  ];
+
 
   /* Lore: facts below come from published profiles and credits (Wikipedia,
      Apple Music, NME, the Spotify listings). Paraphrased, not quoted. */
@@ -275,7 +301,7 @@
   };
 
   window.PP = window.PP || {};
-  window.PP.DATA = { releases: releases, songs: songs, gallery: gallery, catLabels: catLabels, more: more, lore: lore, facts: facts, palette: palette, spotify: SPOTIFY };
+  window.PP.DATA = { releases: releases, songs: songs, gallery: gallery, records: RECORDS, singlesRel: singlesRel, catLabels: catLabels, more: more, lore: lore, facts: facts, palette: palette, spotify: SPOTIFY };
   window.PP.links = links;
   window.PP.slug = slug;
   window.PP.song = function (id) {
@@ -284,6 +310,6 @@
   };
   window.PP.release = function (id) {
     for (var i = 0; i < releases.length; i++) if (releases[i].id === id) return releases[i];
-    return null;
+    return id === 'singles' ? singlesRel : null;
   };
 })();

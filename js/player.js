@@ -46,6 +46,7 @@
     var s = PP.song(id);
     if (!s) return 'spotify:album:' + D.spotify.albums['fancy-that'];
     if (s.spotify) return 'spotify:track:' + s.spotify;
+    if (s.spotifyAlbum) return 'spotify:album:' + s.spotifyAlbum;
     return 'spotify:album:' + D.spotify.albums[s.release];
   }
   function srcFor(uri) {

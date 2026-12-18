@@ -33,7 +33,7 @@
   }
 
   /* 3. tilt + glare on cards, magnetic buttons (mouse only) */
-  var TILT = '.soc__card,.tl__card,.dyk__card,.sw__card,.rd__card,.eq__card,.shot__btn,.dy__item,.gd__item,.sbook__grid > *';
+  var TILT = '.soc__card,.tl__card,.dyk__card,.sw__card,.rd__card,.eq__card,.shot__btn,.dy__item,.gd__item,.sbook__grid > *,.sg,.rk';
   var MAG = '.btn,.hero__btns a,.foot__install';
   var curT = null, curM = null;
   function reset(el) { if (!el) return; el.style.transform = ''; el.style.removeProperty('--gx'); el.style.removeProperty('--gy'); el.classList.remove('fx-tilt'); }
@@ -240,5 +240,58 @@
       c.globalAlpha = 1; c.shadowBlur = 0;
     })(t0);
     PP.onLeave && PP.onLeave(function () { run = false; io.disconnect(); if (ro) ro.disconnect(); });
+  });
+})();
+
+/* ===== part 4: Songs page, singles shelf and full records ===== */
+(function () {
+  'use strict';
+  var PP = window.PP; if (!PP || !PP.kit) return;
+  var K = PP.kit, $ = PP.$, $$ = PP.$$, esc = PP.esc, D = PP.DATA;
+  var PAL = [['#a8192b', '#f3e6d6'], ['#1c3578', '#f3e6d6'], ['#ba3a63', '#fff3ec'], ['#2a1620', '#e3b7c2'], ['#7d1236', '#f3e6d6'], ['#3b5ba5', '#fff3ec']];
+  K.wrap('songs', function () {
+    var rail = $('#shelf-rail'); if (!rail) return;
+    var all = D.songs.filter(function (s) { return s.release === 'singles'; }), kind = 'all';
+    function paint() {
+      var list = all.filter(function (s) { return kind === 'all' || s.kind === kind; });
+      rail.innerHTML = list.map(function (s, i) {
+        var p = PAL[all.indexOf(s) % PAL.length], pat = ['sg--gingham', 'sg--check', 'sg--tartan'][all.indexOf(s) % 3];
+        return '<article class="sg ' + pat + '" style="--a:' + p[0] + ';--b:' + p[1] + '" data-id="' + esc(s.id) + '">'
+          + '<button type="button" class="sg__play" data-play="' + esc(s.id) + '" aria-label="Play ' + esc(s.title) + '"><span class="sg__ico" aria-hidden="true">&#9654;</span></button>'
+          + '<p class="mono sg__k">' + esc(s.kind) + ' &middot; ' + s.year + '</p><h3 class="sg__t">' + esc(s.title) + '</h3><p class="sg__w">' + esc(s.who) + '</p>'
+          + '<p class="mono sg__m">' + esc(s.time) + ' &middot; <a href="' + esc(s.links.spotify) + '" target="_blank" rel="noopener">Spotify</a></p></article>';
+      }).join('');
+    }
+    paint();
+    function mark() { var cur = null; try { cur = PP.player.current && PP.player.current(); } catch (e) {} var id = cur && (cur.id || cur); $$('.sg', rail).forEach(function (el) { el.classList.toggle('is-on', el.dataset.id === id); }); }
+    rail.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-play]'); if (!b) return;
+      try { PP.player.playSong(b.dataset.play, 'singles'); PP.toast && PP.toast('Playing ' + PP.song(b.dataset.play).title); } catch (x) {}
+      mark();
+    });
+    $('#shelf-all').addEventListener('click', function () { try { PP.player.playQueue(all.map(function (s) { return s.id; }), 0, 'singles'); } catch (x) {} });
+    $$('.shelf__chips .chip').forEach(function (c) { c.addEventListener('click', function () { kind = c.dataset.sk; $$('.shelf__chips .chip').forEach(function (z) { z.setAttribute('aria-pressed', String(z === c)); }); paint(); }); });
+    var onP = function () { mark(); }; document.addEventListener('pp:player', onP); PP.onLeave && PP.onLeave(function () { document.removeEventListener('pp:player', onP); });
+    /* drag the rail with the mouse */
+    var down = false, sx = 0, sl = 0, moved = false;
+    rail.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = rail.scrollLeft; });
+    window.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; rail.scrollLeft = sl - dx; });
+    window.addEventListener('pointerup', function () { down = false; });
+    rail.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+
+    var grid = $('#recs-grid');
+    grid.innerHTML = (D.records || []).map(function (r) {
+      var rel = PP.release(r.id), art = rel && rel.art;
+      return '<article class="rk" data-rk="' + r.id + '"><div class="rk__top">' + (art ? '<img class="rk__art" src="' + esc(art) + '" alt="' + esc(r.title) + ' cover" loading="lazy">' : '')
+        + '<div><p class="mono">' + r.year + ' &middot; ' + r.tracks.length + ' tracks</p><h3>' + esc(r.title) + '</h3><button type="button" class="btn btn--small" data-open="' + r.id + '">&#9654; Play this record</button></div></div>'
+        + '<ol class="rk__list">' + r.tracks.map(function (t) { return '<li><span>' + esc(t[0]) + '</span><span class="mono">' + esc(t[1]) + '</span></li>'; }).join('') + '</ol><div class="rk__embed" hidden></div></article>';
+    }).join('');
+    grid.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-open]'); if (!b) return; var card = b.closest('.rk'), em = $('.rk__embed', card), id = D.spotify.albums[b.dataset.open];
+      if (!em.hidden) { em.hidden = true; em.innerHTML = ''; b.innerHTML = '&#9654; Play this record'; return; }
+      try { PP.player.pause && PP.player.pause(); } catch (x) {}
+      em.innerHTML = '<iframe title="Spotify player: ' + esc(b.dataset.open) + '" src="https://open.spotify.com/embed/album/' + id + '?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
+      em.hidden = false; b.innerHTML = '&#10005; Close player';
+    });
   });
 })();
