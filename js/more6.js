@@ -47,6 +47,7 @@
     bow: '<svg viewBox="0 0 64 64"><path d="M32 32L6 16v32zM32 32l26-16v32z" fill="#A8192B" stroke="#1a1016" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 24l16 8M6 40l16-8M58 24L42 32M58 40L42 32" stroke="#F5EADD" stroke-width="2"/><path d="M32 32L22 56M32 32l10 24" stroke="#1C3578" stroke-width="7" stroke-linecap="round"/><rect x="25" y="24" width="14" height="16" rx="5" fill="#1C3578" stroke="#1a1016" stroke-width="2.5"/></svg>',
     cherry: '<svg viewBox="0 0 64 64"><path d="M22 40C24 24 32 14 44 8M44 40C44 26 44 16 44 8" stroke="#2f5a38" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M44 8c8-2 14 2 14 2s-6 6-14 4z" fill="#4c8a58" stroke="#1a1016" stroke-width="2"/><circle cx="20" cy="46" r="13" fill="#A8192B" stroke="#1a1016" stroke-width="2.5"/><circle cx="44" cy="46" r="13" fill="#A8192B" stroke="#1a1016" stroke-width="2.5"/><circle cx="15" cy="41" r="3.5" fill="#fff" opacity=".8"/><circle cx="39" cy="41" r="3.5" fill="#fff" opacity=".8"/></svg>'
   };
+  PP.fx6svg = SVG;
   var SPOTS = [['jack', 'left:1.2%;bottom:22%;rotate:-10deg'], ['fly', 'right:1.2%;top:26%;rotate:12deg'], ['phone', 'right:2%;bottom:30%;rotate:8deg'], ['star', 'left:1.6%;top:38%;rotate:-14deg'], ['bow', 'left:3%;bottom:7%;rotate:6deg'], ['cherry', 'right:3%;bottom:8%;rotate:-6deg']];
 
   function stickers() {
