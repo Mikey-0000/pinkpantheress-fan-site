@@ -157,3 +157,22 @@ html.has-live[data-mode=night]{background:#150f13}
 @media (max-width:700px){.mt .sl__wrap{grid-template-columns:1fr}}
 
 .sc--cut{padding:0}.sc--cut img{display:block;width:100%;height:auto;pointer-events:none;filter:drop-shadow(5px 7px 4px rgba(26,20,24,.4))}
+
+/* dear diary */
+.dy__book{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.2rem);align-items:start;margin-top:1rem}
+.dy__page{padding:1.2rem 1.3rem 1.3rem 2.6rem;border:3px solid var(--black);background:linear-gradient(90deg,var(--baby) 0 1.4rem,transparent 1.4rem),repeating-linear-gradient(180deg,transparent 0 1.9rem,rgba(168,25,43,.18) 1.9rem 2rem),var(--cream);box-shadow:8px 8px 0 var(--ft-blue);color:var(--black)}
+.dy__top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.7rem;flex-wrap:wrap}
+.dy__no{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--hot)}
+.dy__moods{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem}
+.dy__lbl{display:block;margin:.8rem 0 .3rem;font-size:.8rem}
+#dy-text{width:100%;font:1.25rem/2rem var(--hand,var(--serif));background:transparent;border:0;border-bottom:2px dashed var(--black);padding:.2rem .1rem;resize:vertical}
+.dy__count{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .7rem}
+.dy__list{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.dy__item{display:flex;justify-content:space-between;gap:.8rem;padding:.9rem 1rem;border:3px solid var(--black);background:var(--cream);color:var(--black);box-shadow:5px 5px 0 var(--ft-red)}
+.dy__item b{display:block;font:italic 700 1.1rem var(--serif)}.dy__item span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--hot)}.dy__item p{margin:.4rem 0 0;font-size:.92rem;overflow-wrap:anywhere}
+.dy__acts{display:flex;flex-direction:column;gap:.3rem;align-items:flex-end}
+@media (max-width:760px){.dy__book{grid-template-columns:1fr}.dy__item{flex-direction:column}.dy__acts{flex-direction:row;flex-wrap:wrap}}
+.dy__book>*{min-width:0}.dy__page select,.dy__page input,.dy__page textarea{max-width:100%;box-sizing:border-box}.dy__page .tools{flex-wrap:wrap}
+@media (max-width:760px){.dy__book{grid-template-columns:minmax(0,1fr)}.dy__page{padding-left:2.2rem}}
+.dy{min-width:0;max-width:100%}.dy__page select{width:100%}
+.play.make{grid-template-columns:minmax(0,1fr)}

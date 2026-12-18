@@ -14,18 +14,18 @@
 <meta name="apple-mobile-web-app-title" content="pp.archive">
 <link rel="preload" href="assets/fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=202612181309">
-<link rel="stylesheet" href="css/discography.css?v=202612181309">
-<link rel="stylesheet" href="css/editorial.css?v=202612181309">
-<link rel="stylesheet" href="css/animations.css?v=202612181309">
-<link rel="stylesheet" href="css/coquette.css?v=202612181309">
-<link rel="stylesheet" href="css/lore.css?v=202612181309">
-<link rel="stylesheet" href="css/extras.css?v=202612181309">
-<link rel="stylesheet" href="css/feed.css?v=202612181309">
-<link rel="stylesheet" href="css/bow.css?v=202612181309">
-<link rel="stylesheet" href="css/more.css?v=202612181309">
-<link rel="stylesheet" href="css/more2.css?v=202612181309">
-<link rel="stylesheet" href="css/more3.css?v=202612181309">
+<link rel="stylesheet" href="css/style.css?v=202612181325">
+<link rel="stylesheet" href="css/discography.css?v=202612181325">
+<link rel="stylesheet" href="css/editorial.css?v=202612181325">
+<link rel="stylesheet" href="css/animations.css?v=202612181325">
+<link rel="stylesheet" href="css/coquette.css?v=202612181325">
+<link rel="stylesheet" href="css/lore.css?v=202612181325">
+<link rel="stylesheet" href="css/extras.css?v=202612181325">
+<link rel="stylesheet" href="css/feed.css?v=202612181325">
+<link rel="stylesheet" href="css/bow.css?v=202612181325">
+<link rel="stylesheet" href="css/more.css?v=202612181325">
+<link rel="stylesheet" href="css/more2.css?v=202612181325">
+<link rel="stylesheet" href="css/more3.css?v=202612181325">
 <script>document.documentElement.className+=' js';try{if(window.self!==window.top)document.documentElement.className+=' is-embed'}catch(e){document.documentElement.className+=' is-embed'}try{var t=localStorage.getItem('pp.theme');if(t==='y2k'||t==='tartan')document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('pp.night')==='1')document.documentElement.setAttribute('data-mode','night');document.documentElement.setAttribute('data-type',localStorage.getItem('pp.type')||'sweet')}catch(e){}</script>
 </head>
 <body data-page="make">
@@ -64,7 +64,7 @@
 </header>
 <div class="play make">
   <nav class="jump mono" aria-label="Jump to a tool">
-    <a href="#cover-h">Cover</a><a href="#poster-h">Wallpaper</a><a href="#tix-h">Ticket</a><a href="#tm-h">Tartan</a><a href="#pb-h">Photobooth</a><a href="#zn-h">Zine</a><a href="#sl-h">Setlist</a><a href="#dd-h">Doll</a><a href="#gd-h">Gig diary</a><a href="#mt-h">Mixtape</a><a href="#ps-h">Poster</a><a href="#dd-h">Dress-up</a><a href="#gd-h">Gig diary</a>
+    <a href="#cover-h">Cover</a><a href="#poster-h">Wallpaper</a><a href="#tix-h">Ticket</a><a href="#tm-h">Tartan</a><a href="#pb-h">Photobooth</a><a href="#zn-h">Zine</a><a href="#sl-h">Setlist</a><a href="#dd-h">Doll</a><a href="#gd-h">Gig diary</a><a href="#dy-h">Dear diary</a><a href="#mt-h">Mixtape</a><a href="#ps-h">Poster</a><a href="#dd-h">Dress-up</a><a href="#gd-h">Gig diary</a>
   </nav>
   <section class="cover" aria-labelledby="cover-h">
     <h2 id="cover-h">Make your <em>own cover</em></h2>
@@ -214,6 +214,29 @@
       </div>
     </div>
   </section>
+  <section class="dy" aria-labelledby="dy-h">
+    <h2 id="dy-h">Dear <em>diary</em></h2>
+    <p class="play__lede">A private diary for the days she soundtracks. Pick a mood and a song of the day, write what happened, and keep it. Entries live only on this device.</p>
+    <div class="dy__book">
+      <form class="dy__page" id="dy-form">
+        <div class="dy__top"><input id="dy-date" type="date" aria-label="Date"><span class="dy__no mono" id="dy-no"></span></div>
+        <div class="dy__moods" id="dy-moods" role="group" aria-label="Mood"></div>
+        <label class="cover__field mono">Song of the day<select id="dy-song"></select></label>
+        <label class="dy__lbl mono" for="dy-text">Dear diary,</label>
+        <textarea id="dy-text" rows="9" maxlength="1500" placeholder="today I..." required></textarea>
+        <div class="tools">
+          <button class="btn btn--small" type="submit" id="dy-save">Keep this page</button>
+          <button class="btn btn--small btn--ghost" type="button" id="dy-pic">Save as picture</button>
+          <button class="btn btn--small btn--ghost" type="button" id="dy-new">New page</button>
+        </div>
+        <p class="mono studio__hint" id="dy-msg" role="status">Nothing is uploaded. Clearing your browser data clears the diary.</p>
+      </form>
+      <div class="dy__side">
+        <p class="mono dy__count" id="dy-count"></p>
+        <ul class="dy__list" id="dy-list"></ul>
+      </div>
+    </div>
+  </section>
   <section class="gd" aria-labelledby="gd-h">
     <h2 id="gd-h">Gig <em>diary</em></h2>
     <p class="play__lede">Log the shows you have been to and get a ticket stub for each. It lives in this browser only.</p>
@@ -265,18 +288,18 @@
   </div>
 </footer>
 </main>
-<script src="js/data.js?v=202612181309"></script>
-<script src="js/main.js?v=202612181309"></script>
-<script src="js/player.js?v=202612181309"></script>
-<script src="js/discography.js?v=202612181309"></script>
-<script src="js/gallery.js?v=202612181309"></script>
-<script src="js/play.js?v=202612181309"></script>
-<script src="js/lore.js?v=202612181309"></script>
-<script src="js/extras.js?v=202612181309"></script>
-<script src="js/bow.js?v=202612181309"></script>
-<script src="js/more.js?v=202612181309"></script>
-<script src="js/more2.js?v=202612181309"></script>
-<script src="js/more3.js?v=202612181309"></script>
-<script src="js/more4.js?v=202612181309"></script>
+<script src="js/data.js?v=202612181325"></script>
+<script src="js/main.js?v=202612181325"></script>
+<script src="js/player.js?v=202612181325"></script>
+<script src="js/discography.js?v=202612181325"></script>
+<script src="js/gallery.js?v=202612181325"></script>
+<script src="js/play.js?v=202612181325"></script>
+<script src="js/lore.js?v=202612181325"></script>
+<script src="js/extras.js?v=202612181325"></script>
+<script src="js/bow.js?v=202612181325"></script>
+<script src="js/more.js?v=202612181325"></script>
+<script src="js/more2.js?v=202612181325"></script>
+<script src="js/more3.js?v=202612181325"></script>
+<script src="js/more4.js?v=202612181325"></script>
 </body>
 </html>

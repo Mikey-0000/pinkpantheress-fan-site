@@ -132,4 +132,64 @@
     $('#ps-save').addEventListener('click', function () { loadFonts(function () { draw(); K.download(cv, 'my-poster.png', msg); }); });
     redraw();
   });
+
+  /* ---------- dear diary ---------- */
+  wrap('make', function () {
+    var form = $('#dy-form'); if (!form) return;
+    var MOODS = [['dreamy', '\u2601'], ['sparkly', '\u2726'], ['sad girl', '\u2661'], ['hyper', '\u273F'], ['tired', '\u263E'], ['in love', '\u2665']];
+    var list = []; try { list = JSON.parse(localStorage.getItem('pp.diary') || '[]'); } catch (e) { list = []; }
+    var cur = null, mood = MOODS[0][0];
+    function persist() { try { localStorage.setItem('pp.diary', JSON.stringify(list)); } catch (e) {} }
+    function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    function nice(iso) { var p = iso.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); return d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
+    var mw = $('#dy-moods'), sel = $('#dy-song'), dt = $('#dy-date'), tx = $('#dy-text');
+    mw.innerHTML = MOODS.map(function (m) { return '<button type="button" class="chip" data-m="' + m[0] + '" aria-pressed="false">' + m[1] + ' ' + m[0] + '</button>'; }).join('');
+    sel.innerHTML = '<option value="">no song today</option>' + D.songs.map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.title) + '</option>'; }).join('');
+    function setMood(m) { mood = m; $$('#dy-moods .chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.m === m)); }); }
+    mw.addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (b) setMood(b.dataset.m); });
+    function blank() { cur = null; dt.value = today(); tx.value = ''; sel.value = ''; setMood(MOODS[0][0]); $('#dy-no').textContent = 'new page'; }
+    function load(id) { var e = list.filter(function (z) { return z.id === id; })[0]; if (!e) return; cur = id; dt.value = e.d; tx.value = e.text; sel.value = e.song || ''; setMood(e.mood); $('#dy-no').textContent = 'editing'; form.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    function paint() {
+      list.sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : b.id - a.id; });
+      $('#dy-count').textContent = list.length ? list.length + (list.length === 1 ? ' page kept' : ' pages kept') : 'No pages yet. Your first one goes here.';
+      $('#dy-list').innerHTML = list.map(function (e) {
+        var sg = e.song ? PP.song(e.song) : null;
+        return '<li class="dy__item" data-id="' + e.id + '"><div><b>' + esc(nice(e.d)) + '</b><span class="mono">' + esc(e.mood) + (sg ? ' &middot; ' + esc(sg.title) : '') + '</span><p>' + esc(e.text.length > 140 ? e.text.slice(0, 140) + '\u2026' : e.text) + '</p></div>'
+          + '<div class="dy__acts">' + (sg ? '<button type="button" class="chip" data-play="' + esc(sg.id) + '">play</button>' : '') + '<button type="button" class="chip" data-edit="1">edit</button><button type="button" class="chip" data-del="1" aria-label="Delete this page">delete</button></div></li>';
+      }).join('');
+    }
+    $('#dy-list').addEventListener('click', function (e) {
+      var li = e.target.closest('.dy__item'); if (!li) return; var id = +li.dataset.id;
+      if (e.target.closest('[data-play]')) { try { PP.player.playSong(e.target.closest('[data-play]').dataset.play); } catch (x) {} }
+      else if (e.target.closest('[data-edit]')) load(id);
+      else if (e.target.closest('[data-del]')) { list = list.filter(function (z) { return z.id !== id; }); persist(); if (cur === id) blank(); paint(); PP.toast('Page removed'); }
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); var t = tx.value.trim(); if (!t) return;
+      if (cur) { var x = list.filter(function (z) { return z.id === cur; })[0]; if (x) { x.d = dt.value || today(); x.text = t; x.mood = mood; x.song = sel.value; } }
+      else { var id = Date.now(); list.push({ id: id, d: dt.value || today(), text: t, mood: mood, song: sel.value }); cur = id; $('#dy-no').textContent = 'editing'; }
+      persist(); paint(); PP.toast('Page kept'); try { PP.burst && PP.burst(window.innerWidth / 2, window.innerHeight / 2); } catch (x2) {}
+    });
+    $('#dy-new').addEventListener('click', blank);
+    $('#dy-pic').addEventListener('click', function () {
+      var t = tx.value.trim(); if (!t) { $('#dy-msg').textContent = 'Write something first.'; return; }
+      loadFonts(function () {
+        var W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; var g = c.getContext('2d');
+        g.fillStyle = '#f3e6d6'; g.fillRect(0, 0, W, H);
+        g.fillStyle = '#e3b7c2'; g.fillRect(0, 0, 70, H);
+        for (var y = 260; y < H - 80; y += 56) { g.fillStyle = 'rgba(168,25,43,.18)'; g.fillRect(110, y, W - 170, 2); }
+        g.fillStyle = '#1a1418'; g.textBaseline = 'alphabetic';
+        g.font = '400 64px "Pinyon Script", cursive'; g.fillText('Dear diary,', 110, 130);
+        g.font = '500 24px "DM Mono", monospace'; g.fillStyle = '#a8192b'; g.fillText((nice(dt.value || today()) + '  /  ' + mood).toUpperCase(), 110, 190);
+        var sg = sel.value ? PP.song(sel.value) : null; if (sg) { g.fillStyle = '#1c3578'; g.fillText('SONG OF THE DAY: ' + sg.title.toUpperCase(), 110, 228); }
+        g.fillStyle = '#1a1418'; g.font = '400 38px "Reenie Beanie", "Fraunces", cursive';
+        var ls = []; t.split(/\n/).forEach(function (p) { ls = ls.concat(lines(g, p, W - 220).length ? lines(g, p, W - 220) : ['']); });
+        ls.slice(0, 19).forEach(function (l, i) { g.fillText(l, 118, 296 + i * 56 - 8); });
+        g.fillStyle = '#a8192b'; g.font = '500 22px "DM Mono", monospace'; g.fillText('PP.ARCHIVE \u00B7 UNOFFICIAL FAN SITE', 110, H - 40);
+        K.drawBow(g, W - 130, 120, 70);
+        K.download(c, 'my-diary-page.png');
+      });
+    });
+    blank(); paint();
+  });
 })();
