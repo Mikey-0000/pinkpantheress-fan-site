@@ -182,6 +182,35 @@
     });
     $('#sc-shuffle').addEventListener('click', function () { items.forEach(function (it) { it.x = 2 + Math.random() * 78; it.y = 2 + Math.random() * 70; it.r = Math.round(Math.random() * 24 - 12); front(it); }); save(); paint(); });
     $('#sc-reset').addEventListener('click', function () { store('pp.scrap', null); seq = 0; items = defaults(); seq = 100; save(); paint(); $('#sc-msg').textContent = 'Board reset.'; });
+
+    /* save the board as a picture */
+    function snap() {
+      var r = board.getBoundingClientRect(), W = 1600, H = Math.round(W * r.height / r.width), k = W / r.width, cv = document.createElement('canvas'); cv.width = W; cv.height = H; var g = cv.getContext('2d');
+      var pending = 0, jobs = [];
+      g.fillStyle = '#f1e4d4'; g.fillRect(0, 0, W, H); g.fillStyle = 'rgba(168,25,43,.07)'; for (var i = 0; i < W; i += 56 * k / 2) { g.fillRect(i, 0, 28 * k / 2, H); } g.fillStyle = 'rgba(28,53,120,.07)'; for (var j = 0; j < H; j += 56 * k / 2) { g.fillRect(0, j, W, 28 * k / 2); }
+      var sorted = items.slice().sort(function (a, b) { return (a.z || 1) - (b.z || 1); });
+      function done() { if (--pending > 0) return; sorted.forEach(function (it) { var fn = jobs[it.id]; if (fn) fn(); }); g.lineWidth = 12; g.strokeStyle = '#1a1418'; g.strokeRect(6, 6, W - 12, H - 12); g.fillStyle = 'rgba(26,20,24,.7)'; g.font = '500 22px "DM Mono", monospace'; g.textAlign = 'right'; g.fillText('pp.archive · unofficial fan scrapbook', W - 28, H - 24); share(cv); }
+      var fam = function () { return getComputedStyle(root).getPropertyValue('--hand').split(',')[0].replace(/["']/g, '').trim() || 'Reenie Beanie'; };
+      jobs = {}; pending = 1;
+      sorted.forEach(function (it) {
+        var x = it.x / 100 * W, y = it.y / 100 * H, w = it.w / 100 * W, rot = it.r * Math.PI / 180;
+        if (it.t === 'photo') { pending++; var hh = w * 1.085; K.loadImg(it.src, function (im) { jobs[it.id] = function () { g.save(); g.translate(x + w / 2, y + hh / 2); g.rotate(rot); g.shadowColor = 'rgba(26,20,24,.6)'; g.shadowOffsetX = 8; g.shadowOffsetY = 9; g.fillStyle = '#fff'; g.fillRect(-w / 2, -hh / 2, w, hh); g.shadowColor = 'transparent'; g.lineWidth = 4; g.strokeStyle = '#1a1418'; g.strokeRect(-w / 2, -hh / 2, w, hh); K.cover(g, im, -w / 2 + w * .035, -hh / 2 + w * .035, w * .93, w * .93, 1); g.fillStyle = '#521a2e'; g.textAlign = 'center'; g.font = '400 ' + Math.round(w * .11) + 'px "' + fam() + '", cursive'; g.fillText(it.cap || '', 0, hh / 2 - w * .035); g.fillStyle = 'rgba(227,183,194,.85)'; g.fillRect(-w * .17, -hh / 2 - 12, w * .34, 24); g.restore(); }; done(); }, function () { done(); }); }
+        else if (it.t === 'sticker') { pending++; var img = new Image(); img.onload = function () { jobs[it.id] = function () { g.save(); g.translate(x + w / 2, y + w / 2); g.rotate(rot); g.shadowColor = 'rgba(26,20,24,.35)'; g.shadowOffsetX = 4; g.shadowOffsetY = 5; g.drawImage(img, -w / 2, -w / 2, w, w); g.restore(); }; done(); }; img.onerror = function () { done(); }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent((SHAPES[it.k] || '').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" ')); }
+        else { var nh = w * .5; jobs[it.id] = function () { g.save(); g.translate(x + w / 2, y + nh / 2); g.rotate(rot); g.shadowColor = 'rgba(26,20,24,.5)'; g.shadowOffsetX = 6; g.shadowOffsetY = 7; g.fillStyle = '#fff7a8'; g.fillRect(-w / 2, -nh / 2, w, nh); g.shadowColor = 'transparent'; g.fillStyle = '#521a2e'; g.textAlign = 'center'; g.textBaseline = 'middle'; var fs = nh * .5; g.font = '400 ' + fs + 'px "' + fam() + '", cursive'; while (g.measureText(it.text).width > w * .88 && fs > 12) { fs -= 2; g.font = '400 ' + fs + 'px "' + fam() + '", cursive'; } g.fillText(it.text, 0, 4); g.restore(); }; }
+      });
+      if (document.fonts && document.fonts.load) document.fonts.load('400 30px "Reenie Beanie"').then(done, done); else done();
+    }
+    function share(cv) {
+      cv.toBlob(function (blob) {
+        if (!blob) { PP.toast('Could not save that picture.'); return; }
+        var file; try { file = new File([blob], 'my-scrapbook.png', { type: 'image/png' }); } catch (e) { file = null; }
+        if (wantShare && file && navigator.canShare && navigator.canShare({ files: [file] })) { wantShare = false; navigator.share({ files: [file], title: 'My pp.archive scrapbook' }).catch(function () { /* cancelled */ }); return; }
+        wantShare = false; var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-scrapbook.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); PP.toast('Saved my-scrapbook.png'); $('#sc-msg').textContent = 'Saved my-scrapbook.png.'; document.dispatchEvent(new CustomEvent('pp:saved', { detail: 'my-scrapbook.png' }));
+      }, 'image/png');
+    }
+    var wantShare = false;
+    $('#sc-save').addEventListener('click', function () { wantShare = false; snap(); });
+    try { var probe = new File([new Blob(['x'])], 'x.png', { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [probe] })) { var sb = $('#sc-share'); sb.hidden = false; sb.addEventListener('click', function () { wantShare = true; snap(); }); } } catch (e) { /* ignore */ }
     paint(); trayPaint();
     var onS = function () { trayPaint(); }; document.addEventListener('pp:sticker', onS); later(function () { document.removeEventListener('pp:sticker', onS); });
   });

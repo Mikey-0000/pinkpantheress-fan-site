@@ -14,18 +14,18 @@
 <meta name="apple-mobile-web-app-title" content="pp.archive">
 <link rel="preload" href="assets/fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=202612181233">
-<link rel="stylesheet" href="css/discography.css?v=202612181233">
-<link rel="stylesheet" href="css/editorial.css?v=202612181233">
-<link rel="stylesheet" href="css/animations.css?v=202612181233">
-<link rel="stylesheet" href="css/coquette.css?v=202612181233">
-<link rel="stylesheet" href="css/lore.css?v=202612181233">
-<link rel="stylesheet" href="css/extras.css?v=202612181233">
-<link rel="stylesheet" href="css/feed.css?v=202612181233">
-<link rel="stylesheet" href="css/bow.css?v=202612181233">
-<link rel="stylesheet" href="css/more.css?v=202612181233">
-<link rel="stylesheet" href="css/more2.css?v=202612181233">
-<link rel="stylesheet" href="css/more3.css?v=202612181233">
+<link rel="stylesheet" href="css/style.css?v=202612181309">
+<link rel="stylesheet" href="css/discography.css?v=202612181309">
+<link rel="stylesheet" href="css/editorial.css?v=202612181309">
+<link rel="stylesheet" href="css/animations.css?v=202612181309">
+<link rel="stylesheet" href="css/coquette.css?v=202612181309">
+<link rel="stylesheet" href="css/lore.css?v=202612181309">
+<link rel="stylesheet" href="css/extras.css?v=202612181309">
+<link rel="stylesheet" href="css/feed.css?v=202612181309">
+<link rel="stylesheet" href="css/bow.css?v=202612181309">
+<link rel="stylesheet" href="css/more.css?v=202612181309">
+<link rel="stylesheet" href="css/more2.css?v=202612181309">
+<link rel="stylesheet" href="css/more3.css?v=202612181309">
 <script>document.documentElement.className+=' js';try{if(window.self!==window.top)document.documentElement.className+=' is-embed'}catch(e){document.documentElement.className+=' is-embed'}try{var t=localStorage.getItem('pp.theme');if(t==='y2k'||t==='tartan')document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('pp.night')==='1')document.documentElement.setAttribute('data-mode','night');document.documentElement.setAttribute('data-type',localStorage.getItem('pp.type')||'sweet')}catch(e){}</script>
 </head>
 <body data-page="make">
@@ -64,7 +64,7 @@
 </header>
 <div class="play make">
   <nav class="jump mono" aria-label="Jump to a tool">
-    <a href="#cover-h">Cover</a><a href="#poster-h">Wallpaper</a><a href="#tix-h">Ticket</a><a href="#tm-h">Tartan</a><a href="#pb-h">Photobooth</a><a href="#zn-h">Zine</a><a href="#sl-h">Setlist</a><a href="#dd-h">Doll</a><a href="#gd-h">Gig diary</a><a href="#dd-h">Dress-up</a><a href="#gd-h">Gig diary</a>
+    <a href="#cover-h">Cover</a><a href="#poster-h">Wallpaper</a><a href="#tix-h">Ticket</a><a href="#tm-h">Tartan</a><a href="#pb-h">Photobooth</a><a href="#zn-h">Zine</a><a href="#sl-h">Setlist</a><a href="#dd-h">Doll</a><a href="#gd-h">Gig diary</a><a href="#mt-h">Mixtape</a><a href="#ps-h">Poster</a><a href="#dd-h">Dress-up</a><a href="#gd-h">Gig diary</a>
   </nav>
   <section class="cover" aria-labelledby="cover-h">
     <h2 id="cover-h">Make your <em>own cover</em></h2>
@@ -227,6 +227,33 @@
     <ul class="gd__list" id="gd-list" aria-live="polite"></ul>
     <p class="mono studio__hint" id="gd-msg" role="status"></p>
   </section>
+  <section class="mt" aria-labelledby="mt-h">
+    <h2 id="mt-h">Mixtape <em>maker</em></h2>
+    <p class="play__lede">Pick up to eight songs and get a cassette with a J-card tracklist to save or send to a friend.</p>
+    <div class="sl__wrap">
+      <div class="sl__side"><p class="mono">1. Add songs</p><div class="sl__songs" id="mt-pool"></div></div>
+      <div class="sl__set"><p class="mono">2. Your tape</p><ol class="sl__list" id="mt-list"></ol>
+        <label class="cover__field mono">Tape name<input id="mt-title" type="text" maxlength="24" value="songs for tonight"></label>
+        <label class="cover__field mono">Made by<input id="mt-by" type="text" maxlength="24" placeholder="your name"></label>
+        <div class="tools" id="mt-schemes"><button class="chip" type="button" data-mts="red" aria-pressed="true">Red</button><button class="chip" type="button" data-mts="blue" aria-pressed="false">Cobalt</button><button class="chip" type="button" data-mts="blush" aria-pressed="false">Blush</button></div>
+        <div class="tools"><button class="btn btn--small" type="button" id="mt-play">Play the tape</button><button class="btn btn--small" type="button" id="mt-save">Save as picture</button><button class="btn btn--small btn--ghost" type="button" id="mt-clear">Clear</button></div>
+        <p class="mono studio__hint" id="mt-msg" role="status"></p></div>
+      <div class="sl__prev"><canvas id="mt-cv" width="1400" height="1000" aria-label="Cassette and J-card preview"></canvas></div>
+    </div>
+  </section>
+  <section class="ps" aria-labelledby="ps-h">
+    <h2 id="ps-h">Poster <em>maker</em></h2>
+    <p class="play__lede">Type a few words of your own (not song lyrics) and set them as a poster: magazine, ransom note, Y2K or tartan.</p>
+    <div class="ps__wrap">
+      <div class="ps__stage"><canvas id="ps-cv" width="1080" height="1440" aria-label="Poster preview"></canvas></div>
+      <div class="ps__side">
+        <label class="cover__field mono">Your words<input id="ps-text" type="text" maxlength="60" value="fancy that, tonight"></label>
+        <div class="tools" id="ps-styles"><button class="chip" type="button" data-ps="magazine" aria-pressed="true">Magazine</button><button class="chip" type="button" data-ps="ransom" aria-pressed="false">Ransom note</button><button class="chip" type="button" data-ps="y2k" aria-pressed="false">Y2K</button><button class="chip" type="button" data-ps="tartan" aria-pressed="false">Tartan</button></div>
+        <div class="tools"><button class="btn btn--small btn--ghost" type="button" id="ps-shuffle">Shuffle</button><button class="btn btn--small" type="button" id="ps-save">Save poster</button></div>
+        <p class="mono studio__hint" id="ps-msg" role="status">Pick a style.</p>
+      </div>
+    </div>
+  </section>
 </div>
 
 
@@ -238,17 +265,18 @@
   </div>
 </footer>
 </main>
-<script src="js/data.js?v=202612181233"></script>
-<script src="js/main.js?v=202612181233"></script>
-<script src="js/player.js?v=202612181233"></script>
-<script src="js/discography.js?v=202612181233"></script>
-<script src="js/gallery.js?v=202612181233"></script>
-<script src="js/play.js?v=202612181233"></script>
-<script src="js/lore.js?v=202612181233"></script>
-<script src="js/extras.js?v=202612181233"></script>
-<script src="js/bow.js?v=202612181233"></script>
-<script src="js/more.js?v=202612181233"></script>
-<script src="js/more2.js?v=202612181233"></script>
-<script src="js/more3.js?v=202612181233"></script>
+<script src="js/data.js?v=202612181309"></script>
+<script src="js/main.js?v=202612181309"></script>
+<script src="js/player.js?v=202612181309"></script>
+<script src="js/discography.js?v=202612181309"></script>
+<script src="js/gallery.js?v=202612181309"></script>
+<script src="js/play.js?v=202612181309"></script>
+<script src="js/lore.js?v=202612181309"></script>
+<script src="js/extras.js?v=202612181309"></script>
+<script src="js/bow.js?v=202612181309"></script>
+<script src="js/more.js?v=202612181309"></script>
+<script src="js/more2.js?v=202612181309"></script>
+<script src="js/more3.js?v=202612181309"></script>
+<script src="js/more4.js?v=202612181309"></script>
 </body>
 </html>
