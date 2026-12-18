@@ -56,3 +56,62 @@
   if (document.readyState !== 'loading') setTimeout(run, 400); else document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 400); });
   setTimeout(decorate, 1500);
 })();
+
+/* pp.ide — a tiny pretend code editor for her songs, with a working terminal */
+(function () {
+  'use strict';
+  var PP = window.PP; if (!PP || !PP.kit) return;
+  var $ = PP.$, esc = PP.esc, D = PP.DATA;
+  PP.kit.wrap('play', function () {
+    var tree = $('#ide-tree'); if (!tree) return;
+    var songs = D.songs.slice(), cur = null, log = $('#ide-log'), code = $('#ide-code'), cmd = $('#ide-cmd'), hist = [], hi = 0;
+    var q = function (s) { return '<span class="s">"' + esc(String(s == null ? '' : s)) + '"</span>'; };
+    var line = function (h, c) { return '<span class="l' + (c ? ' is-cur' : '') + '">' + (h || '&nbsp;') + '</span>'; };
+    function key(k, v) { return line('  <span class="k">' + k + '</span>: ' + v + ','); }
+    function show(s) {
+      cur = s; $('#ide-tab').textContent = (s ? s.slug || s.id : 'welcome') + '.pp';
+      tree.querySelectorAll('.ide__f').forEach(function (b) { b.classList.toggle('is-on', !!s && b.dataset.id === s.id); });
+      if (!s) {
+        code.innerHTML = line('<span class="c">// welcome to pp.ide ✦ pick a song on the left</span>') + line('<span class="c">// or type "help" in the terminal below</span>') + line('') +
+          line('<span class="k">let</span> vibe = [' + q('garage') + ', ' + q('2-step') + ', ' + q('sampled') + ', ' + q('whisper') + '];') + line('<span class="k">for</span> song <span class="k">in</span> archive { <span class="f">play</span>(song) }') + line('<span class="ide__cur"></span>');
+        return;
+      }
+      var rel = s.releaseTitle || (PP.release(s.release) || {}).display || '';
+      code.innerHTML = line('<span class="c">// ' + esc(s.title) + ' — ' + esc(rel) + '</span>') +
+        line('<span class="k">song</span> ' + q(s.title) + ' {') + key('year', '<span class="n">' + (s.year || '—') + '</span>') + key('release', q(rel)) + key('runtime', q(s.time || '?')) +
+        key('sample', q(s.sample || 'none credited')) + key('about', q((s.desc || '').slice(0, 120) + ((s.desc || '').length > 120 ? '…' : ''))) + key('vibe', '[' + q('tartan') + ', ' + q('y2k') + ', ' + q('britain') + ']') + line('}') + line('') +
+        line('<span class="f">run</span>(' + q(s.title) + ')  <span class="c">// press ▶ Run</span>', true) + line('<span class="ide__cur"></span>');
+      code.scrollTop = 0;
+    }
+    function find(t) {
+      t = (t || '').toLowerCase().trim(); if (!t) return null;
+      return songs.filter(function (s) { return s.title.toLowerCase() === t; })[0] || songs.filter(function (s) { return s.title.toLowerCase().indexOf(t) > -1 || (s.slug || '').indexOf(t) > -1; })[0] || null;
+    }
+    function out(t, c) { var d = document.createElement('div'); d.className = c || 'o'; d.textContent = t; log.appendChild(d); log.scrollTop = log.scrollHeight; }
+    function run(s) { if (!s) { out('nothing selected', 'e'); return; } show(s); if (PP.player) PP.player.playSong(s.id); out('▶ running ' + s.title + '…'); }
+    songs.forEach(function (s) { var b = document.createElement('button'); b.type = 'button'; b.className = 'ide__f'; b.dataset.id = s.id; b.textContent = (s.slug || s.id).replace(/^singles-/, '') + '.pp'; b.addEventListener('click', function () { show(s); }); tree.appendChild(b); });
+    var PAGES = { home: 'index.html', songs: 'songs.html', gallery: 'gallery.html', about: 'about.html', lore: 'lore.html', make: 'make.html', feed: 'feed.html', discography: 'discography.html', play: 'play.html' };
+    var CMDS = {
+      help: function () { out('help · ls · cat <song> · play <song> · pause · next · open <page> · night · whoami · clear · sudo love', 'u'); },
+      ls: function () { out(songs.slice(0, 40).map(function (s) { return (s.slug || s.id).replace(/^singles-/, ''); }).join('  ') + (songs.length > 40 ? '  … +' + (songs.length - 40) : '')); },
+      cat: function (a) { var s = find(a); if (s) show(s); else out('no such song: ' + a, 'e'); },
+      play: function (a) { var s = find(a); if (s) run(s); else if (PP.player && !a) { PP.player.toggle(); out('toggled playback'); } else out('no such song: ' + a, 'e'); },
+      pause: function () { if (PP.player) PP.player.pause(); out('paused'); },
+      next: function () { if (PP.player) PP.player.next(); out('skipped ⏭'); },
+      open: function (a) { var u = PAGES[(a || '').toLowerCase()]; if (u) { out('opening ' + a + '…'); setTimeout(function () { PP.go ? PP.go(u, true) : (location.href = u); }, 400); } else out('pages: ' + Object.keys(PAGES).join(', '), 'e'); },
+      night: function () { var b = $('#night-btn'); if (b) b.click(); out('night mode toggled'); },
+      whoami: function () { out('a very dedicated fan, est. 2021'); },
+      clear: function () { log.innerHTML = ''; },
+      sudo: function (a) { if (/love/i.test(a || '')) { out('permission granted ♡ bows deployed'); if (PP.burst) for (var i = 0; i < 6; i++) PP.burst(innerWidth / 2 + (Math.random() - .5) * 300, innerHeight / 2 + (Math.random() - .5) * 200); } else out('nice try', 'e'); }
+    };
+    cmd.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowUp' && hist.length) { hi = Math.max(0, hi - 1); cmd.value = hist[hi]; e.preventDefault(); return; }
+      if (e.key === 'ArrowDown') { hi = Math.min(hist.length, hi + 1); cmd.value = hist[hi] || ''; e.preventDefault(); return; }
+      if (e.key !== 'Enter') return;
+      var v = cmd.value.trim(); cmd.value = ''; if (!v) return; hist.push(v); hi = hist.length; out('$ ' + v, 'u');
+      var p = v.split(/\s+/), f = CMDS[p[0].toLowerCase()]; if (f) f(p.slice(1).join(' ')); else out('command not found: ' + p[0] + ' (try help)', 'e');
+    });
+    $('#ide-run').addEventListener('click', function () { run(cur || songs[0]); });
+    show(null); out('pp.ide ready ✦ type help', 'u');
+  });
+})();
