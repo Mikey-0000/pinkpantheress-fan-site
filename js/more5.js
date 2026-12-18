@@ -204,3 +204,41 @@
   });
   var jb = document.createElement('button'); jb.type = 'button'; jb.className = 'cmd__btn mono'; jb.setAttribute('aria-label', 'Jump to a page, tool or song'); jb.innerHTML = '<span aria-hidden="true">\u2726</span> jump'; jb.addEventListener('click', open); document.body.appendChild(jb);
 })();
+
+/* ===== part 3: grain, cursor glow, hero glitter ===== */
+(function () {
+  'use strict';
+  var PP = window.PP; if (!PP || !PP.kit) return;
+  var K = PP.kit, $ = PP.$;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var g = document.createElement('div'); g.className = 'fxgrain'; g.setAttribute('aria-hidden', 'true'); document.body.appendChild(g);
+  if (fine && !reduce) {
+    var gl = document.createElement('div'); gl.className = 'fxglow'; gl.setAttribute('aria-hidden', 'true'); document.body.appendChild(gl);
+    var gx = -400, gy = -400, tx = -400, ty = -400, seen = false;
+    document.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; tx = e.clientX; ty = e.clientY; if (!seen) { seen = true; gx = tx; gy = ty; gl.style.opacity = 1; } }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', function () { gl.style.opacity = 0; seen = false; });
+    (function loop() { gx += (tx - gx) * .14; gy += (ty - gy) * .14; if (!document.hidden) gl.style.transform = 'translate(' + (gx - 260).toFixed(0) + 'px,' + (gy - 260).toFixed(0) + 'px)'; requestAnimationFrame(loop); })();
+  }
+  K.wrap('home', function () {
+    var hero = $('.hero'); if (!hero || reduce) return;
+    var cv = document.createElement('canvas'); cv.className = 'fxglit'; cv.setAttribute('aria-hidden', 'true'); hero.insertBefore(cv, hero.firstChild);
+    var c = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1), P = [], run = true, vis = true;
+    function size() { W = hero.clientWidth; H = hero.clientHeight; cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); var ro = window.ResizeObserver ? new ResizeObserver(size) : null; if (ro) ro.observe(hero);
+    var n = innerWidth < 700 ? 28 : 56, COL = ['#ffffff', '#f6c9d6', '#e3b7c2', '#ffe9a8', '#cfd8ff'];
+    for (var i = 0; i < n; i++) P.push({ x: Math.random(), y: Math.random(), r: .8 + Math.random() * 2.6, ph: Math.random() * 6.28, sp: .6 + Math.random() * 1.4, vy: .004 + Math.random() * .012, c: COL[(Math.random() * COL.length) | 0], star: Math.random() < .35 });
+    var io = new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }); io.observe(hero);
+    function star(x, y, r) { c.beginPath(); c.moveTo(x, y - r * 2.2); c.quadraticCurveTo(x, y, x + r * 2.2, y); c.quadraticCurveTo(x, y, x, y + r * 2.2); c.quadraticCurveTo(x, y, x - r * 2.2, y); c.quadraticCurveTo(x, y, x, y - r * 2.2); c.fill(); }
+    var t0 = performance.now();
+    (function frame(now) {
+      if (!run) return; requestAnimationFrame(frame); if (!vis || document.hidden) return;
+      var t = (now - t0) / 1000; c.clearRect(0, 0, W, H);
+      P.forEach(function (p) { p.y -= p.vy * .016; if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); }
+        var a = .25 + .75 * Math.abs(Math.sin(t * p.sp + p.ph)); c.globalAlpha = a; c.fillStyle = p.c; c.shadowColor = p.c; c.shadowBlur = 8;
+        if (p.star) star(p.x * W, p.y * H, p.r); else { c.beginPath(); c.arc(p.x * W, p.y * H, p.r * .7, 0, 6.283); c.fill(); } });
+      c.globalAlpha = 1; c.shadowBlur = 0;
+    })(t0);
+    PP.onLeave && PP.onLeave(function () { run = false; io.disconnect(); if (ro) ro.disconnect(); });
+  });
+})();
