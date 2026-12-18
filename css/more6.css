@@ -207,3 +207,12 @@ html[data-mode=night] .dock__nav a{background:linear-gradient(180deg,#4a2f3b,#2d
   .dock__nav a[aria-current=page],.dock__nav a[aria-current=page]:hover,.dock__nav a[aria-current=page]:active{background:linear-gradient(180deg,#e0476d,#A8192B 60%,#8a1428)!important;color:#fff!important}
   .dock__nav a[aria-current=page]:active{transform:translateY(2px)!important}
 }
+
+/* dock: labels always fit (scale with the window) */
+@media (min-width:861px){
+  .dock{max-width:calc(100vw - 16px)}
+  .dock__nav a{font-size:clamp(.5rem,.62vw,.7rem)!important;padding-inline:clamp(.3rem,.55vw,.62rem)!important;letter-spacing:.02em!important;min-width:0;flex:0 1 auto}
+  .dock__logo{padding-inline:clamp(.5rem,1vw,1rem)}
+  .dock__nav{gap:clamp(2px,.35vw,5px)}
+}
+@media (min-width:861px) and (max-width:1180px){.dock__right .dock__clock,.dock__right time,.dock__right span:last-child{display:none}}
