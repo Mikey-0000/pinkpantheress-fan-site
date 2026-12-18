@@ -33,7 +33,7 @@
   }
 
   /* 3. tilt + glare on cards, magnetic buttons (mouse only) */
-  var TILT = '.soc__card,.tl__card,.dyk__card,.sw__card,.rd__card,.eq__card,.shot__btn,.dy__item,.gd__item,.sbook__grid > *,[data-tilt]';
+  var TILT = '.soc__card,.tl__card,.dyk__card,.sw__card,.rd__card,.eq__card,.shot__btn,.dy__item,.gd__item,.sbook__grid > *';
   var MAG = '.btn,.hero__btns a,.foot__install';
   var curT = null, curM = null;
   function reset(el) { if (!el) return; el.style.transform = ''; el.style.removeProperty('--gx'); el.style.removeProperty('--gy'); el.classList.remove('fx-tilt'); }
@@ -97,4 +97,110 @@
   if (pg) obs.observe(pg, { childList: true });
   init();
   document.addEventListener('visibilitychange', function () { root.classList.toggle('fx-hidden', document.hidden); });
+})();
+
+/* ===== part 2: home depth, ink-in text, count-up, vinyl spin, command palette ===== */
+(function () {
+  'use strict';
+  var PP = window.PP; if (!PP || !PP.kit) return;
+  var K = PP.kit, $ = PP.$, $$ = PP.$$, esc = PP.esc, D = PP.DATA;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  K.wrap('home', function () {
+    var off = [];
+    function on(t, ev, fn, o) { t.addEventListener(ev, fn, o); off.push(function () { t.removeEventListener(ev, fn, o); }); }
+
+    /* hero depth: layers drift at different speeds with the pointer */
+    var hero = $('.hero');
+    if (hero && fine && !reduce) {
+      var layers = $$('.hero .cut, .hero .stamp, .hero .wordmark, .hero .win--mini').map(function (el, i) { return { el: el, k: [14, -10, 6, 8, -12, 10][i % 6] }; });
+      var tx = 0, ty = 0, cx = 0, cy = 0, run = true;
+      on(hero, 'pointermove', function (e) { var r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; });
+      on(hero, 'pointerleave', function () { tx = 0; ty = 0; });
+      (function loop() { if (!run) return; cx += (tx - cx) * .07; cy += (ty - cy) * .07;
+        if (!document.hidden && (Math.abs(tx - cx) > .001 || Math.abs(ty - cy) > .001)) layers.forEach(function (l) { l.el.style.translate = (cx * l.k * 2).toFixed(1) + 'px ' + (cy * l.k * 1.6).toFixed(1) + 'px'; });
+        requestAnimationFrame(loop); })();
+      off.push(function () { run = false; });
+    }
+
+    /* count-up stats */
+    $$('.intro__stats b').forEach(function (b) {
+      var m = b.textContent.match(/^(\d+)(%?)$/); if (!m || reduce) return;
+      var n = +m[1], suf = m[2], done = false; b.style.minWidth = b.offsetWidth + 'px';
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting || done) return; done = true; var t0 = performance.now(), d = 1100;
+        (function tick(now) { var p = Math.min(1, (now - t0) / d), v = Math.round(n * (1 - Math.pow(1 - p, 3))); b.textContent = v + suf; if (p < 1) requestAnimationFrame(tick); })(t0); io.disconnect(); }); }, { threshold: .6 });
+      b.textContent = '0' + suf; io.observe(b); off.push(function () { io.disconnect(); });
+    });
+
+    /* ink-in: words of the intro darken as you scroll through them */
+    var ps = $$('.intro__text p'), words = [];
+    if (!reduce) ps.forEach(function (pEl) {
+      var walk = document.createTreeWalker(pEl, NodeFilter.SHOW_TEXT), nodes = [], n; while ((n = walk.nextNode())) nodes.push(n);
+      var list = [];
+      nodes.forEach(function (t) { var f = document.createDocumentFragment(); t.nodeValue.split(/(\s+)/).forEach(function (w) { if (!w) return; if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(w)); return; } var sp = document.createElement('span'); sp.className = 'ink'; sp.textContent = w; f.appendChild(sp); list.push(sp); }); t.parentNode.replaceChild(f, t); });
+      words.push({ p: pEl, w: list });
+    });
+    function ink() { var vh = innerHeight; words.forEach(function (g) { var r = g.p.getBoundingClientRect(); var prog = (vh * .88 - r.top) / (vh * .5 + r.height * .5); prog = Math.max(0, Math.min(1, prog)); var cut = prog * g.w.length * 1.15; g.w.forEach(function (sp, i) { var v = Math.max(0, Math.min(1, cut - i)); sp.style.opacity = (.18 + .82 * v).toFixed(2); }); }); }
+    if (words.length) { var tk = false, h = function () { if (!tk) { tk = true; requestAnimationFrame(function () { tk = false; ink(); }); } }; on(window, 'scroll', h, { passive: true }); on(window, 'resize', h); ink(); }
+
+    /* vinyl spins with scroll */
+    var vin = $('.featured__vinyl');
+    if (vin && !reduce) { var vt = false, vh2 = function () { if (vt) return; vt = true; requestAnimationFrame(function () { vt = false; var r = vin.getBoundingClientRect(); vin.style.rotate = ((r.top / innerHeight) * -240).toFixed(1) + 'deg'; }); }; on(window, 'scroll', vh2, { passive: true }); vh2(); }
+
+    PP.onLeave && PP.onLeave(function () { off.forEach(function (f) { f(); }); });
+  });
+
+  /* ---------- command palette: press / or Ctrl/Cmd+K, or tap the jump button ---------- */
+  var PAGES = [['Home', 'index.html'], ['Discography', 'discography.html'], ['Songs', 'songs.html'], ['Gallery', 'gallery.html'], ['About', 'about.html'], ['Lore', 'lore.html'], ['Play', 'play.html'], ['Make', 'make.html'], ['Feed', 'feed.html']];
+  var TOOLS = [['Cover maker', 'make.html', 'cover-h'], ['Wallpaper maker', 'make.html', 'poster-h'], ['Tartan maker', 'make.html', 'tm-h'], ['Photobooth', 'make.html', 'pb-h'], ['Setlist maker', 'make.html', 'sl-h'], ['Dress-up doll', 'make.html', 'dd-h'], ['Dear diary', 'make.html', 'dy-h'], ['Gig diary', 'make.html', 'gd-h'], ['Mixtape maker', 'make.html', 'mt-h'], ['Poster maker', 'make.html', 'ps-h'], ['Scrapbook', 'index.html', 'scrap-h'], ['Turntable', 'index.html', 'deck-h']];
+  var ACTS = [['Toggle night mode', '#night-btn'], ['Change font style', '#type-btn'], ['Living tartan on or off', '#live-btn'], ['Bow cursor on or off', '#cursor-btn']];
+  var box, inp, listEl, items = [], sel = 0, prevFocus = null;
+  function build() {
+    if (box) return;
+    box = document.createElement('div'); box.className = 'cmd'; box.hidden = true;
+    box.innerHTML = '<div class="cmd__bg" data-close="1"></div><div class="cmd__box" role="dialog" aria-modal="true" aria-label="Jump to anything"><label class="cmd__lab mono" for="cmd-in">Jump to a page, tool or song</label><input id="cmd-in" type="text" autocomplete="off" spellcheck="false" placeholder="try: tonight, diary, night mode"><ul class="cmd__list" id="cmd-list" role="listbox"></ul><p class="cmd__hint mono">up and down to move &middot; enter to go &middot; esc to close</p></div>';
+    document.body.appendChild(box); inp = $('#cmd-in'); listEl = $('#cmd-list');
+    box.addEventListener('click', function (e) { if (e.target.dataset.close) close(); var li = e.target.closest('li[data-i]'); if (li) run(+li.dataset.i); });
+    inp.addEventListener('input', render);
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(items.length - 1, sel + 1); mark(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); mark(); }
+      else if (e.key === 'Enter') { e.preventDefault(); run(sel); }
+    });
+  }
+  function score(label, q) { var l = label.toLowerCase(); if (!q) return 1; if (l === q) return 100; if (l.indexOf(q) === 0) return 60; var i = l.indexOf(q); if (i > -1) return 40 - Math.min(20, i); var j = 0; for (var k = 0; k < l.length && j < q.length; k++) if (l[k] === q[j]) j++; return j === q.length ? 5 : 0; }
+  function all() {
+    var out = [];
+    PAGES.forEach(function (p) { out.push({ k: 'Page', t: p[0], go: function () { PP.go ? PP.go(p[1], true) : (location.href = p[1]); } }); });
+    TOOLS.forEach(function (t) { out.push({ k: 'Tool', t: t[0], go: function () { toAnchor(t[1], t[2]); } }); });
+    ACTS.forEach(function (a) { out.push({ k: 'Do', t: a[0], go: function () { var b = $(a[1]); if (b) b.click(); } }); });
+    (D.songs || []).forEach(function (s) { var r = null; try { r = PP.release(s.release); } catch (e) {} out.push({ k: 'Song', t: s.title, sub: r ? (r.display || r.title) : '', go: function () { try { PP.player.playSong(s.id); } catch (e) {} } }); });
+    return out;
+  }
+  function toAnchor(page, id) {
+    function scroll() { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return !!el; }
+    var here = location.pathname.replace(/\/$/, '/index.html').split('/').pop() || 'index.html';
+    if (here === page && scroll()) return;
+    if (PP.go) PP.go(page, true); else location.href = page + '#' + id;
+    var n = 0, iv = setInterval(function () { if (scroll() || ++n > 40) clearInterval(iv); }, 150);
+  }
+  function render() {
+    var q = inp.value.trim().toLowerCase(), pool = all();
+    items = pool.map(function (it) { it.s = score(it.t, q) + (q ? 0 : it.k === 'Page' ? 3 : it.k === 'Tool' ? 2 : 0); return it; }).filter(function (it) { return it.s > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, q ? 9 : 9);
+    sel = 0;
+    listEl.innerHTML = items.length ? items.map(function (it, i) { return '<li role="option" data-i="' + i + '"><span class="cmd__k mono">' + it.k + '</span><b>' + esc(it.t) + '</b>' + (it.sub ? '<em>' + esc(it.sub) + '</em>' : '') + '</li>'; }).join('') : '<li class="cmd__none">Nothing matches. Try a song or page name.</li>';
+    mark();
+  }
+  function mark() { $$('#cmd-list li[data-i]').forEach(function (li, i) { li.setAttribute('aria-selected', String(i === sel)); if (i === sel) li.scrollIntoView({ block: 'nearest' }); }); }
+  function run(i) { var it = items[i]; if (!it) return; close(); setTimeout(it.go, 60); }
+  function open() { build(); prevFocus = document.activeElement; box.hidden = false; document.documentElement.classList.add('cmd-open'); inp.value = ''; render(); inp.focus(); }
+  function close() { if (!box || box.hidden) return; box.hidden = true; document.documentElement.classList.remove('cmd-open'); if (prevFocus && prevFocus.focus) try { prevFocus.focus({ preventScroll: true }); } catch (e) {} }
+  document.addEventListener('keydown', function (e) {
+    var tag = (document.activeElement && document.activeElement.tagName) || '', typing = /^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (document.activeElement && document.activeElement.isContentEditable);
+    if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); box && !box.hidden ? close() : open(); }
+    else if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey) { e.preventDefault(); open(); }
+    else if (e.key === 'Escape' && box && !box.hidden) { e.preventDefault(); close(); }
+  });
+  var jb = document.createElement('button'); jb.type = 'button'; jb.className = 'cmd__btn mono'; jb.setAttribute('aria-label', 'Jump to a page, tool or song'); jb.innerHTML = '<span aria-hidden="true">\u2726</span> jump'; jb.addEventListener('click', open); document.body.appendChild(jb);
 })();

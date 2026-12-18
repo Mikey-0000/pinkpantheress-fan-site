@@ -16,3 +16,26 @@ img.fx-wait{opacity:0;transform:scale(1.03);filter:blur(8px)}
 html.fx-hidden *{animation-play-state:paused!important}
 html.fx-reduce .fxbar__bow{display:none}
 @media (prefers-reduced-motion:reduce){.fxsp,.fx-tilt{animation:none;transition:none}img.fx-wait{opacity:1;transform:none;filter:none}}
+
+/* part 2 */
+.ink{transition:opacity .25s linear}
+.cmd__btn{position:fixed;left:.8rem;bottom:.8rem;z-index:60;padding:.45rem .8rem;border:2px solid var(--black);background:var(--cream);color:var(--black);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;box-shadow:3px 3px 0 var(--ft-red);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.cmd__btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ft-red)}
+.cmd{position:fixed;inset:0;z-index:10000;display:grid;place-items:start center;padding:12vh 1rem 1rem}
+.cmd[hidden]{display:none}
+.cmd__bg{position:absolute;inset:0;background:rgba(26,20,24,.55);backdrop-filter:blur(3px);animation:cmdbg .2s ease}
+.cmd__box{position:relative;width:min(560px,100%);padding:1rem 1.1rem 1rem;border:3px solid var(--black);background:var(--cream);color:var(--black);box-shadow:8px 8px 0 var(--ft-blue);animation:cmdin .28s cubic-bezier(.2,.9,.3,1.2)}
+.cmd__lab{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--hot);margin-bottom:.4rem}
+.cmd__box input{width:100%;box-sizing:border-box;font:1.15rem var(--serif);padding:.6rem .7rem;border:2px solid var(--black);background:#fff;color:var(--black)}
+.cmd__list{list-style:none;margin:.6rem 0 0;padding:0;max-height:min(46vh,360px);overflow:auto}
+.cmd__list li{display:flex;align-items:baseline;gap:.6rem;padding:.55rem .6rem;cursor:pointer;border-bottom:1px dashed rgba(26,20,24,.25)}
+.cmd__list li[aria-selected=true]{background:var(--ft-red);color:#fff6ee}
+.cmd__list li[aria-selected=true] .cmd__k,.cmd__list li[aria-selected=true] em{color:#ffd9e2}
+.cmd__list b{font:italic 700 1.05rem var(--serif)}.cmd__list em{margin-left:auto;font-size:.8rem;opacity:.8}
+.cmd__k{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--hot);min-width:3.2rem}
+.cmd__none{cursor:default!important;opacity:.7}
+.cmd__hint{margin:.6rem 0 0;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+html.cmd-open{overflow:hidden}
+@keyframes cmdin{from{opacity:0;transform:translateY(-14px) scale(.97)}}@keyframes cmdbg{from{opacity:0}}
+html[data-mode=night] .cmd__box input{background:#2e222a;color:#f1e6da}
+@media (max-width:640px){.cmd__btn{bottom:.7rem;left:.6rem}.cmd__list em{display:none}}
