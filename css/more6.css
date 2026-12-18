@@ -172,3 +172,17 @@ html[data-mode=night] .dock__nav a{background:linear-gradient(180deg,#4a2f3b,#2d
 .deck__sleeve:hover::after,.deck__sleeve[aria-pressed=true]::after{right:-22px}
 .deck__sleeve[aria-pressed=true]{box-shadow:6px 6px 0 var(--ft-red),0 0 0 3px #fff,0 0 0 5px #1a1016}
 @media (max-width:760px){.deck__sleeve{width:132px}}
+
+/* ===== turntable crate v2: clean tile grid (replaces the side-scrolling strip) ===== */
+.deck__crate{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:.7rem;overflow:visible;padding:.2rem 0 .4rem;scroll-snap-type:none;align-items:start}
+.deck__grp{grid-column:1/-1;writing-mode:horizontal-tb;rotate:0deg;align-self:auto;text-align:left;background:none;color:var(--hot);border:0;border-bottom:2px dashed currentColor;border-radius:0;padding:.5rem 0 .25rem;margin-top:.3rem;font-size:.66rem}
+.deck__grp:first-child{margin-top:0}
+.deck__sleeve{width:auto;padding:.3rem .3rem .45rem;border-width:2px;gap:.15rem;rotate:0deg!important;background:#fffaf1;box-shadow:3px 3px 0 rgba(26,16,22,.85)}
+.deck__sleeve::after{display:none}
+.deck__sleeve img{border-width:1.5px}
+.deck__sleeve span{font-size:.8rem;line-height:1.1;margin-top:.2rem;overflow-wrap:anywhere}
+.deck__sleeve small{font-size:.54rem}
+.deck__sleeve:hover{transform:translateY(-4px) rotate(-1.5deg) scale(1.04)}
+.deck__sleeve[aria-pressed=true]{transform:translateY(-3px);background:#ffe3ec;box-shadow:0 0 0 3px #A8192B,4px 6px 0 3px #1a1016}
+.deck__sleeve[aria-pressed=true]::before{content:"▶ ON DECK";position:absolute;left:50%;top:-9px;translate:-50% 0;background:#A8192B;color:#fff;font:700 .52rem/1 'DM Mono',monospace;letter-spacing:.1em;padding:.25rem .45rem;border-radius:99px;border:1.5px solid #1a1016;z-index:2;white-space:nowrap}
+@media (max-width:760px){.deck__crate{grid-template-columns:repeat(3,1fr);gap:.55rem}.deck__sleeve{width:auto}}
