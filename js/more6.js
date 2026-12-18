@@ -135,3 +135,16 @@
     show(null); out('pp.ide ready ✦ type help', 'u');
   });
 })();
+
+
+/* hero wordmark: cut-out letters */
+(function () {
+  'use strict';
+  var PP = window.PP; if (!PP || !PP.kit) return;
+  PP.kit.wrap('home', function () {
+    PP.$$('.wordmark .wm').forEach(function (w) {
+      if (w.dataset.cut) return; w.dataset.cut = '1'; var t = w.textContent.trim(), n = 0;
+      w.innerHTML = t.split('').map(function (c) { n++; return '<i class="wl wl' + (n % 5) + '" style="--i:' + n + '">' + c + '</i>'; }).join('');
+    });
+  });
+})();

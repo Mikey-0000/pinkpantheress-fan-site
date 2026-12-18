@@ -235,3 +235,19 @@ a.btn[href$="#ide"]{background:linear-gradient(180deg,#3a2230,#211219)!important
 a.btn[href$="#ide"]::before{display:none!important}
 a.btn[href$="#ide"]::after{content:"\258C";position:static;display:inline;width:auto;background:none;transform:none;animation:fx6-blink 1s steps(1) infinite;color:#a8e6a0;margin-left:-.2rem}
 @media (prefers-reduced-motion:reduce){.hero__btns .btn{animation:none!important}}
+
+/* ===== hero wordmark: cut-out ransom letters ===== */
+.wordmark .wl{display:inline-block;font-style:italic;text-shadow:none;padding:.0em .045em .02em;margin-right:.012em;position:relative;
+  box-shadow:.03em .045em 0 rgba(26,16,22,.35),0 0 0 .012em rgba(26,16,22,.35);animation:fx6-wave 4.5s ease-in-out infinite;animation-delay:calc(var(--i) * .09s);
+  transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
+.wordmark .wl:hover{transform:translateY(-.08em) rotate(0deg) scale(1.08);z-index:3}
+.wordmark .wl0{background:#f6ecdc;color:#4b1530;rotate:-2.5deg}
+.wordmark .wl1{background:repeating-linear-gradient(90deg,#A8192B 0 .12em,#7d1226 .12em .15em,#A8192B .15em .26em),#A8192B;background-blend-mode:normal;color:#f6ecdc;rotate:2deg}
+.wordmark .wl2{background:#E3B7C2;color:#7d1226;rotate:-1.5deg}
+.wordmark .wl3{background:repeating-linear-gradient(135deg,#1C3578 0 .1em,#243f86 .1em .2em);color:#f6ecdc;rotate:3deg}
+.wordmark .wl4{background:#fff;color:#BA3A63;rotate:-3deg}
+.wordmark .wm--1{text-shadow:none;letter-spacing:0}.wordmark .wm--2{letter-spacing:-.02em}
+.wordmark .wm--1{font-size:clamp(4rem,16.5vw,17rem)}.wordmark .wm--2{font-size:clamp(2.3rem,11vw,11.8rem)}
+@keyframes fx6-wave{0%,70%,100%{translate:0 0}80%{translate:0 -.06em}90%{translate:0 .015em}}
+@media (prefers-reduced-motion:reduce){.wordmark .wl{animation:none}}
+@media (max-width:620px){.wordmark{margin-bottom:2.2rem}}
