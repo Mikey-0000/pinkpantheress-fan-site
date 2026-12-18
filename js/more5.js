@@ -58,7 +58,7 @@
   /* 4. tiny sparkles on every tap or click */
   var GL = ['\u2726', '\u2665', '\u273F', '\u2727', '\u2605'], CL = ['#ba3a63', '#a8192b', '#1c3578', '#e3b7c2', '#d9a43a'];
   document.addEventListener('pointerdown', function (e) {
-    if (reduce || (e.button && e.button !== 0)) return;
+    if (reduce || (e.button && e.button !== 0) || (e.target.closest && e.target.closest('.dock'))) return;
     var n = 5;
     for (var i = 0; i < n; i++) {
       var s = document.createElement('span'); s.className = 'fxsp'; s.textContent = GL[(Math.random() * GL.length) | 0];
