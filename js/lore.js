@@ -134,7 +134,7 @@
       var on = !!playing(), s = curSong();
       arm.setAttribute('aria-pressed', on ? 'true' : 'false');
       arm.classList.toggle('is-on', on);
-      $('.deck__plinth').classList.toggle('is-on', on);
+      $('.deck__plinth').classList.toggle('is-on', on); $('.deck__plinth').dataset.rpm = rpm;
       if (s && s.release === rel) read.textContent = (on ? 'now spinning: ' : 'cued: ') + s.title;
       else read.textContent = on && s ? 'now spinning: ' + s.title : (PP.release(rel).display + ' on the deck');
     }
@@ -193,7 +193,7 @@
     $('#deck-prev').addEventListener('click', function () { PP.player.prev(); });
     $('#deck-next').addEventListener('click', function () { PP.player.next(); });
     speedBtn.addEventListener('click', function () {
-      rpm = rpm === 33 ? 45 : 33; speedBtn.textContent = rpm + ' rpm'; speedBtn.setAttribute('aria-pressed', rpm === 45 ? 'true' : 'false');
+      rpm = rpm === 33 ? 45 : 33; speedBtn.textContent = rpm + ' rpm'; speedBtn.setAttribute('aria-pressed', rpm === 45 ? 'true' : 'false'); $('.deck__plinth').dataset.rpm = rpm;
     });
     document.addEventListener('pp:player', sync);
     PP.onLeave(function () { document.removeEventListener('pp:player', sync); cancelAnimationFrame(raf); raf = 0; visible = false; });
