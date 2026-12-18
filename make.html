@@ -14,17 +14,18 @@
 <meta name="apple-mobile-web-app-title" content="pp.archive">
 <link rel="preload" href="assets/fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=202612181212">
-<link rel="stylesheet" href="css/discography.css?v=202612181212">
-<link rel="stylesheet" href="css/editorial.css?v=202612181212">
-<link rel="stylesheet" href="css/animations.css?v=202612181212">
-<link rel="stylesheet" href="css/coquette.css?v=202612181212">
-<link rel="stylesheet" href="css/lore.css?v=202612181212">
-<link rel="stylesheet" href="css/extras.css?v=202612181212">
-<link rel="stylesheet" href="css/feed.css?v=202612181212">
-<link rel="stylesheet" href="css/bow.css?v=202612181212">
-<link rel="stylesheet" href="css/more.css?v=202612181212">
-<script>document.documentElement.className+=' js';try{if(window.self!==window.top)document.documentElement.className+=' is-embed'}catch(e){document.documentElement.className+=' is-embed'}try{var t=localStorage.getItem('pp.theme');if(t==='y2k'||t==='tartan')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css?v=202612181223">
+<link rel="stylesheet" href="css/discography.css?v=202612181223">
+<link rel="stylesheet" href="css/editorial.css?v=202612181223">
+<link rel="stylesheet" href="css/animations.css?v=202612181223">
+<link rel="stylesheet" href="css/coquette.css?v=202612181223">
+<link rel="stylesheet" href="css/lore.css?v=202612181223">
+<link rel="stylesheet" href="css/extras.css?v=202612181223">
+<link rel="stylesheet" href="css/feed.css?v=202612181223">
+<link rel="stylesheet" href="css/bow.css?v=202612181223">
+<link rel="stylesheet" href="css/more.css?v=202612181223">
+<link rel="stylesheet" href="css/more2.css?v=202612181223">
+<script>document.documentElement.className+=' js';try{if(window.self!==window.top)document.documentElement.className+=' is-embed'}catch(e){document.documentElement.className+=' is-embed'}try{var t=localStorage.getItem('pp.theme');if(t==='y2k'||t==='tartan')document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('pp.night')==='1')document.documentElement.setAttribute('data-mode','night')}catch(e){}</script>
 </head>
 <body data-page="make">
 <a class="skip" href="#page">Skip to content</a>
@@ -62,7 +63,7 @@
 </header>
 <div class="play make">
   <nav class="jump mono" aria-label="Jump to a tool">
-    <a href="#cover-h">Cover</a><a href="#poster-h">Wallpaper</a><a href="#tix-h">Ticket</a><a href="#tm-h">Tartan</a><a href="#pb-h">Photobooth</a><a href="#zn-h">Zine</a><a href="#sl-h">Setlist</a>
+    <a href="#cover-h">Cover</a><a href="#poster-h">Wallpaper</a><a href="#tix-h">Ticket</a><a href="#tm-h">Tartan</a><a href="#pb-h">Photobooth</a><a href="#zn-h">Zine</a><a href="#sl-h">Setlist</a><a href="#dd-h">Doll</a><a href="#gd-h">Gig diary</a><a href="#dd-h">Dress-up</a><a href="#gd-h">Gig diary</a>
   </nav>
   <section class="cover" aria-labelledby="cover-h">
     <h2 id="cover-h">Make your <em>own cover</em></h2>
@@ -195,6 +196,36 @@
       <div class="sl__prev"><canvas id="sl-cv" width="1080" height="1440" aria-label="Setlist poster preview"></canvas></div>
     </div>
   </section>
+  <section class="dd" aria-labelledby="dd-h">
+    <h2 id="dd-h">Paper <em>doll</em></h2>
+    <p class="play__lede">An original little paper doll to dress in Fancy That things: tartan, gingham, bows and a crown. Mix a look and save it as a sticker.</p>
+    <div class="dd__wrap">
+      <div class="dd__stage"><canvas id="dd-cv" width="600" height="900" aria-label="Your paper doll"></canvas></div>
+      <div class="dd__side">
+        <div class="dd__grp"><p class="mono">Top</p><div class="tools" data-dd="top"></div></div>
+        <div class="dd__grp"><p class="mono">Skirt</p><div class="tools" data-dd="skirt"></div></div>
+        <div class="dd__grp"><p class="mono">Legs</p><div class="tools" data-dd="legs"></div></div>
+        <div class="dd__grp"><p class="mono">Hair bit</p><div class="tools" data-dd="hair"></div></div>
+        <div class="dd__grp"><p class="mono">Skin</p><div class="tools" data-dd="skin"></div></div>
+        <div class="dd__grp"><p class="mono">Background</p><div class="tools" data-dd="bg"></div></div>
+        <div class="tools"><button class="btn btn--small btn--ghost" type="button" id="dd-rand">Surprise me</button><button class="btn btn--small" type="button" id="dd-save">Save as sticker</button></div>
+        <p class="mono studio__hint" id="dd-msg" role="status">Pick a look.</p>
+      </div>
+    </div>
+  </section>
+  <section class="gd" aria-labelledby="gd-h">
+    <h2 id="gd-h">Gig <em>diary</em></h2>
+    <p class="play__lede">Log the shows you have been to and get a ticket stub for each. It lives in this browser only.</p>
+    <form class="gd__form" id="gd-form">
+      <label class="cover__field mono">Artist or show<input id="gd-what" type="text" maxlength="30" value="PinkPantheress" required></label>
+      <label class="cover__field mono">Venue<input id="gd-venue" type="text" maxlength="30" placeholder="O2 Academy Brixton" required></label>
+      <label class="cover__field mono">Date<input id="gd-date" type="date" required></label>
+      <label class="cover__field mono">A line to remember it<input id="gd-note" type="text" maxlength="48" placeholder="front row, lost my voice"></label>
+      <button class="btn" type="submit">Add to diary</button>
+    </form>
+    <ul class="gd__list" id="gd-list" aria-live="polite"></ul>
+    <p class="mono studio__hint" id="gd-msg" role="status"></p>
+  </section>
 </div>
 
 
@@ -202,19 +233,20 @@
   <div class="foot__mark" aria-hidden="true">pinkpantheress</div>
   <div class="foot__row">
     <p class="mono foot__fine">Unofficial fan archive. Not affiliated with PinkPantheress, Warner Records or Parlophone. Music and artwork belong to their owners. Built by Mikey-0000 with love, bows and too many sparkles.</p>
-    <nav class="foot__nav mono" aria-label="Footer"><a href="index.html">Home</a><a href="discography.html">Discography</a><a href="songs.html">Songs</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="lore.html">Lore</a><a href="play.html">Play</a><a href="make.html">Make</a><a href="feed.html">Feed</a><button type="button" class="foot__install" id="install-btn">Install as app</button><button type="button" class="foot__install" id="desk-btn">Desktop mode</button><button type="button" class="foot__install" id="cursor-btn" aria-pressed="false">Bow cursor</button></nav>
+    <nav class="foot__nav mono" aria-label="Footer"><a href="index.html">Home</a><a href="discography.html">Discography</a><a href="songs.html">Songs</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="lore.html">Lore</a><a href="play.html">Play</a><a href="make.html">Make</a><a href="feed.html">Feed</a><button type="button" class="foot__install" id="install-btn">Install as app</button><button type="button" class="foot__install" id="night-btn" aria-pressed="false">Night mode</button><button type="button" class="foot__install" id="desk-btn">Desktop mode</button><button type="button" class="foot__install" id="cursor-btn" aria-pressed="false">Bow cursor</button></nav>
   </div>
 </footer>
 </main>
-<script src="js/data.js?v=202612181212"></script>
-<script src="js/main.js?v=202612181212"></script>
-<script src="js/player.js?v=202612181212"></script>
-<script src="js/discography.js?v=202612181212"></script>
-<script src="js/gallery.js?v=202612181212"></script>
-<script src="js/play.js?v=202612181212"></script>
-<script src="js/lore.js?v=202612181212"></script>
-<script src="js/extras.js?v=202612181212"></script>
-<script src="js/bow.js?v=202612181212"></script>
-<script src="js/more.js?v=202612181212"></script>
+<script src="js/data.js?v=202612181223"></script>
+<script src="js/main.js?v=202612181223"></script>
+<script src="js/player.js?v=202612181223"></script>
+<script src="js/discography.js?v=202612181223"></script>
+<script src="js/gallery.js?v=202612181223"></script>
+<script src="js/play.js?v=202612181223"></script>
+<script src="js/lore.js?v=202612181223"></script>
+<script src="js/extras.js?v=202612181223"></script>
+<script src="js/bow.js?v=202612181223"></script>
+<script src="js/more.js?v=202612181223"></script>
+<script src="js/more2.js?v=202612181223"></script>
 </body>
 </html>

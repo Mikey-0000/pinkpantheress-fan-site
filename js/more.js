@@ -51,6 +51,7 @@
     london: { base: '#d8212b', a: '#969aa6', b: '#ffffff', c: '#19235a' }, blush: { base: '#e3b7c2', a: '#ba3a63', b: '#f5eadd', c: '#521a2e' }
   };
   var SCHEME = { blue: { base: '#1c3578', a: '#0e1a44', b: '#4c9bdb', c: '#2a58b8' }, red: PRESETS.fancy, blush: PRESETS.blush };
+  PP.kit = { store: store, wrap: wrap, download: download, cover: cover, loadImg: loadImg, fontsThen: fontsThen, drawBow: drawBow, drawCrown: drawCrown, tile: tile, PRESETS: PRESETS, SCHEME: SCHEME };
 
   /* ---------- site background from your tartan ---------- */
   function applyTartanBg(data) {

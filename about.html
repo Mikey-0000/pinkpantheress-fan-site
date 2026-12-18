@@ -14,17 +14,18 @@
 <meta name="apple-mobile-web-app-title" content="pp.archive">
 <link rel="preload" href="assets/fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=202612181212">
-<link rel="stylesheet" href="css/discography.css?v=202612181212">
-<link rel="stylesheet" href="css/editorial.css?v=202612181212">
-<link rel="stylesheet" href="css/animations.css?v=202612181212">
-<link rel="stylesheet" href="css/coquette.css?v=202612181212">
-<link rel="stylesheet" href="css/lore.css?v=202612181212">
-<link rel="stylesheet" href="css/extras.css?v=202612181212">
-<link rel="stylesheet" href="css/feed.css?v=202612181212">
-<link rel="stylesheet" href="css/bow.css?v=202612181212">
-<link rel="stylesheet" href="css/more.css?v=202612181212">
-<script>document.documentElement.className+=' js';try{if(window.self!==window.top)document.documentElement.className+=' is-embed'}catch(e){document.documentElement.className+=' is-embed'}try{var t=localStorage.getItem('pp.theme');if(t==='y2k'||t==='tartan')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css?v=202612181223">
+<link rel="stylesheet" href="css/discography.css?v=202612181223">
+<link rel="stylesheet" href="css/editorial.css?v=202612181223">
+<link rel="stylesheet" href="css/animations.css?v=202612181223">
+<link rel="stylesheet" href="css/coquette.css?v=202612181223">
+<link rel="stylesheet" href="css/lore.css?v=202612181223">
+<link rel="stylesheet" href="css/extras.css?v=202612181223">
+<link rel="stylesheet" href="css/feed.css?v=202612181223">
+<link rel="stylesheet" href="css/bow.css?v=202612181223">
+<link rel="stylesheet" href="css/more.css?v=202612181223">
+<link rel="stylesheet" href="css/more2.css?v=202612181223">
+<script>document.documentElement.className+=' js';try{if(window.self!==window.top)document.documentElement.className+=' is-embed'}catch(e){document.documentElement.className+=' is-embed'}try{var t=localStorage.getItem('pp.theme');if(t==='y2k'||t==='tartan')document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('pp.night')==='1')document.documentElement.setAttribute('data-mode','night')}catch(e){}</script>
 </head>
 <body data-page="about">
 <a class="skip" href="#page">Skip to content</a>
@@ -108,14 +109,81 @@
 </section>
 
 <section class="evo" aria-labelledby="evo-h">
-  <h2 class="cond evo__h" id="evo-h" data-reveal>How the two eras happened</h2>
+  <h2 class="cond evo__h" id="evo-h" data-reveal>How the two eras <em>happened</em></h2>
+  <div class="evo__scrub mono" data-reveal><label for="evo-range">Fly through the years</label><input id="evo-range" type="range" min="0" max="5" step="1" value="0" aria-valuetext="2021"><output id="evo-out">2021</output></div>
   <ol class="evo__list">
-    <li class="evo__item evo__item--twi" data-reveal><span class="evo__y">2021</span><div><span class="tag tag--twi mono">to hell with it</span><p>Break It Off and Pain arrive in June, Passion in July, Just for Me in August and I Must Apologise in October. The mixtape follows on 15 October.</p></div></li>
-    <li class="evo__item" data-reveal><span class="evo__y">2022</span><div><p><em>to hell with it (Remixes)</em> lands on 28 January, reworking every song on the tape.</p></div></li>
-    <li class="evo__item" data-reveal><span class="evo__y">2023</span><div><p>Her debut studio album, <em>Heaven Knows</em>, and a duet with Ice Spice, &ldquo;Boy&rsquo;s a Liar Pt. 2&rdquo;, take her to a much bigger audience.</p></div></li>
-    <li class="evo__item" data-reveal><span class="evo__y">2024</span><div><p>Named Producer of the Year at the Billboard Women in Music Awards.</p></div></li>
-    <li class="evo__item evo__item--ft" data-reveal><span class="evo__y">2025</span><div><span class="tag tag--ft mono">Fancy That</span><p>&ldquo;Tonight&rdquo; arrives on 4 April, then <em>Fancy That</em> on 9 May via Warner Records UK. It reaches number three in the UK, she plays Brixton Academy in September and is shortlisted for the Mercury Prize, and the remix collection <em>Fancy Some More?</em> follows on 10 October.</p></div></li>
-    <li class="evo__item" data-reveal><span class="evo__y">2026</span><div><p>Announced for her first Coachella and a headline slot at Primavera Sound in Barcelona.</p></div></li>
+    <li class="bp bp--twi" data-reveal="0" data-year="2021">
+      <div class="bp__main">
+        <div class="bp__top mono"><span>PP Airways</span><span class="bp__plane" aria-hidden="true">&#9992;</span><span>Boarding pass</span></div>
+        <div class="bp__body"><span class="bp__y">2021</span><div class="bp__txt"><span class="bp__cabin mono">to hell with it</span><p>Break It Off and Pain arrive in June, Passion in July, Just for Me in August and I Must Apologise in October. The mixtape follows on 15 October.</p></div></div>
+      </div>
+      <div class="bp__stub" aria-hidden="true">
+        <div class="mono bp__f"><small>Flight</small><b>PP21</b></div>
+        <div class="mono bp__f"><small>Gate</small><b>01</b></div>
+        <div class="mono bp__f"><small>Seat</small><b>1A</b></div>
+        <i class="bp__bar"></i>
+      </div>
+    </li>
+    <li class="bp bp--mid" data-reveal="60" data-year="2022">
+      <div class="bp__main">
+        <div class="bp__top mono"><span>PP Airways</span><span class="bp__plane" aria-hidden="true">&#9992;</span><span>Boarding pass</span></div>
+        <div class="bp__body"><span class="bp__y">2022</span><div class="bp__txt"><span class="bp__cabin mono">Between eras</span><p><em>to hell with it (Remixes)</em> lands on 28 January, reworking every song on the tape.</p></div></div>
+      </div>
+      <div class="bp__stub" aria-hidden="true">
+        <div class="mono bp__f"><small>Flight</small><b>PP22</b></div>
+        <div class="mono bp__f"><small>Gate</small><b>02</b></div>
+        <div class="mono bp__f"><small>Seat</small><b>2B</b></div>
+        <i class="bp__bar"></i>
+      </div>
+    </li>
+    <li class="bp bp--mid" data-reveal="120" data-year="2023">
+      <div class="bp__main">
+        <div class="bp__top mono"><span>PP Airways</span><span class="bp__plane" aria-hidden="true">&#9992;</span><span>Boarding pass</span></div>
+        <div class="bp__body"><span class="bp__y">2023</span><div class="bp__txt"><span class="bp__cabin mono">Between eras</span><p>Her debut studio album, <em>Heaven Knows</em>, and a duet with Ice Spice, &ldquo;Boy&rsquo;s a Liar Pt. 2&rdquo;, take her to a much bigger audience.</p></div></div>
+      </div>
+      <div class="bp__stub" aria-hidden="true">
+        <div class="mono bp__f"><small>Flight</small><b>PP23</b></div>
+        <div class="mono bp__f"><small>Gate</small><b>03</b></div>
+        <div class="mono bp__f"><small>Seat</small><b>3C</b></div>
+        <i class="bp__bar"></i>
+      </div>
+    </li>
+    <li class="bp bp--mid" data-reveal="180" data-year="2024">
+      <div class="bp__main">
+        <div class="bp__top mono"><span>PP Airways</span><span class="bp__plane" aria-hidden="true">&#9992;</span><span>Boarding pass</span></div>
+        <div class="bp__body"><span class="bp__y">2024</span><div class="bp__txt"><span class="bp__cabin mono">Between eras</span><p>Named Producer of the Year at the Billboard Women in Music Awards.</p></div></div>
+      </div>
+      <div class="bp__stub" aria-hidden="true">
+        <div class="mono bp__f"><small>Flight</small><b>PP24</b></div>
+        <div class="mono bp__f"><small>Gate</small><b>04</b></div>
+        <div class="mono bp__f"><small>Seat</small><b>4D</b></div>
+        <i class="bp__bar"></i>
+      </div>
+    </li>
+    <li class="bp bp--ft" data-reveal="240" data-year="2025">
+      <div class="bp__main">
+        <div class="bp__top mono"><span>PP Airways</span><span class="bp__plane" aria-hidden="true">&#9992;</span><span>Boarding pass</span></div>
+        <div class="bp__body"><span class="bp__y">2025</span><div class="bp__txt"><span class="bp__cabin mono">Fancy That</span><p>&ldquo;Tonight&rdquo; arrives on 4 April, then <em>Fancy That</em> on 9 May via Warner Records UK. It reaches number three in the UK, she plays Brixton Academy in September and is shortlisted for the Mercury Prize, and the remix collection <em>Fancy Some More?</em> follows on 10 October.</p></div></div>
+      </div>
+      <div class="bp__stub" aria-hidden="true">
+        <div class="mono bp__f"><small>Flight</small><b>PP25</b></div>
+        <div class="mono bp__f"><small>Gate</small><b>05</b></div>
+        <div class="mono bp__f"><small>Seat</small><b>5E</b></div>
+        <i class="bp__bar"></i>
+      </div>
+    </li>
+    <li class="bp bp--mid" data-reveal="300" data-year="2026">
+      <div class="bp__main">
+        <div class="bp__top mono"><span>PP Airways</span><span class="bp__plane" aria-hidden="true">&#9992;</span><span>Boarding pass</span></div>
+        <div class="bp__body"><span class="bp__y">2026</span><div class="bp__txt"><span class="bp__cabin mono">Between eras</span><p>Announced for her first Coachella and a headline slot at Primavera Sound in Barcelona.</p></div></div>
+      </div>
+      <div class="bp__stub" aria-hidden="true">
+        <div class="mono bp__f"><small>Flight</small><b>PP26</b></div>
+        <div class="mono bp__f"><small>Gate</small><b>06</b></div>
+        <div class="mono bp__f"><small>Seat</small><b>6F</b></div>
+        <i class="bp__bar"></i>
+      </div>
+    </li>
   </ol>
 </section>
 
@@ -154,19 +222,20 @@
   <div class="foot__mark" aria-hidden="true">pinkpantheress</div>
   <div class="foot__row">
     <p class="mono foot__fine">Unofficial fan archive. Not affiliated with PinkPantheress, Warner Records or Parlophone. Music and artwork belong to their owners. Built by Mikey-0000 with love, bows and too many sparkles.</p>
-    <nav class="foot__nav mono" aria-label="Footer"><a href="index.html">Home</a><a href="discography.html">Discography</a><a href="songs.html">Songs</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="lore.html">Lore</a><a href="play.html">Play</a><a href="make.html">Make</a><a href="feed.html">Feed</a><button type="button" class="foot__install" id="install-btn">Install as app</button><button type="button" class="foot__install" id="desk-btn">Desktop mode</button><button type="button" class="foot__install" id="cursor-btn" aria-pressed="false">Bow cursor</button></nav>
+    <nav class="foot__nav mono" aria-label="Footer"><a href="index.html">Home</a><a href="discography.html">Discography</a><a href="songs.html">Songs</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="lore.html">Lore</a><a href="play.html">Play</a><a href="make.html">Make</a><a href="feed.html">Feed</a><button type="button" class="foot__install" id="install-btn">Install as app</button><button type="button" class="foot__install" id="night-btn" aria-pressed="false">Night mode</button><button type="button" class="foot__install" id="desk-btn">Desktop mode</button><button type="button" class="foot__install" id="cursor-btn" aria-pressed="false">Bow cursor</button></nav>
   </div>
 </footer>
 </main>
-<script src="js/data.js?v=202612181212"></script>
-<script src="js/main.js?v=202612181212"></script>
-<script src="js/player.js?v=202612181212"></script>
-<script src="js/discography.js?v=202612181212"></script>
-<script src="js/gallery.js?v=202612181212"></script>
-<script src="js/play.js?v=202612181212"></script>
-<script src="js/lore.js?v=202612181212"></script>
-<script src="js/extras.js?v=202612181212"></script>
-<script src="js/bow.js?v=202612181212"></script>
-<script src="js/more.js?v=202612181212"></script>
+<script src="js/data.js?v=202612181223"></script>
+<script src="js/main.js?v=202612181223"></script>
+<script src="js/player.js?v=202612181223"></script>
+<script src="js/discography.js?v=202612181223"></script>
+<script src="js/gallery.js?v=202612181223"></script>
+<script src="js/play.js?v=202612181223"></script>
+<script src="js/lore.js?v=202612181223"></script>
+<script src="js/extras.js?v=202612181223"></script>
+<script src="js/bow.js?v=202612181223"></script>
+<script src="js/more.js?v=202612181223"></script>
+<script src="js/more2.js?v=202612181223"></script>
 </body>
 </html>
